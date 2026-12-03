@@ -1,4 +1,4 @@
-/* ================= KUIZ LANGSUNG · UNIT 6: PANJANG, JISIM DAN ISI PADU CECAIR =================
+/* ================= KUIZLAH · UNIT 6: PANJANG, JISIM DAN ISI PADU CECAIR =================
    Soalan BAHARU (bukan salinan latihan drag & drop) berdasarkan gaya Modul Masteri PBD Unit 6 (PDF 64–71; jawapan J6–J7).
    Format: lihat js/65-enjin-kuiz-langsung.js dan _alat/BRIEF-KUIZ-LANGSUNG.md */
 window.__KL=window.__KL||{};window.__KL[6]=(function(){

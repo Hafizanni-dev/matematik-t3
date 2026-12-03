@@ -1,4 +1,4 @@
-/* ================= KUIZ LANGSUNG · UNIT 4: WANG =================
+/* ================= KUIZLAH · UNIT 4: WANG =================
    Soalan BAHARU (bukan salinan latihan drag & drop) berdasarkan gaya Modul Masteri PBD Unit 4 (PDF 45–52, jawapan J PDF 93–100).
    Format: lihat js/65-enjin-kuiz-langsung.js dan _alat/BRIEF-KUIZ-LANGSUNG.md */
 window.__KL=window.__KL||{};window.__KL[4]={

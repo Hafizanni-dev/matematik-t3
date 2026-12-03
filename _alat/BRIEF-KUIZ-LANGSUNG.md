@@ -1,9 +1,9 @@
-# Brief: soalan BAHARU Kuiz Langsung (Matematik Tahun 3)
+# Brief: soalan BAHARU Kuizlah (Matematik Tahun 3)
 
 Projek: `C:\Users\User\Project\Matematik Simulasi Tahun 3\matematik-t3`. Tiada node/python: guna PowerShell (`-ExecutionPolicy Bypass`).
 
 ## Tujuan
-Kuiz Langsung ialah kuiz murid melalui kod QR (telefon). Guru mahu kuiz ini **TIDAK sama** dengan latihan drag & drop sedia ada (`js/0N-data-soalan-unitN.js`).
+Kuizlah ialah kuiz murid melalui kod QR (telefon). Guru mahu kuiz ini **TIDAK sama** dengan latihan drag & drop sedia ada (`js/0N-data-soalan-unitN.js`).
 Cipta soalan **baharu** berdasarkan gaya soalan dalam **Modul Masteri PBD** (halaman modul) dan latihan, dalam 4 bentuk:
 **pilih** (aneka pilihan), **isi** (taip jawapan), **padan** (padankan dengan garisan) dan **garis** (gariskan jawapan yang betul).
 

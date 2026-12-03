@@ -1,4 +1,4 @@
-/* ================= KUIZ LANGSUNG · UNIT 9: DATA =================
+/* ================= KUIZLAH · UNIT 9: DATA =================
    Soalan BAHARU (bukan salinan latihan drag & drop) berdasarkan gaya Modul Masteri PBD Unit 9 (PDF 83–89, jawapan J7–J8).
    Gundal: 卌 = 5, | = 1.
    Format: lihat js/65-enjin-kuiz-langsung.js dan _alat/BRIEF-KUIZ-LANGSUNG.md */

@@ -1,4 +1,4 @@
-/* ================= KUIZ LANGSUNG · UNIT 3: PECAHAN, PERPULUHAN DAN PERATUS =================
+/* ================= KUIZLAH · UNIT 3: PECAHAN, PERPULUHAN DAN PERATUS =================
    Soalan BAHARU (bukan salinan latihan drag & drop) berdasarkan gaya Modul Masteri PBD Unit 3 (PDF 35–44, jawapan J PDF 93–100).
    Format: lihat js/65-enjin-kuiz-langsung.js dan _alat/BRIEF-KUIZ-LANGSUNG.md */
 (function(){

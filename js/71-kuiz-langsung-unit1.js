@@ -1,4 +1,4 @@
-/* ================= KUIZ LANGSUNG · UNIT 1: NOMBOR HINGGA 10 000 =================
+/* ================= KUIZLAH · UNIT 1: NOMBOR HINGGA 10 000 =================
    Soalan BAHARU (bukan salinan latihan drag & drop) berdasarkan gaya Modul Masteri PBD Unit 1 (PDF 3–14).
    Format: lihat js/65-enjin-kuiz-langsung.js dan _alat/BRIEF-KUIZ-LANGSUNG.md */
 window.__KL=window.__KL||{};window.__KL[1]={

@@ -1,6 +1,6 @@
-/* ================= KUIZ LANGSUNG: TETAPAN FIREBASE =================
+/* ================= KUIZLAH: TETAPAN FIREBASE =================
    Tampal konfigurasi projek Firebase anda di bawah (Firebase console → Project settings → Your apps → Web app → Config).
-   Mesti ada databaseURL (Realtime Database). Selagi __FIREBASE = null, Kuiz Langsung berjalan dalam MOD DEMO:
+   Mesti ada databaseURL (Realtime Database). Selagi __FIREBASE = null, Kuizlah berjalan dalam MOD DEMO:
    guru dan murid hanya boleh disambung dalam pelayar yang sama (dua tab), sesuai untuk mencuba.
 
    __LIVE_URL : alamat laman murid selepas dimuat naik (cth. 'https://kuiz-mt3.netlify.app/').

@@ -1,8 +1,8 @@
-# Kuiz Langsung — panduan guru
+# Kuizlah — panduan guru
 
 Murid imbas kod QR → taip nama → jawab kuiz di telefon. Guru pantau kemajuan secara langsung dan boleh hentikan kuiz pada bila-bila masa.
 
-Soalan Kuiz Langsung **berbeza daripada latihan drag & drop**: ia soalan baharu berdasarkan gaya Modul Masteri PBD, dalam 4 bentuk:
+Soalan Kuizlah **berbeza daripada latihan drag & drop**: ia soalan baharu berdasarkan gaya Modul Masteri PBD, dalam 4 bentuk:
 **aneka pilihan**, **isi jawapan**, **padankan** (lukis garisan) dan **gariskan** jawapan yang betul. Setiap soalan dijawab **sekali sahaja**; murid nampak betul/salah, jawapan betul dan penerangan.
 
 - **Halaman guru:** https://hafizanni-dev.github.io/matematik-t3/dist/langsung/guru.html
@@ -12,7 +12,7 @@ Soalan Kuiz Langsung **berbeza daripada latihan drag & drop**: ia soalan baharu 
 |---|---|
 | `langsung.html` → `dist/langsung/index.html` | Halaman **murid**: kuiz sahaja (tiada modul, jawapan, makmal atau slaid) |
 | `guru.html` → `dist/langsung/guru.html` | Halaman **guru**: pratonton soalan, cipta bilik, kod QR, pantau, hentikan, CSV |
-| `js/71–79-kuiz-langsung-unitN.js` | Soalan Kuiz Langsung setiap unit |
+| `js/71–79-kuiz-langsung-unitN.js` | Soalan Kuizlah setiap unit |
 | `js/64-kl-visual.js` | Gambar rajah (jam, wang, carta, bentuk, koordinat…) — contoh: `_alat/galeri-klv.html` |
 | `js/65-enjin-kuiz-langsung.js` | Enjin kuiz (4 jenis soalan) |
 | `js/firebase-config.js` | Tetapan Firebase |

@@ -1,4 +1,4 @@
-/* ================= KUIZ LANGSUNG: ENJIN KUIZ (soalan baharu, bukan latihan drag & drop) =================
+/* ================= KUIZLAH: ENJIN KUIZ (soalan baharu, bukan latihan drag & drop) =================
    Data: window.__KL[unit] = {SUBS:[[kod,label],…], Q:[…]} daripada js/71–79-kuiz-langsung-unitN.js
    Jenis soalan (medan sepunya: s subtopik, q soalan (HTML), v gambar (HTML/SVG, pilihan), ex penerangan selepas menjawab):
      pilih : o:[pilihan…], a: indeks betul (atau [i,j] untuk "pilih DUA"); tetap:true = jangan kocok pilihan
@@ -17,7 +17,7 @@ const TITLES={1:'Nombor hingga 10 000',2:'Tambah, Tolak, Darab dan Bahagi',3:'Pe
 const D=(window.__KL||{})[unit];
 const Q=D?D.Q.filter(q=>sub==='all'||q.s===sub):[];
 window.Q=Q;const N=Q.length;
-if(unit)document.title='Kuiz Langsung – Unit '+unit+': '+(TITLES[unit]||'');
+if(unit)document.title='Kuizlah – Unit '+unit+': '+(TITLES[unit]||'');
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -77,7 +77,7 @@ let draft=null;   /* jawapan sementara bagi soalan semasa (sebelum Semak) */
 let sel=null;     /* padan: item yang sedang dipilih {side,i} */
 const main=()=>$('#klMain');
 function render(){
-  if(!D||!N){main().innerHTML=`<div class="kl-card kl-empty"><h2>Tiada soalan</h2><p>${unit?'Soalan Kuiz Langsung bagi Unit '+unit+(sub!=='all'?' ('+esc(sub)+')':'')+' belum disediakan.':'Pautan tidak lengkap.'}</p></div>`;return;}
+  if(!D||!N){main().innerHTML=`<div class="kl-card kl-empty"><h2>Tiada soalan</h2><p>${unit?'Soalan Kuizlah bagi Unit '+unit+(sub!=='all'?' ('+esc(sub)+')':'')+' belum disediakan.':'Pautan tidak lengkap.'}</p></div>`;return;}
   drawDots();updateScore();
   if(S.cur>=N||S.cur<0)S.cur=0;
   if(S.res.every(r=>r!=null)&&S.view==='hasil'){return drawResult();}

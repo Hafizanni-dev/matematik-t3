@@ -1,4 +1,4 @@
-/* ================= KUIZ LANGSUNG: HALAMAN GURU =================
+/* ================= KUIZLAH: HALAMAN GURU =================
    Cipta bilik → rooms/{kod}/meta {owner, unit, sub, title, n, state:'open'|'ended', created}
    Pantau rooms/{kod}/players secara langsung; Hentikan / Buka semula / Padam bilik / Keluarkan murid / CSV. */
 (function(){
@@ -7,7 +7,7 @@ const TITLES={1:'Nombor hingga 10 000',2:'Tambah, Tolak, Darab dan Bahagi',3:'Pe
   6:'Panjang, Jisim dan Isi Padu Cecair',7:'Bentuk',8:'Kedudukan',9:'Data'};
 const LSR='mt3-langsung-guru-bilik',LSA='mt3-langsung-guru-auto';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-/* soalan Kuiz Langsung (baharu, bukan latihan drag & drop): js/71–79-kuiz-langsung-unitN.js → window.__KL */
+/* soalan Kuizlah (baharu, bukan latihan drag & drop): js/71–79-kuiz-langsung-unitN.js → window.__KL */
 const DATA=window.__KL||{};
 const units=Object.keys(DATA).map(Number).filter(u=>DATA[u]&&DATA[u].Q&&DATA[u].Q.length).sort((a,b)=>a-b);
 let room=null,meta=null,players={},unsub=[],sortBy='skor';

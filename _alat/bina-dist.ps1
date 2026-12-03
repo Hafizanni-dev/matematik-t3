@@ -36,13 +36,13 @@ Get-ChildItem (Join-Path $root 'slaid') -Filter 'unit*.html' | ForEach-Object {
   $h = $h.Replace('href="index.html"', 'href="../slaid/index.html"')
   [IO.File]::WriteAllText((Join-Path $root ('dist\slaid-' + $_.Name)), $h, $enc); $s++
 }
-# ---- Kuiz Langsung: dist\langsung\index.html (murid: kuiz sahaja, TANPA modul / jawapan / makmal / slaid) + guru.html ----
+# ---- Kuizlah: dist\langsung\index.html (murid: kuiz sahaja, TANPA modul / jawapan / makmal / slaid) + guru.html ----
 New-Item -ItemType Directory -Force (Join-Path $root 'dist\langsung') | Out-Null
-# halaman murid = langsung.html: soalan Kuiz Langsung BAHARU (pilih / isi / padan / garis), bukan latihan drag & drop
+# halaman murid = langsung.html: soalan Kuizlah BAHARU (pilih / isi / padan / garis), bukan latihan drag & drop
 $m = Read-Src 'langsung.html'
 if ($m -match 'pdf/halaman|jawapan-unit|36-paparan|37-lapisan|data-soalan') { throw 'Binaan murid masih merujuk modul/jawapan/latihan' }
 [IO.File]::WriteAllText((Join-Path $root 'dist\langsung\index.html'), (Inline $m '.'), $enc)
 $g = (Read-Src 'guru.html').Replace("window.__MURID_REL='langsung.html';", "window.__MURID_REL='index.html';")
 [IO.File]::WriteAllText((Join-Path $root 'dist\langsung\guru.html'), (Inline $g '.'), $enc)
 $kb = [math]::Round((Get-Item (Join-Path $root 'dist\matematik-t3.html')).Length / 1KB)
-Write-Output "Siap: dist\matematik-t3.html ($kb KB), $n fail dalam unit\, $s slaid dalam dist\, Kuiz Langsung dalam dist\langsung\ (index.html murid + guru.html)"
+Write-Output "Siap: dist\matematik-t3.html ($kb KB), $n fail dalam unit\, $s slaid dalam dist\, Kuizlah dalam dist\langsung\ (index.html murid + guru.html)"

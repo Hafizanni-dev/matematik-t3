@@ -1,4 +1,4 @@
-/* ================= KUIZ LANGSUNG · UNIT 5: MASA DAN WAKTU =================
+/* ================= KUIZLAH · UNIT 5: MASA DAN WAKTU =================
    Soalan BAHARU (bukan salinan latihan drag & drop) berdasarkan gaya Modul Masteri PBD Unit 5 (PDF 56–63; jawapan J5–J6).
    Format: lihat js/65-enjin-kuiz-langsung.js dan _alat/BRIEF-KUIZ-LANGSUNG.md */
 window.__KL=window.__KL||{};window.__KL[5]=(function(){

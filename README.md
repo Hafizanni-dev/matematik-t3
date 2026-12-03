@@ -6,9 +6,9 @@ Kuiz drag & drop + Makmal Matematik 2D + slaid pengajaran bagi 9 unit Matematik 
 |---|---|
 | Aplikasi guru (kuiz + makmal) | `index.html` |
 | Slaid pengajaran | `slaid/index.html` |
-| **Kuiz Langsung – guru** (kod QR, pantau, hentikan) | `dist/langsung/guru.html` |
-| **Kuiz Langsung – murid** | `dist/langsung/` |
+| **Kuizlah – guru** (kod QR, pantau, hentikan) | `dist/langsung/guru.html` |
+| **Kuizlah – murid** | `dist/langsung/` |
 
-Panduan Kuiz Langsung (Firebase): [`_alat/PANDUAN-KUIZ-LANGSUNG.md`](_alat/PANDUAN-KUIZ-LANGSUNG.md).
+Panduan Kuizlah (Firebase): [`_alat/PANDUAN-KUIZ-LANGSUNG.md`](_alat/PANDUAN-KUIZ-LANGSUNG.md).
 
 Imbasan halaman Modul Masteri PBD tidak disertakan (hak cipta penerbit). Letakkan `pdf/halaman/pNNN.jpg` secara tempatan untuk paparan modul.

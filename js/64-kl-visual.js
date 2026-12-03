@@ -1,4 +1,4 @@
-/* ================= KUIZ LANGSUNG: GAMBAR RAJAH (KLV) =================
+/* ================= KUIZLAH: GAMBAR RAJAH (KLV) =================
    Fungsi kecil yang memulangkan rentetan SVG/HTML untuk medan `v` (gambar soalan) atau pilihan jawapan.
    Semua saiz responsif (viewBox). Dimuatkan SEBELUM fail soalan 71–79.
      KLV.jam(j,m)                         jam analog (j 1–12, m 0–59)

@@ -1,4 +1,4 @@
-/* ================= KUIZ LANGSUNG · UNIT 7: BENTUK =================
+/* ================= KUIZLAH · UNIT 7: BENTUK =================
    Soalan BAHARU (bukan salinan latihan drag & drop) berdasarkan gaya Modul Masteri PBD Unit 7 (PDF 74–78, jawapan J7).
    Format: lihat js/65-enjin-kuiz-langsung.js dan _alat/BRIEF-KUIZ-LANGSUNG.md */
 (function(){

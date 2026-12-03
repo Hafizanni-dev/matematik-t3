@@ -1,4 +1,4 @@
-/* ================= KUIZ LANGSUNG: LAPISAN DATA (Firebase Realtime Database / demo tempatan) =================
+/* ================= KUIZLAH: LAPISAN DATA (Firebase Realtime Database / demo tempatan) =================
    window.LIVE:
      ready()            → Promise<{mode:'firebase'|'demo', uid}>
      get(path)          → Promise<nilai|null>

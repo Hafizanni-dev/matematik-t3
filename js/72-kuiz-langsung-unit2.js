@@ -1,4 +1,4 @@
-/* ================= KUIZ LANGSUNG · UNIT 2: TAMBAH, TOLAK, DARAB DAN BAHAGI =================
+/* ================= KUIZLAH · UNIT 2: TAMBAH, TOLAK, DARAB DAN BAHAGI =================
    Soalan BAHARU (bukan salinan latihan drag & drop) berdasarkan gaya Modul Masteri PBD Unit 2 (PDF 15–32).
    Format: lihat js/65-enjin-kuiz-langsung.js dan _alat/BRIEF-KUIZ-LANGSUNG.md */
 window.__KL=window.__KL||{};window.__KL[2]={

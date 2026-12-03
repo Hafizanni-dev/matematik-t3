@@ -1,4 +1,4 @@
-/* ================= KUIZ LANGSUNG · UNIT 8: KEDUDUKAN =================
+/* ================= KUIZLAH · UNIT 8: KEDUDUKAN =================
    Soalan BAHARU (bukan salinan latihan drag & drop) berdasarkan gaya Modul Masteri PBD Unit 8 (PDF 79–82, jawapan J7).
    Grid gaya modul: lajur berhuruf (A, B, …) pada paksi mengufuk, baris bernombor pada paksi mencancang, objek di dalam petak, titik P di asalan.
    Format: lihat js/65-enjin-kuiz-langsung.js dan _alat/BRIEF-KUIZ-LANGSUNG.md */

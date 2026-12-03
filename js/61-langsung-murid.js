@@ -1,4 +1,4 @@
-﻿/* ================= KUIZ LANGSUNG: HALAMAN MURID =================
+﻿/* ================= KUIZLAH: HALAMAN MURID =================
    Dimuatkan SEBELUM 20-pemuat-unit.js dalam binaan murid (dist/langsung/index.html).
    Fasa 1 (serta-merta): jika murid sudah masuk bilik (localStorage), tetapkan unit (#unitN), subtopik dan kunci simpanan
             supaya pemuat + enjin kuiz memuat soalan yang betul. Jika belum, papar skrin "Masuk kuiz".
@@ -26,7 +26,7 @@ function closeOverlay(){const o=document.getElementById('lvOverlay');if(o)o.hidd
 /* ---------- skrin masuk ---------- */
 function joinScreen(msg){
   let old=null;try{old=JSON.parse(localStorage.getItem(LS+'-lama')||'null');}catch(e){}
-  const o=overlay(`<div class="lv-logo">📡</div><h1>Kuiz Langsung</h1><p class="lv-sub">Matematik Tahun 3</p>
+  const o=overlay(`<div class="lv-logo">📡</div><h1>Kuizlah</h1><p class="lv-sub">Matematik Tahun 3</p>
     <form id="lvJoin" autocomplete="off">
       <label>Kod bilik<input id="lvCode" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="cth. 48213" value="${esc(kParam)}" required></label>
       <label>Nama anda<input id="lvName" maxlength="30" placeholder="cth. Aiman" value="${esc(old&&old.name||'')}" required></label>
@@ -74,7 +74,7 @@ function start(){
   let locked=false,last='';
   function snapshot(){const S=window.QUIZ.state(),N=Q.length;let n=0,a=0,att=0,d='';
     for(let i=0;i<N;i++){const ok=!!S.done[i],tr=ok||(S.att[i]||0)>0;if(ok)n++;if(tr)a++;att+=S.att[i]||0;d+=ok?'1':tr?'x':'0';}
-    /* Kuiz Langsung: satu percubaan setiap soalan → selesai apabila semua soalan dijawab */
+    /* Kuizlah: satu percubaan setiap soalan → selesai apabila semua soalan dijawab */
     return {name:sess.name,n,a,tot:N,cur:S.cur+1,att,subs:S.subs||0,fin:N>0&&(S.res?a===N:n===N),d};}
   let tm=0;function report(force){if(locked)return;clearTimeout(tm);tm=setTimeout(()=>{const s=snapshot(),j=JSON.stringify(s);
     if(!force&&j===last)return;last=j;s.t=LIVE.ts();LIVE.update(me,s).catch(e=>console.warn(e));},force?0:500);}
