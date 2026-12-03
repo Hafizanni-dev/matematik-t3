@@ -529,13 +529,23 @@ a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:cent
 .t5 h3{font-family:var(--display);margin:0 0 .5rem;font-size:1.1rem}
 .t5 ol{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
 .t5 li{display:grid;grid-template-columns:2.2rem 1fr auto auto;align-items:center;gap:.7rem;padding:.4rem .7rem;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
-.t5 li.r1{border-color:#F2B705;background:#FFF3C4;font-size:1.08em}
+.t5 h3 small{font-family:var(--body,inherit);font-size:.75em;color:var(--muted);font-weight:600}
+.t5-top li.r1{border:2px solid #F2B705;background:#FFF3C4;padding:.7rem 1rem}
+.t5-top li.r1 .t5-n{font-size:2em}.t5-top li.r1 .t5-m{font-size:2.4em}.t5-top li.r1 .t5-s{font-size:1.3em}
+.t5-top li.r2{border-color:#B8C2CC;background:#F1F4F7}
+.t5-top li.r2 .t5-n{font-size:1.55em}.t5-top li.r2 .t5-m{font-size:1.9em}.t5-top li.r2 .t5-s{font-size:1.12em}
+.t5-top li.r3{border-color:#D9A066;background:#FBEFE3}
+.t5-top li.r3 .t5-n{font-size:1.3em}.t5-top li.r3 .t5-m{font-size:1.6em}.t5-top li.r3 .t5-s{font-size:1.05em}
+.t5-top li{grid-template-columns:3rem 1fr auto auto}
+.t5 ol.t5-rest{margin-top:.6rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.3rem .5rem}
+.t5-rest li{padding:.25rem .6rem;font-size:.92em;grid-template-columns:1.8rem 1fr auto auto;gap:.5rem}
+.t5-rest .t5-m{font-size:.95rem;color:var(--muted)}
 .t5-m{font-size:1.3rem;text-align:center;font-weight:700}
 .t5-n{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .t5-s b{font-size:1.15em;color:var(--ok)}
 .t5-t{color:var(--muted);font-size:.85em;font-variant-numeric:tabular-nums}
 .ld-top5{margin-top:.8rem}
-.g-lead.big .t5{font-size:1.3rem}.g-lead.big .t5 h3{font-size:1.7rem}
+.g-lead.big .t5{font-size:1.25rem}.g-lead.big .t5 ol.t5-rest{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}.g-lead.big .t5 h3{font-size:1.7rem}
 
 </style>
 <style>
@@ -1599,9 +1609,10 @@ setInterval(()=>{if(room)draw();},20000);
 
 /* ---------- 5 terbaik: paling banyak betul; jika sama, jumlah masa menjawab paling singkat ---------- */
 const fmtMs=ms=>{const s=Math.round((ms||0)/1000);return s>=60?Math.floor(s/60)+" min "+(s%60)+" s":s+" s";};
-function top5(){return list().filter(p=>(p.n||0)>0).sort((a,b)=>(b.n||0)-(a.n||0)||(a.ms||0)-(b.ms||0)||String(a.name).localeCompare(b.name,"ms")).slice(0,5);}
-function top5Html(){const T=top5(),N=meta.n||0,M=["🥇","🥈","🥉","4","5"];
-  return `<div class="t5"><h3>🏆 5 Terbaik</h3>`+(T.length?`<ol>${T.map((p,i)=>`<li class="r${i+1}"><span class="t5-m">${M[i]}</span><span class="t5-n">${esc(p.name)}</span><span class="t5-s"><b>${p.n}</b> / ${N} betul</span><span class="t5-t">⏱ ${fmtMs(p.ms)}</span></li>`).join("")}</ol>`:`<p class="g-note">Belum ada jawapan betul.</p>`)+`</div>`;}
+function top5(){return list().sort((a,b)=>(b.n||0)-(a.n||0)||(a.ms||0)-(b.ms||0)||String(a.name).localeCompare(b.name,"ms"));}
+function top5Html(){const T=top5(),N=meta.n||0,M=["🥇","🥈","🥉"];
+  const row=(p,i)=>`<li class="r${i<3?i+1:"x"}"><span class="t5-m">${M[i]||i+1}</span><span class="t5-n">${esc(p.name)}</span><span class="t5-s"><b>${p.n||0}</b> / ${N} betul</span><span class="t5-t">⏱ ${fmtMs(p.ms)}</span></li>`;
+  return `<div class="t5"><h3>🏆 Kedudukan Murid <small>(${T.length} murid)</small></h3>`+(T.length?`<ol class="t5-top">${T.slice(0,3).map(row).join("")}</ol>`+(T.length>3?`<ol class="t5-rest">${T.slice(3).map((p,i)=>row(p,i+3)).join("")}</ol>`:""):`<p class="g-note">Belum ada murid.</p>`)+`</div>`;}
 
 /* ---------- rentak guru: panel soalan semasa ---------- */
 let leadKey='';

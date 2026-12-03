@@ -111,9 +111,10 @@ setInterval(()=>{if(room)draw();},20000);
 
 /* ---------- 5 terbaik: paling banyak betul; jika sama, jumlah masa menjawab paling singkat ---------- */
 const fmtMs=ms=>{const s=Math.round((ms||0)/1000);return s>=60?Math.floor(s/60)+" min "+(s%60)+" s":s+" s";};
-function top5(){return list().filter(p=>(p.n||0)>0).sort((a,b)=>(b.n||0)-(a.n||0)||(a.ms||0)-(b.ms||0)||String(a.name).localeCompare(b.name,"ms")).slice(0,5);}
-function top5Html(){const T=top5(),N=meta.n||0,M=["🥇","🥈","🥉","4","5"];
-  return `<div class="t5"><h3>🏆 5 Terbaik</h3>`+(T.length?`<ol>${T.map((p,i)=>`<li class="r${i+1}"><span class="t5-m">${M[i]}</span><span class="t5-n">${esc(p.name)}</span><span class="t5-s"><b>${p.n}</b> / ${N} betul</span><span class="t5-t">⏱ ${fmtMs(p.ms)}</span></li>`).join("")}</ol>`:`<p class="g-note">Belum ada jawapan betul.</p>`)+`</div>`;}
+function top5(){return list().sort((a,b)=>(b.n||0)-(a.n||0)||(a.ms||0)-(b.ms||0)||String(a.name).localeCompare(b.name,"ms"));}
+function top5Html(){const T=top5(),N=meta.n||0,M=["🥇","🥈","🥉"];
+  const row=(p,i)=>`<li class="r${i<3?i+1:"x"}"><span class="t5-m">${M[i]||i+1}</span><span class="t5-n">${esc(p.name)}</span><span class="t5-s"><b>${p.n||0}</b> / ${N} betul</span><span class="t5-t">⏱ ${fmtMs(p.ms)}</span></li>`;
+  return `<div class="t5"><h3>🏆 Kedudukan Murid <small>(${T.length} murid)</small></h3>`+(T.length?`<ol class="t5-top">${T.slice(0,3).map(row).join("")}</ol>`+(T.length>3?`<ol class="t5-rest">${T.slice(3).map((p,i)=>row(p,i+3)).join("")}</ol>`:""):`<p class="g-note">Belum ada murid.</p>`)+`</div>`;}
 
 /* ---------- rentak guru: panel soalan semasa ---------- */
 let leadKey='';
