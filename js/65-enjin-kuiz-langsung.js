@@ -30,7 +30,7 @@ const KEY=(window.__KEYPFX||'mt3-kl-pratonton-')+'kl-'+unit+'-'+sub;
 const store=PREVIEW?sessionStorage:localStorage;
 let S=null;try{S=JSON.parse(store.getItem(KEY)||'null');}catch(e){}
 if(!S||!Array.isArray(S.res)||S.res.length!==N)S={res:Array(N).fill(null),ans:Array(N).fill(null),cur:0,seed:Math.floor(Math.random()*1e9)};
-if(!S.t0)S.t0={};if(!S.to)S.to={};   /* t0: masa soalan mula dibuka (rentak murid) · to: soalan yang tamat masa */
+if(!S.t0)S.t0={};if(!S.to)S.to={};if(!S.tm)S.tm={};   /* tm: masa diambil (ms) bagi setiap soalan, untuk 5 terbaik */   /* t0: masa soalan mula dibuka (rentak murid) · to: soalan yang tamat masa */
 const save=()=>{try{store.setItem(KEY,JSON.stringify(S));}catch(e){}document.dispatchEvent(new Event('kuiz:progress'));};
 
 /* ---------- rentak dan pemasa ---------- */
@@ -47,7 +47,7 @@ const expired=qi=>{const d=deadline(qi);return d!=null&&clockNow()>=d;};
 const revealed=qi=>PACE==='murid'||(qi===G.q?(G.rev||expired(qi)):true);
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 
-window.QUIZ={state:()=>({res:S.res.slice(),done:S.res.map(r=>r===1),att:S.res.map(r=>r==null?0:1),cur:S.cur,subs:S.res.filter(r=>r!=null).length}),render:()=>render(),
+window.QUIZ={state:()=>({res:S.res.slice(),done:S.res.map(r=>r===1),att:S.res.map(r=>r==null?0:1),cur:S.cur,subs:S.res.filter(r=>r!=null).length,ms:Object.values(S.tm).reduce((a,b)=>a+b,0)}),render:()=>render(),
   pace:PACE,tmr:TMR,
   setGuru(m){const q=typeof m.q==='number'?m.q:-1,ch=!gReady||q!==G.q||!!m.rev!==G.rev||(m.qAt||0)!==G.qAt;
     G={q,qAt:typeof m.qAt==='number'?m.qAt:0,rev:!!m.rev};gReady=true;if(!ch)return;
@@ -111,7 +111,7 @@ function render(){
   const qi=S.cur,q=Q[qi];
   if(S.res[qi]==null&&(expired(qi)||(PACE==='guru'&&G.rev&&qi===G.q))){timeout(qi);return;}
   const locked=S.res[qi]!=null,mark=locked&&revealed(qi);
-  if(PACE==='murid'&&TMR&&!locked&&!S.t0[qi]){S.t0[qi]=Date.now();save();}
+  if(PACE==='murid'&&!locked&&!S.t0[qi]){S.t0[qi]=Date.now();save();}
   if(!locked&&(draft==null||draft.qi!==qi)){draft={qi,ans:defaultAns(q)};sel=null;}
   const ans=locked?S.ans[qi]:draft.ans;
   const tag={pilih:'Pilih jawapan',isi:'Isi jawapan',padan:'Padankan',garis:'Gariskan'}[q.t]||'';
@@ -195,7 +195,7 @@ function drawLines(q,ans,mark){const box=$('#klPadan'),svg=$('#klLines');if(!box
 addEventListener('resize',()=>{const q=Q[S.cur];if(q&&q.t==='padan'&&S.view!=='hasil')drawLines(q,S.res[S.cur]!=null?S.ans[S.cur]:draft&&draft.ans||[],S.res[S.cur]!=null&&revealed(S.cur));});
 /* masa tamat: hantar jawapan yang lengkap (dinilai), jika tidak dikira salah */
 function timeout(qi){if(S.res[qi]!=null)return;const q=Q[qi],a=draft&&draft.qi===qi?draft.ans:defaultAns(q);
-  S.ans[qi]=JSON.parse(JSON.stringify(a));S.res[qi]=complete(q,a)&&correct(q,a)?1:0;S.to[qi]=1;if(draft&&draft.qi===qi)draft=null;save();
+  S.ans[qi]=JSON.parse(JSON.stringify(a));S.res[qi]=complete(q,a)&&correct(q,a)?1:0;S.to[qi]=1;S.tm[qi]=TMR*1000||took(qi);if(draft&&draft.qi===qi)draft=null;save();
   if(qi===S.cur&&S.view!=='hasil'){const y=window.scrollY;render();window.scrollTo(0,y);}}
 let shown=null;
 function tick(){
@@ -208,7 +208,8 @@ function tick(){
   el.querySelector('b').textContent=fmt(s);el.querySelector('i').style.width=(left/(TMR*10))+'%';
   el.classList.toggle('low',s<=10);}
 setInterval(tick,250);
-function submit(q,qi){if(S.res[qi]!=null||!complete(q,draft.ans))return;S.ans[qi]=JSON.parse(JSON.stringify(draft.ans));S.res[qi]=correct(q,draft.ans)?1:0;draft=null;save();
+function took(qi){const st=PACE==='guru'?G.qAt:S.t0[qi];return st?Math.max(0,Math.round(clockNow()-st)):(TMR*1000||0);}
+function submit(q,qi){if(S.res[qi]!=null||!complete(q,draft.ans))return;S.tm[qi]=TMR?Math.min(took(qi),TMR*1000):took(qi);S.ans[qi]=JSON.parse(JSON.stringify(draft.ans));S.res[qi]=correct(q,draft.ans)?1:0;draft=null;save();
   const y=window.scrollY;render();window.scrollTo(0,y);const fb=$('#klFb');if(fb&&fb.scrollIntoView)fb.scrollIntoView({block:'nearest',behavior:'smooth'});}
 const scrollTop=()=>window.scrollTo({top:0,behavior:'smooth'});
 
@@ -256,7 +257,7 @@ function validate(){const err=[],T=['pilih','isi','padan','garis'],subs=new Set(
   return {err,cnt,n:D.Q.length};}
 window.QUIZ.__uji={Q,validate,keyAnswer,wrongAnswer,correct,goto:i=>{S.cur=i;S.view='';draft=null;sel=null;render();},
   isi:(i,ans)=>{S.cur=i;S.view='';draft={qi:i,ans:JSON.parse(JSON.stringify(ans))};render();},semak:()=>{const b=$('#klCheck');if(b&&!b.disabled)b.click();return S.res[S.cur];},
-  reset:()=>{S.res=Array(N).fill(null);S.ans=Array(N).fill(null);S.t0={};S.to={};S.view='';draft=null;sel=null;save();}};
+  reset:()=>{S.res=Array(N).fill(null);S.ans=Array(N).fill(null);S.t0={};S.to={};S.tm={};S.view='';draft=null;sel=null;save();}};
 
 /* ---------- pratonton guru ---------- */
 function previewBar(){const bar=document.createElement('div');bar.className='kl-prev';

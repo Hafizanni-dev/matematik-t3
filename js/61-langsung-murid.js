@@ -76,7 +76,7 @@ function start(){
   function snapshot(){const S=window.QUIZ.state(),N=Q.length;let n=0,a=0,att=0,d='';
     for(let i=0;i<N;i++){const ok=!!S.done[i],tr=ok||(S.att[i]||0)>0;if(ok)n++;if(tr)a++;att+=S.att[i]||0;d+=ok?'1':tr?'x':'0';}
     /* Kuizlah: satu percubaan setiap soalan → selesai apabila semua soalan dijawab */
-    return {name:sess.name,n,a,tot:N,cur:S.cur+1,att,subs:S.subs||0,fin:N>0&&(S.res?a===N:n===N),d};}
+    return {name:sess.name,n,a,tot:N,cur:S.cur+1,att,subs:S.subs||0,ms:S.ms||0,fin:N>0&&(S.res?a===N:n===N),d};}
   let tm=0;function report(force){if(locked)return;clearTimeout(tm);tm=setTimeout(()=>{const s=snapshot(),j=JSON.stringify(s);
     if(!force&&j===last)return;last=j;s.t=LIVE.ts();LIVE.update(me,s).catch(e=>console.warn(e));},force?0:500);}
   document.addEventListener('kuiz:progress',()=>report());

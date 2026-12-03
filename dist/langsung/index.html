@@ -523,6 +523,20 @@ a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:cent
 .ld-opts li.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
 .g-lead.big .ld-head h2{font-size:2rem}.g-lead.big .ld-cnt{font-size:1.35rem}.g-lead.big .ld-ayat{font-size:1.7rem}
 
+/* 5 terbaik */
+.g-top5{margin-top:.8rem}
+.t5{border:2px solid #F2B705;border-radius:16px;padding:.7rem 1rem;background:linear-gradient(180deg,#FFF8E1,var(--surface))}
+.t5 h3{font-family:var(--display);margin:0 0 .5rem;font-size:1.1rem}
+.t5 ol{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.t5 li{display:grid;grid-template-columns:2.2rem 1fr auto auto;align-items:center;gap:.7rem;padding:.4rem .7rem;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.t5 li.r1{border-color:#F2B705;background:#FFF3C4;font-size:1.08em}
+.t5-m{font-size:1.3rem;text-align:center;font-weight:700}
+.t5-n{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t5-s b{font-size:1.15em;color:var(--ok)}
+.t5-t{color:var(--muted);font-size:.85em;font-variant-numeric:tabular-nums}
+.ld-top5{margin-top:.8rem}
+.g-lead.big .t5{font-size:1.3rem}.g-lead.big .t5 h3{font-size:1.7rem}
+
 </style>
 <style>
 /* ================= KUIZLAH: halaman murid (soalan pilih / isi / padan / garis) ================= */
@@ -873,7 +887,7 @@ function start(){
   function snapshot(){const S=window.QUIZ.state(),N=Q.length;let n=0,a=0,att=0,d='';
     for(let i=0;i<N;i++){const ok=!!S.done[i],tr=ok||(S.att[i]||0)>0;if(ok)n++;if(tr)a++;att+=S.att[i]||0;d+=ok?'1':tr?'x':'0';}
     /* Kuizlah: satu percubaan setiap soalan → selesai apabila semua soalan dijawab */
-    return {name:sess.name,n,a,tot:N,cur:S.cur+1,att,subs:S.subs||0,fin:N>0&&(S.res?a===N:n===N),d};}
+    return {name:sess.name,n,a,tot:N,cur:S.cur+1,att,subs:S.subs||0,ms:S.ms||0,fin:N>0&&(S.res?a===N:n===N),d};}
   let tm=0;function report(force){if(locked)return;clearTimeout(tm);tm=setTimeout(()=>{const s=snapshot(),j=JSON.stringify(s);
     if(!force&&j===last)return;last=j;s.t=LIVE.ts();LIVE.update(me,s).catch(e=>console.warn(e));},force?0:500);}
   document.addEventListener('kuiz:progress',()=>report());
@@ -1485,7 +1499,7 @@ const KEY=(window.__KEYPFX||'mt3-kl-pratonton-')+'kl-'+unit+'-'+sub;
 const store=PREVIEW?sessionStorage:localStorage;
 let S=null;try{S=JSON.parse(store.getItem(KEY)||'null');}catch(e){}
 if(!S||!Array.isArray(S.res)||S.res.length!==N)S={res:Array(N).fill(null),ans:Array(N).fill(null),cur:0,seed:Math.floor(Math.random()*1e9)};
-if(!S.t0)S.t0={};if(!S.to)S.to={};   /* t0: masa soalan mula dibuka (rentak murid) · to: soalan yang tamat masa */
+if(!S.t0)S.t0={};if(!S.to)S.to={};if(!S.tm)S.tm={};   /* tm: masa diambil (ms) bagi setiap soalan, untuk 5 terbaik */   /* t0: masa soalan mula dibuka (rentak murid) · to: soalan yang tamat masa */
 const save=()=>{try{store.setItem(KEY,JSON.stringify(S));}catch(e){}document.dispatchEvent(new Event('kuiz:progress'));};
 
 /* ---------- rentak dan pemasa ---------- */
@@ -1502,7 +1516,7 @@ const expired=qi=>{const d=deadline(qi);return d!=null&&clockNow()>=d;};
 const revealed=qi=>PACE==='murid'||(qi===G.q?(G.rev||expired(qi)):true);
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 
-window.QUIZ={state:()=>({res:S.res.slice(),done:S.res.map(r=>r===1),att:S.res.map(r=>r==null?0:1),cur:S.cur,subs:S.res.filter(r=>r!=null).length}),render:()=>render(),
+window.QUIZ={state:()=>({res:S.res.slice(),done:S.res.map(r=>r===1),att:S.res.map(r=>r==null?0:1),cur:S.cur,subs:S.res.filter(r=>r!=null).length,ms:Object.values(S.tm).reduce((a,b)=>a+b,0)}),render:()=>render(),
   pace:PACE,tmr:TMR,
   setGuru(m){const q=typeof m.q==='number'?m.q:-1,ch=!gReady||q!==G.q||!!m.rev!==G.rev||(m.qAt||0)!==G.qAt;
     G={q,qAt:typeof m.qAt==='number'?m.qAt:0,rev:!!m.rev};gReady=true;if(!ch)return;
@@ -1566,7 +1580,7 @@ function render(){
   const qi=S.cur,q=Q[qi];
   if(S.res[qi]==null&&(expired(qi)||(PACE==='guru'&&G.rev&&qi===G.q))){timeout(qi);return;}
   const locked=S.res[qi]!=null,mark=locked&&revealed(qi);
-  if(PACE==='murid'&&TMR&&!locked&&!S.t0[qi]){S.t0[qi]=Date.now();save();}
+  if(PACE==='murid'&&!locked&&!S.t0[qi]){S.t0[qi]=Date.now();save();}
   if(!locked&&(draft==null||draft.qi!==qi)){draft={qi,ans:defaultAns(q)};sel=null;}
   const ans=locked?S.ans[qi]:draft.ans;
   const tag={pilih:'Pilih jawapan',isi:'Isi jawapan',padan:'Padankan',garis:'Gariskan'}[q.t]||'';
@@ -1650,7 +1664,7 @@ function drawLines(q,ans,mark){const box=$('#klPadan'),svg=$('#klLines');if(!box
 addEventListener('resize',()=>{const q=Q[S.cur];if(q&&q.t==='padan'&&S.view!=='hasil')drawLines(q,S.res[S.cur]!=null?S.ans[S.cur]:draft&&draft.ans||[],S.res[S.cur]!=null&&revealed(S.cur));});
 /* masa tamat: hantar jawapan yang lengkap (dinilai), jika tidak dikira salah */
 function timeout(qi){if(S.res[qi]!=null)return;const q=Q[qi],a=draft&&draft.qi===qi?draft.ans:defaultAns(q);
-  S.ans[qi]=JSON.parse(JSON.stringify(a));S.res[qi]=complete(q,a)&&correct(q,a)?1:0;S.to[qi]=1;if(draft&&draft.qi===qi)draft=null;save();
+  S.ans[qi]=JSON.parse(JSON.stringify(a));S.res[qi]=complete(q,a)&&correct(q,a)?1:0;S.to[qi]=1;S.tm[qi]=TMR*1000||took(qi);if(draft&&draft.qi===qi)draft=null;save();
   if(qi===S.cur&&S.view!=='hasil'){const y=window.scrollY;render();window.scrollTo(0,y);}}
 let shown=null;
 function tick(){
@@ -1663,7 +1677,8 @@ function tick(){
   el.querySelector('b').textContent=fmt(s);el.querySelector('i').style.width=(left/(TMR*10))+'%';
   el.classList.toggle('low',s<=10);}
 setInterval(tick,250);
-function submit(q,qi){if(S.res[qi]!=null||!complete(q,draft.ans))return;S.ans[qi]=JSON.parse(JSON.stringify(draft.ans));S.res[qi]=correct(q,draft.ans)?1:0;draft=null;save();
+function took(qi){const st=PACE==='guru'?G.qAt:S.t0[qi];return st?Math.max(0,Math.round(clockNow()-st)):(TMR*1000||0);}
+function submit(q,qi){if(S.res[qi]!=null||!complete(q,draft.ans))return;S.tm[qi]=TMR?Math.min(took(qi),TMR*1000):took(qi);S.ans[qi]=JSON.parse(JSON.stringify(draft.ans));S.res[qi]=correct(q,draft.ans)?1:0;draft=null;save();
   const y=window.scrollY;render();window.scrollTo(0,y);const fb=$('#klFb');if(fb&&fb.scrollIntoView)fb.scrollIntoView({block:'nearest',behavior:'smooth'});}
 const scrollTop=()=>window.scrollTo({top:0,behavior:'smooth'});
 
@@ -1711,7 +1726,7 @@ function validate(){const err=[],T=['pilih','isi','padan','garis'],subs=new Set(
   return {err,cnt,n:D.Q.length};}
 window.QUIZ.__uji={Q,validate,keyAnswer,wrongAnswer,correct,goto:i=>{S.cur=i;S.view='';draft=null;sel=null;render();},
   isi:(i,ans)=>{S.cur=i;S.view='';draft={qi:i,ans:JSON.parse(JSON.stringify(ans))};render();},semak:()=>{const b=$('#klCheck');if(b&&!b.disabled)b.click();return S.res[S.cur];},
-  reset:()=>{S.res=Array(N).fill(null);S.ans=Array(N).fill(null);S.t0={};S.to={};S.view='';draft=null;sel=null;save();}};
+  reset:()=>{S.res=Array(N).fill(null);S.ans=Array(N).fill(null);S.t0={};S.to={};S.tm={};S.view='';draft=null;sel=null;save();}};
 
 /* ---------- pratonton guru ---------- */
 function previewBar(){const bar=document.createElement('div');bar.className='kl-prev';

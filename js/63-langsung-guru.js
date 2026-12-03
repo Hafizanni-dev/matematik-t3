@@ -83,6 +83,7 @@ function list(){return Object.entries(players).map(([pid,p])=>Object.assign({pid
 const rel=t=>{if(typeof t!=='number')return '';const s=Math.max(0,(Date.now()-t)/1000);return s<60?'baru tadi':s<3600?Math.floor(s/60)+' min lalu':Math.floor(s/3600)+' jam lalu';};
 function draw(){
   if(!meta)return;lead();const L=list(),N=meta.n||0;
+  $('gTop5').hidden=!L.length||!!$('ldTop5');if(L.length)$('gTop5').innerHTML=top5Html();
   const fin=L.filter(p=>p.fin).length,on=L.filter(p=>p.on!==false).length;
   $('sJoin').textContent=L.length;$('sOn').textContent=on;$('sFin').textContent=fin+(L.length?' / '+L.length:'');
   $('sAvg').textContent=L.length&&N?Math.round(L.reduce((a,p)=>a+(p.n||0),0)/L.length/N*100)+'%':'–';
@@ -90,7 +91,7 @@ function draw(){
   if(all&&$('gAuto').checked&&meta.owner===LIVE.uid)setState('ended');
   const pj=$('gProj');if(!pj.hidden){const c=pj.querySelector('.pj-n');if(c)c.textContent=L.length+' murid telah masuk';}
   if(!L.length){$('gTable').innerHTML='<tr><td class="g-empty">Menunggu murid masuk… Paparkan kod QR kepada kelas.</td></tr>';return;}
-  const S={skor:(a,b)=>(b.n||0)-(a.n||0)||(b.a||0)-(a.a||0)||String(a.name).localeCompare(b.name),
+  const S={skor:(a,b)=>(b.n||0)-(a.n||0)||(a.ms||0)-(b.ms||0)||(b.a||0)-(a.a||0)||String(a.name).localeCompare(b.name),
            nama:(a,b)=>String(a.name).localeCompare(b.name,'ms'),masa:(a,b)=>(a.joined||0)-(b.joined||0)};
   L.sort(S[sortBy]);
   const pct=[];for(let i=0;i<N;i++)pct.push(Math.round(L.filter(p=>(p.d||'')[i]==='1').length/L.length*100));
@@ -107,6 +108,12 @@ function draw(){
 $('gTable').onclick=e=>{const s=e.target.closest('[data-s]');if(s){sortBy=s.dataset.s;draw();return;}
   const k=e.target.closest('[data-kick]');if(k){const p=players[k.dataset.kick];if(p&&confirm('Keluarkan '+p.name+' daripada bilik ini? Kemajuannya akan dipadam.'))LIVE.remove('rooms/'+room+'/players/'+k.dataset.kick);}};
 setInterval(()=>{if(room)draw();},20000);
+
+/* ---------- 5 terbaik: paling banyak betul; jika sama, jumlah masa menjawab paling singkat ---------- */
+const fmtMs=ms=>{const s=Math.round((ms||0)/1000);return s>=60?Math.floor(s/60)+" min "+(s%60)+" s":s+" s";};
+function top5(){return list().filter(p=>(p.n||0)>0).sort((a,b)=>(b.n||0)-(a.n||0)||(a.ms||0)-(b.ms||0)||String(a.name).localeCompare(b.name,"ms")).slice(0,5);}
+function top5Html(){const T=top5(),N=meta.n||0,M=["🥇","🥈","🥉","4","5"];
+  return `<div class="t5"><h3>🏆 5 Terbaik</h3>`+(T.length?`<ol>${T.map((p,i)=>`<li class="r${i+1}"><span class="t5-m">${M[i]}</span><span class="t5-n">${esc(p.name)}</span><span class="t5-s"><b>${p.n}</b> / ${N} betul</span><span class="t5-t">⏱ ${fmtMs(p.ms)}</span></li>`).join("")}</ol>`:`<p class="g-note">Belum ada jawapan betul.</p>`)+`</div>`;}
 
 /* ---------- rentak guru: panel soalan semasa ---------- */
 let leadKey='';
@@ -143,7 +150,8 @@ function lead(){
         <span class="ld-tmr" id="ldTmr"></span><span class="ld-cnt" id="ldCnt"></span>
         <span style="flex:1"></span>${btn}<button class="tbtn" data-l="big" title="Paparan besar untuk projektor">${box.classList.contains('big')?'✕ Kecilkan':'⛶ Besarkan'}</button></div>
       ${qi<0?`<p class="g-note">Tunggu murid masuk, kemudian tekan <b>▶ Mula soalan 1</b>. Semua murid akan melihat soalan yang sama${(meta.tmr??60)?' dan mempunyai '+fmtT(meta.tmr??60)+' untuk menjawab':''}.</p>`:
-        q?`<div class="ld-q">${qView(q,qi,rev)}</div>${rev?`<div class="kl-res ok ld-ans"><b>Jawapan betul:</b><div>${ansView(q)}</div>${q.ex?`<div class="kl-ex">${q.ex}</div>`:''}</div>`:''}`:''}`;}
+        q?`<div class="ld-q">${qView(q,qi,rev)}</div>${rev?`<div class="kl-res ok ld-ans"><b>Jawapan betul:</b><div>${ansView(q)}</div>${q.ex?`<div class="kl-ex">${q.ex}</div>`:''}</div>`:''}`:''}${(rev||ended)&&qi>=0?'<div class="ld-top5" id="ldTop5"></div>':''}`;}
+  const lt=$('ldTop5');$('gTop5').hidden=!!lt||!list().length;if(lt){const h=top5Html();if(lt.dataset.h!==h){lt.dataset.h=h;lt.innerHTML=h;}}
   const L=list(),c=$('ldCnt'),t=$('ldTmr');
   if(c&&qi>=0){const ans=L.filter(p=>{const d=(p.d||'')[qi];return d==='1'||d==='x';}).length,ok=L.filter(p=>(p.d||'')[qi]==='1').length;
     c.innerHTML=`✍ <b>${ans}</b> / ${L.length} murid menjawab`+(rev&&ans?` · ✓ <b>${ok}</b> betul (${Math.round(ok/ans*100)}%)`:'');}
@@ -169,8 +177,8 @@ $('gCopy').onclick=()=>{const t=$('gLink').textContent;(navigator.clipboard?navi
 $('gAuto').checked=localStorage.getItem(LSA)==='1';$('gAuto').onchange=()=>{localStorage.setItem(LSA,$('gAuto').checked?'1':'0');draw();};
 $('gCsv').onclick=()=>{if(!meta)return;const N=meta.n||0,L=list().sort((a,b)=>String(a.name).localeCompare(b.name,'ms'));
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const head=['Nama','Betul','Jumlah soalan','Peratus','Dijawab','Percubaan','Selesai','Masa masuk'].concat([...Array(N)].map((_,i)=>'S'+(i+1)));
-  const rows=L.map(p=>{const d=(p.d||'').padEnd(N,'0');return [p.name,p.n||0,N,N?Math.round((p.n||0)/N*100)+'%':'',p.a||0,p.att||0,p.fin?'Ya':'Tidak',
+  const head=['Nama','Betul','Jumlah soalan','Peratus','Dijawab','Masa menjawab (saat)','Selesai','Masa masuk'].concat([...Array(N)].map((_,i)=>'S'+(i+1)));
+  const rows=L.map(p=>{const d=(p.d||'').padEnd(N,'0');return [p.name,p.n||0,N,N?Math.round((p.n||0)/N*100)+'%':'',p.a||0,Math.round((p.ms||0)/1000),p.fin?'Ya':'Tidak',
     typeof p.joined==='number'?new Date(p.joined).toLocaleString('ms-MY'):''].concat([...d.slice(0,N)].map(c=>c==='1'?'Betul':c==='x'?'Salah':'-'));});
   const csv='﻿'+[head].concat(rows).map(r=>r.map(q).join(',')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
