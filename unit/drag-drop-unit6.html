@@ -762,6 +762,94 @@ table.mk-pv td.sm{font-size:.85em;font-weight:600}
 @media (max-width:1500px){.laysel .tl{display:none}}
 
 </style>
+<style>
+/* ================= TELEFON (≤700px): susun atur padat =================
+   Matlamat: soalan mendapat ruang paling besar; sasaran sentuh ≥44px; tiada zum automatik iOS (select 16px).
+   Dimuat SELEPAS style.css, matematik.css dan susun-atur.css. */
+@media (max-width:700px){
+  /* ---- Bar atas: satu baris (unit + butang ikon) ---- */
+  .top{flex-wrap:nowrap;gap:.35rem;padding:.4rem .5rem;align-items:center}
+  .unitpick{flex:1 1 0;min-width:0}
+  .chsel{min-height:44px;font-size:16px;padding-top:.3rem;padding-bottom:.3rem;text-overflow:ellipsis}
+  .tools{flex:none;display:flex;gap:.3rem;margin-left:0}
+  .tools .tbtn,.tools summary.tbtn{min-width:44px;min-height:44px;padding:.3rem;justify-content:center;font-size:1.1rem}
+  /* pilihan aktiviti Makmal hanya dalam paparan Makmal */
+  .scenepick{display:none}
+  .app:has(#work[data-view="makmal"]) .top{flex-wrap:wrap}
+  .app:has(#work[data-view="makmal"]) .scenepick{display:block;order:5;flex:1 1 100%}
+  .more-pop{top:3.4rem}
+
+  /* ---- Tab Kuiz | Makmal ---- */
+  .viewtabs{padding:.3rem .5rem}
+  .viewtabs button{min-height:44px}
+
+  /* ---- Kepala soalan: tapisan hanya apabila senarai soalan dibuka ---- */
+  .qhead{padding:.4rem .5rem .3rem;gap:.35rem}
+  .qbar{flex-wrap:nowrap}
+  .qpos{flex:1 1 auto;min-height:44px}
+  .info-btn{min-width:44px;min-height:44px;justify-content:center}
+  .qhead:not(:has(#navToggle[aria-expanded="true"])) .fsels{display:none}
+  .qhead:has(#navToggle[aria-expanded="true"]) .qbar{flex-wrap:wrap}
+  .fsels{flex:1 1 100%;order:3;flex-wrap:wrap;gap:.3rem}
+  .fsel{flex:1 1 30%}
+  .fsel select{font-size:16px;min-height:44px}
+  .navgrid{padding:.35rem .45rem}
+  .nc{min-height:42px;font-size:.9rem}
+  .navgrid.open{grid-template-columns:1fr;gap:.15rem}
+  .navgrid.open .gl{margin-top:.35rem}
+  .navgrid .navrow,.navgrid.open .navrow{grid-template-columns:repeat(auto-fill,minmax(42px,1fr))}
+
+  /* ---- Kad soalan ---- */
+  .qcard{margin:0 .4rem .4rem}
+  .qbody{padding:.8rem .75rem .7rem}
+
+  /* ---- Dok jawapan: bank 2 baris, skrol ke sisi ---- */
+  .dock-bar{padding:.35rem .45rem calc(.45rem + env(safe-area-inset-bottom))}
+  .banklabel{font-size:.78rem;margin-bottom:.1rem}
+  .bank{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:max-content;
+        justify-content:start;align-content:start;overflow-x:auto;overflow-y:hidden;max-height:none;min-height:3rem;
+        gap:.35rem;padding:.25rem;overscroll-behavior-x:contain;scroll-snap-type:x proximity;
+        padding-inline-end:2.2rem;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 1.8rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 1.8rem),transparent)}
+  .bank .chip{min-height:44px;scroll-snap-align:start;white-space:nowrap}
+  .bank:empty{display:block}
+  .fb:empty{display:none}
+
+  /* ---- Butang tindakan: satu baris ---- */
+  .qact{flex-wrap:nowrap;gap:.3rem;margin-top:.4rem}
+  .qact .btn{min-height:44px;padding:.3rem .6rem;font-size:.88rem;flex:none;white-space:nowrap}
+  .qact .sp{display:none}
+  #prevBtn,#nextBtn,#resetQ{font-size:0;width:44px;padding:0;justify-content:center}
+  #prevBtn::before{content:"◀";font-size:1rem}
+  #nextBtn::before{content:"▶";font-size:1rem}
+  #resetQ::before{content:"↺";font-size:1.25rem;font-weight:700}
+  .qact #checkBtn,.qact #redoQ{flex:1 1 auto}
+  .qact #redoQ{font-size:.8rem;white-space:normal;line-height:1.15}
+  .qact #submitBtn{flex:none;margin-left:0;padding:.3rem .55rem}
+
+  /* ---- Makmal: kawalan dua baris, setiap baris skrol ke sisi ---- */
+  .simctl,.mk-sim .simctl{flex-wrap:wrap;overflow:visible;gap:.35rem;padding:.4rem .45rem calc(.4rem + env(safe-area-inset-bottom))}
+  .simctl .grp{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+  .simctl .grp::-webkit-scrollbar{display:none}
+  .simctl .sep{display:none}
+  .mk-sim .pill{flex:none;white-space:nowrap;min-height:44px}
+  .mk-talk{padding:.35rem .5rem}
+}
+/* telefon: dok sentiasa melekat di bawah (dok kini padat, jadi butang Semak sentiasa kelihatan) */
+@media (max-width:700px){
+  .quiz.short .dock-bar{position:sticky;box-shadow:0 -6px 16px rgba(20,35,58,.08)}
+}
+/* skrin rendah: sorok jalur nombor soalan (masih boleh dibuka melalui butang "Soalan ▾") */
+@media (max-width:700px) and (max-height:720px){
+  .navgrid:not(.open){display:none}
+  .qhead:not(:has(#navToggle[aria-expanded="true"])){padding-bottom:.2rem}
+}
+/* telefon sangat kecil */
+@media (max-width:360px){
+  .qact #submitBtn{font-size:.78rem}
+  .tools .tbtn,.tools summary.tbtn{min-width:40px}
+}
+
+</style>
 </head>
 <body>
 <div class="app">
