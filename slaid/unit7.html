@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slaid Unit 7 Bentuk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/matematik.css">
+<link rel="stylesheet" href="slaid.css">
+<style>
+.u7f{display:flex;flex-direction:column;align-items:center;gap:4px}
+.u7f svg{width:150px;height:auto}
+.u7f span{font-family:var(--display);font-weight:600;font-size:19px;text-align:center;line-height:1.1}
+.u7f.lg svg{width:300px}
+.u7f.md svg{width:200px}
+.u7f.sm svg{width:120px}
+.u7f.sm span{font-size:17px}
+.u7row{display:flex;flex-wrap:wrap;gap:18px 26px;justify-content:center;align-items:flex-end}
+.u7box{border:3px dashed var(--line);border-radius:20px;padding:12px 14px}
+.u7box h3{text-align:center}
+.yes{color:var(--leaf)}.no{color:var(--berry)}
+table.t.c td,table.t.c th{text-align:center}
+table.t.c td:first-child,table.t.c th:first-child{text-align:left}
+.pill7{display:inline-block;font-family:var(--display);font-weight:700;border-radius:999px;padding:2px 14px;color:#fff;font-size:20px}
+.emo{font-size:54px;line-height:1}
+.corak svg{width:330px;border-radius:16px;border:3px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="deck" id="deck">
+
+<section class="slide title" data-title="Tajuk">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Matematik Tahun 3 · KSSR Semakan · Sukatan dan Geometri</p>
+      <div class="big">Unit 7<br><span>Bentuk</span></div>
+      <p style="font-size:26px">Prisma, poligon sekata dan paksi simetri.</p>
+    </div>
+    <div class="fig"><div class="u7row">
+      <div class="u7f md" data-u7-3d="kuboid,200,160,.6,.42"></div>
+      <div class="u7f md" data-u7-3d="prisma3,200,160,.7,.35"></div>
+      <div class="u7f md" data-u7-pol="6"></div>
+      <div class="u7f md" data-u7-sim="bintang"></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Objektif">
+  <p class="kick">Objektif pembelajaran</p>
+  <h2>Hari ini kita akan…</h2>
+  <div class="grid g3">
+    <div class="card water"><h3>7.1 Prisma</h3><p>Mengenal dan mencirikan prisma segi empat sama, segi empat tepat dan segi tiga.</p></div>
+    <div class="card violet"><h3>7.2 Prisma & bukan prisma</h3><p>Membandingkan berdasarkan permukaan, tapak, bucu dan tepi.</p></div>
+    <div class="card sun"><h3>7.3 Poligon sekata</h3><p>Pentagon, heksagon, heptagon, oktagon. Menghasilkan corak.</p></div>
+    <div class="card leaf"><h3>7.4 Paksi simetri</h3><p>Mengenal pasti dan melukis paksi simetri.</p></div>
+    <div class="card berry"><h3>7.5 Selesai masalah</h3><p>Masalah harian tentang prisma dan paksi simetri.</p></div>
+    <div class="card soil"><h3>Makmal</h3><p>Pusing bentuk 3D, lipat bentuk, isih bentuk!</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Apa itu prisma?">
+  <p class="kick">7.1 Prisma</p>
+  <h2>Apa itu prisma?</h2>
+  <p>Prisma ialah bentuk 3D yang ada <b>5 atau lebih permukaan rata</b>, <b>2 permukaan bertentangan yang sama bentuk</b> dan <b>tiada permukaan melengkung</b>.</p>
+  <div class="grid g2" style="margin-top:8px">
+    <div class="u7box"><h3 class="yes">✅ Prisma</h3><div class="u7row">
+      <div class="u7f" data-u7-3d="kuboid,160,130,.6,.42"><span>Kuboid</span></div>
+      <div class="u7f" data-u7-3d="kubus,160,130,.6,.42"><span>Kubus</span></div>
+      <div class="u7f" data-u7-3d="prisma3,160,130,.7,.35"><span>Prisma segi tiga</span></div></div></div>
+    <div class="u7box"><h3 class="no">❌ Bukan prisma</h3><div class="u7row">
+      <div class="u7f" data-u7-3d="piramid,160,130,.6,.3"><span>Piramid</span></div>
+      <div class="u7f" data-u7-3d="kon,160,130,.6,.3"><span>Kon</span></div>
+      <div class="u7f" data-u7-3d="silinder,160,130,.6,.35"><span>Silinder</span></div></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Permukaan, tepi, bucu">
+  <p class="kick">7.1 Prisma</p>
+  <h2>Permukaan, tepi dan bucu kuboid</h2>
+  <div class="row">
+    <div class="txt"><ul class="steps">
+      <li class="lk"><span><b>Permukaan rata</b>: bahagian yang leper. Kuboid ada <b class="no">6</b> permukaan rata.</span></li>
+      <li class="lk"><span><b>Tepi</b>: garis pertemuan dua permukaan. Kuboid ada <b class="no">12</b> tepi.</span></li>
+      <li class="lk"><span><b>Bucu</b>: titik pertemuan tepi. Kuboid ada <b class="no">8</b> bucu.</span></li>
+      <li class="lk"><span>Tapak dan permukaan atas kuboid <b>sama bentuk</b> dan bertentangan.</span></li>
+    </ul></div>
+    <div class="fig"><div class="grid g2">
+      <div class="u7f" data-u7-3d="kuboid,220,170,.6,.42,muka"><span>6 permukaan</span></div>
+      <div class="u7f" data-u7-3d="kuboid,220,170,.6,.42,tepi"><span>12 tepi</span></div>
+      <div class="u7f" data-u7-3d="kuboid,220,170,.6,.42,bucu"><span>8 bucu</span></div>
+      <div class="u7f" data-u7-3d="prisma3,220,170,.7,.35,bucu"><span>Prisma segi tiga: 6 bucu</span></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Ciri-ciri bentuk 3D">
+  <p class="kick">7.1 & 7.2</p>
+  <h2>Ciri-ciri bentuk 3D</h2>
+  <table class="t c">
+    <thead><tr><th>Bentuk</th><th>Permukaan rata</th><th>2 permukaan bertentangan sama bentuk</th><th>Permukaan melengkung</th><th>Bucu</th><th>Tepi</th></tr></thead>
+    <tbody>
+      <tr><td><b>Kuboid</b> (prisma segi empat tepat)</td><td>6</td><td>Ada</td><td>0</td><td>8</td><td>12</td></tr>
+      <tr><td><b>Kubus</b> (prisma segi empat sama)</td><td>6</td><td>Ada</td><td>0</td><td>8</td><td>12</td></tr>
+      <tr><td><b>Prisma segi tiga</b></td><td>5</td><td>Ada</td><td>0</td><td>6</td><td>9</td></tr>
+      <tr class="lk"><td><b>Piramid</b></td><td>5</td><td>Tiada</td><td>0</td><td>5</td><td>8</td></tr>
+      <tr class="lk"><td><b>Sfera</b></td><td>0</td><td>Tiada</td><td>1</td><td>0</td><td>0</td></tr>
+      <tr class="lk"><td><b>Kon</b></td><td>1</td><td>Tiada</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr class="lk"><td><b>Silinder</b></td><td>2</td><td>Tiada</td><td>1</td><td>0</td><td>2</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide" data-title="Prisma atau bukan?">
+  <p class="kick">7.2 Prisma dan bukan prisma</p>
+  <h2>Objek ini prisma atau bukan?</h2>
+  <div class="grid g3">
+    <div class="card"><div class="emo">📦</div><p><b>Kotak kasut</b></p><p class="lk"><b class="yes">Prisma</b> (kuboid)</p></div>
+    <div class="card"><div class="emo">🥫</div><p><b>Tin susu</b></p><p class="lk"><b class="no">Bukan prisma</b>: ada permukaan melengkung</p></div>
+    <div class="card"><div class="emo">⛺</div><p><b>Khemah</b></p><p class="lk"><b class="yes">Prisma</b> segi tiga</p></div>
+    <div class="card"><div class="emo">🎲</div><p><b>Dadu</b></p><p class="lk"><b class="yes">Prisma</b> (kubus)</p></div>
+    <div class="card"><div class="emo">🍦</div><p><b>Kon aiskrim</b></p><p class="lk"><b class="no">Bukan prisma</b>: kon</p></div>
+    <div class="card"><div class="emo">⚽</div><p><b>Bola</b></p><p class="lk"><b class="no">Bukan prisma</b>: sfera</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Teka bentuk">
+  <p class="kick">7.2 Komik matematik</p>
+  <h2>Bentuk apakah yang dipilih?</h2>
+  <div class="grid g2">
+    <div class="card water"><h3>👦 Amir</h3><p>"Bentuk saya ada 1 permukaan melengkung, 1 permukaan rata dan 1 bucu."</p>
+      <p class="lk">Kon: <b class="no">bukan prisma</b> (ada permukaan melengkung).</p></div>
+    <div class="card violet"><h3>👧 Junaidah</h3><p>"Bentuk saya tiada permukaan melengkung, ada 2 permukaan bertentangan yang sama bentuk dan 6 bucu."</p>
+      <p class="lk">Prisma segi tiga: <b class="yes">sebuah prisma</b>!</p></div>
+  </div>
+  <div class="u7row lk" style="margin-top:14px">
+    <div class="u7f" data-u7-3d="kon,180,140,.6,.3"><span>Kon</span></div>
+    <div class="u7f" data-u7-3d="prisma3,180,140,.7,.35"><span>Prisma segi tiga</span></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Poligon sekata">
+  <p class="kick">7.3 Poligon sekata</p>
+  <h2>Poligon sekata</h2>
+  <p>Poligon sekata ialah bentuk 2D yang ada <b>3 atau lebih sisi lurus yang sama panjang</b>, 1 permukaan rata dan tiada sisi melengkung.</p>
+  <div class="u7box" style="margin-top:6px"><h3 class="yes">✅ Poligon sekata</h3><div class="u7row">
+    <div class="u7f sm" data-u7-pol="3"></div><div class="u7f sm" data-u7-pol="4"></div><div class="u7f sm" data-u7-pol="5"></div>
+    <div class="u7f sm" data-u7-pol="6"></div><div class="u7f sm" data-u7-pol="7"></div><div class="u7f sm" data-u7-pol="8"></div></div></div>
+  <div class="u7box lk" style="margin-top:12px"><h3 class="no">❌ Poligon tak sekata (sisi tidak sama panjang)</h3><div class="u7row">
+    <div class="u7f sm" data-u7-pol="3,tak"><span>segi tiga</span></div><div class="u7f sm" data-u7-pol="5,tak"><span>pentagon</span></div><div class="u7f sm" data-u7-pol="4,tepat"><span>segi empat tepat</span></div></div></div>
+</section>
+
+<section class="slide" data-title="Nama poligon">
+  <p class="kick">7.3 Poligon sekata</p>
+  <h2>Kira sisi, beri nama</h2>
+  <table class="t c">
+    <thead><tr><th>Poligon sekata</th><th>Bilangan sisi</th><th>Bilangan bucu</th><th>Bilangan sudut</th><th>Nama</th></tr></thead>
+    <tbody>
+      <tr><td><div class="u7f sm" data-u7-pol="5" style="width:90px"></div></td><td>5</td><td>5</td><td>5</td><td class="lk"><b>Pentagon</b></td></tr>
+      <tr><td><div class="u7f sm" data-u7-pol="6" style="width:90px"></div></td><td>6</td><td>6</td><td>6</td><td class="lk"><b>Heksagon</b></td></tr>
+      <tr><td><div class="u7f sm" data-u7-pol="7" style="width:90px"></div></td><td>7</td><td>7</td><td>7</td><td class="lk"><b>Heptagon</b></td></tr>
+      <tr><td><div class="u7f sm" data-u7-pol="8" style="width:90px"></div></td><td>8</td><td>8</td><td>8</td><td class="lk"><b>Oktagon</b></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide" data-title="Corak poligon">
+  <p class="kick">7.3 Menghasilkan corak</p>
+  <h2>Corak daripada poligon sekata</h2>
+  <div class="grid g3">
+    <div class="u7f corak" data-u7-corak="heks,3,0"><span>Heksagon sahaja (sama)</span></div>
+    <div class="u7f corak" data-u7-corak="segi3,3,1"><span>Segi tiga sama sisi (sama)</span></div>
+    <div class="u7f corak" data-u7-corak="okta,3,2"><span>Oktagon + segi empat sama (berbeza)</span></div>
+  </div>
+  <p class="lk" style="margin-top:16px">Susun poligon <b>rapat-rapat tanpa ruang kosong</b>. Boleh guna poligon yang <b>sama</b> atau <b>berbeza</b>.</p>
+</section>
+
+<section class="slide" data-title="Paksi simetri">
+  <p class="kick">7.4 Paksi simetri</p>
+  <h2>Paksi simetri</h2>
+  <p>Paksi simetri ialah <b>garis lurus</b> yang membahagikan bentuk kepada <b>dua bahagian yang sama saiz dan bentuk</b>. Jika dilipat, dua bahagian bertindih tepat.</p>
+  <div class="u7row">
+    <div class="u7f md" data-u7-sim="sekata,3"><span class="lk">3 paksi</span></div>
+    <div class="u7f md" data-u7-sim="segi4sama"><span class="lk">4 paksi</span></div>
+    <div class="u7f md" data-u7-sim="sekata,5"><span class="lk">5 paksi</span></div>
+    <div class="u7f md" data-u7-sim="sekata,6"><span class="lk">6 paksi</span></div>
+    <div class="u7f md" data-u7-sim="sekata,8"><span class="lk">8 paksi</span></div>
+  </div>
+  <p class="note">Poligon sekata dengan <b>n</b> sisi mempunyai <b>n</b> paksi simetri.</p>
+</section>
+
+<section class="slide" data-title="Lukis paksi simetri">
+  <p class="kick">7.4 Paksi simetri</p>
+  <h2>Kenal pasti dan lukis paksi simetri</h2>
+  <div class="grid g4">
+    <div class="card"><div class="u7f" data-u7-sim="H,lk"></div><p class="lk"><b>2</b> paksi</p></div>
+    <div class="card"><div class="u7f" data-u7-sim="panah,lk"></div><p class="lk"><b>1</b> paksi</p></div>
+    <div class="card"><div class="u7f" data-u7-sim="heksPanjang,lk"></div><p class="lk"><b>2</b> paksi</p></div>
+    <div class="card"><div class="u7f" data-u7-sim="bintang,lk"></div><p class="lk"><b>5</b> paksi</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Selesai masalah">
+  <p class="kick">7.5 Penyelesaian masalah</p>
+  <h2>Siapakah yang betul?</h2>
+  <p>Cikgu meminta murid melukis <b>satu</b> paksi simetri pada segi empat sama.</p>
+  <div class="grid g3">
+    <div class="card u7f"><span>Mazlan</span><svg viewBox="0 0 140 140" style="width:140px"><rect x="20" y="20" width="100" height="100" fill="#2F80ED" fill-opacity=".2" stroke="currentColor" stroke-width="3"/><line x1="10" y1="130" x2="130" y2="10" stroke="#8C5BE8" stroke-width="3" stroke-dasharray="8 6"/></svg><p class="lk"><b class="yes">✓ Betul</b> (pepenjuru)</p></div>
+    <div class="card u7f"><span>Naina</span><svg viewBox="0 0 140 140" style="width:140px"><rect x="20" y="20" width="100" height="100" fill="#2F80ED" fill-opacity=".2" stroke="currentColor" stroke-width="3"/><line x1="52" y1="8" x2="52" y2="132" stroke="#8C5BE8" stroke-width="3" stroke-dasharray="8 6"/></svg><p class="lk"><b class="no">✗ Salah</b> (tidak di tengah)</p></div>
+    <div class="card u7f"><span>Orlando</span><svg viewBox="0 0 140 140" style="width:140px"><rect x="20" y="20" width="100" height="100" fill="#2F80ED" fill-opacity=".2" stroke="currentColor" stroke-width="3"/><line x1="8" y1="70" x2="132" y2="70" stroke="#8C5BE8" stroke-width="3" stroke-dasharray="8 6"/></svg><p class="lk"><b class="yes">✓ Betul</b> (mengufuk, di tengah)</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Main dan belajar">
+  <p class="kick">7.5 Main dan belajar · KBAT</p>
+  <h2>Kek prisma dipotong</h2>
+  <div class="row">
+    <div class="txt">
+      <p>Maya memotong kek berbentuk <b>prisma segi tiga</b> kepada <b>3 bahagian</b>. Setiap bahagian juga prisma segi tiga. Berapakah jumlah permukaan rata semua bahagian?</p>
+      <ul class="steps">
+        <li class="lk"><span>1 prisma segi tiga ada <b>5</b> permukaan rata.</span></li>
+        <li class="lk"><span>Ada <b>3</b> bahagian kek.</span></li>
+        <li class="lk"><span><span class="n">3 <span class="op mul">×</span> 5 = <b>15</b></span> permukaan rata.</span></li>
+      </ul>
+    </div>
+    <div class="fig"><div class="u7row">
+      <div class="u7f" data-u7-3d="prisma3,150,130,.7,.35"><span>1</span></div>
+      <div class="u7f" data-u7-3d="prisma3,150,130,.7,.35"><span>2</span></div>
+      <div class="u7f" data-u7-3d="prisma3,150,130,.7,.35"><span>3</span></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Kuiz pantas">
+  <p class="kick">Uji minda</p>
+  <h2>Klik soalan untuk melihat jawapan</h2>
+  <div class="grid g2">
+    <div class="qz">
+      <details><summary>Berapakah bucu prisma segi tiga?</summary><p>6 bucu</p></details>
+      <details><summary>Adakah silinder sebuah prisma?</summary><p>Bukan, kerana ada permukaan melengkung.</p></details>
+      <details><summary>Berapakah tepi piramid tapak segi empat sama?</summary><p>8 tepi</p></details>
+    </div>
+    <div class="qz">
+      <details><summary>Poligon sekata 7 sisi dipanggil…</summary><p>Heptagon</p></details>
+      <details><summary>Berapakah paksi simetri oktagon sekata?</summary><p>8 paksi simetri</p></details>
+      <details><summary>Sudah lukis 2 paksi pada heksagon sekata. Berapa lagi?</summary><p>6 − 2 = 4 paksi lagi</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Rumusan">
+  <p class="kick">Rumusan</p>
+  <h2>Apa yang kita belajar</h2>
+  <div class="grid g2">
+    <div class="card water"><h3>Prisma</h3><ul><li>Kuboid & kubus: 6 permukaan, 8 bucu, 12 tepi</li><li>Prisma segi tiga: 5 permukaan, 6 bucu, 9 tepi</li><li>Piramid, kon, silinder, sfera: <b>bukan prisma</b></li></ul></div>
+    <div class="card sun"><h3>Poligon sekata</h3><ul><li>Semua sisi lurus sama panjang</li><li>Pentagon 5, heksagon 6, heptagon 7, oktagon 8</li><li>Boleh disusun menjadi corak</li></ul></div>
+    <div class="card leaf"><h3>Paksi simetri</h3><ul><li>Garis lurus, dua bahagian sama saiz & bentuk</li><li>Poligon sekata n sisi → n paksi</li></ul></div>
+    <div class="card violet"><h3>Tips</h3><ul><li>Kira satu demi satu dan tandakan</li><li>Bayangkan bentuk dilipat</li></ul></div>
+  </div>
+</section>
+
+<section class="slide title" data-title="Penutup">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Jom berlatih!</p>
+      <div class="big">Hebat!<br><span>Anda kenal bentuk</span></div>
+      <p style="font-size:24px">Pusing bentuk 3D, lipat bentuk dan isih bentuk dalam Makmal Matematik.</p>
+      <a class="cta" href="../index.html#unit7">Buka latihan &amp; makmal Unit 7</a>
+    </div>
+    <div class="fig"><div class="u7row">
+      <div class="u7f md" data-u7-3d="kubus,200,160,.6,.42"></div>
+      <div class="u7f md" data-u7-3d="silinder,200,160,.6,.35"></div>
+    </div></div>
+  </div>
+</section>
+
+</div></div>
+<nav class="bar" aria-label="Kawalan slaid">
+  <button class="b" id="prev" aria-label="Slaid sebelum">‹</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button class="b" id="next" aria-label="Slaid seterusnya">›</button>
+  <button class="b stp" id="step" title="Tunjuk langkah seterusnya dalam slaid ini (→)">👣 Langkah</button>
+  <span class="ttl" id="ttl"></span>
+  <span class="prog" aria-hidden="true"><i id="prog"></i></span>
+  <button class="b hide-s" id="theme" title="Tukar tema">Tema</button>
+  <button class="b hide-s" id="print" title="Cetak atau simpan sebagai PDF">Cetak</button>
+  <button class="b" id="fs" title="Skrin penuh (F)">⛶</button>
+  <a class="b hide-s" href="index.html" title="Senarai slaid semua unit">Semua unit</a>
+  <a class="b" href="../index.html" title="Kembali ke latihan dan makmal">Latihan</a>
+</nav>
+<script src="../js/21-teras-makmal.js"></script>
+<script src="../js/28-makmal-unit7.js"></script>
+<script>
+/* lukis rajah bentuk (pembantu daripada js/28-makmal-unit7.js) */
+(function(){const U=window.__SCENES&&window.__SCENES._u7;if(!U)return;
+  const pre=(e,svg)=>e.prepend(svg);
+  document.querySelectorAll('[data-u7-3d]').forEach(e=>{const [k,w,h,y,p,mode]=e.getAttribute('data-u7-3d').split(',');
+    const hl=mode?{mode,k:99}:null;pre(e,U.thumb3(k,null,+y,+p,+w,+h,hl));});
+  document.querySelectorAll('[data-u7-pol]').forEach(e=>{const [n,t]=e.dataset.u7Pol.split(',');const N=+n;
+    const sv=U.S('svg',{viewBox:'0 0 140 130'});let pts;
+    if(t==='tepat')pts=[[12,35],[128,35],[128,95],[12,95]];else if(t==='tak')pts=N===3?[[14,110],[126,110],[90,18]]:[[30,112],[118,104],[124,50],[60,14],[14,58]];else pts=U.regPts(N,70,66,56);
+    sv.append(U.S('polygon',{points:U.ptsStr(pts),fill:U.PAL[N%U.PAL.length],'fill-opacity':.35,stroke:'currentColor','stroke-width':3,'stroke-linejoin':'round'}));
+    if(!t)pts.forEach((a,i)=>{const b=pts[(i+1)%pts.length],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);sv.append(U.S('line',{x1:mx+dy/l*6,y1:my-dx/l*6,x2:mx-dy/l*6,y2:my+dx/l*6,stroke:'currentColor','stroke-width':2.5}));});
+    pre(e,sv);});
+  document.querySelectorAll('[data-u7-sim]').forEach(e=>{const [k,o]=e.dataset.u7Sim.split(',');const n=+o||6;pre(e,U.symFig(k,n,200,170,{axCls:o==='lk'?'lk':null}));
+});
+  document.querySelectorAll('[data-u7-corak]').forEach(e=>{const [c,s,p]=e.dataset.u7Corak.split(',');const PALS=[['#F2802E','#2F80ED','#F5C33B'],['#21A35B','#8C5BE8','#14A3B8'],['#E8384F','#F5C33B','#2F80ED']];
+    const sv=U.S('svg',{viewBox:'0 0 360 260'});U.tilesFor(c,+s,PALS[+p||0],6).forEach(t=>sv.append(U.S('polygon',{points:U.ptsStr(t.pts),fill:t.c,'fill-opacity':.9,stroke:'#1A2433','stroke-width':1.6})));pre(e,sv);});
+})();
+</script>
+<script src="slaid.js"></script>
+</body>
+</html>

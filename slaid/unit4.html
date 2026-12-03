@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slaid Unit 4 Wang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/matematik.css">
+<link rel="stylesheet" href="slaid.css">
+<style>
+/* tambahan Unit 4 (wang kertas, syiling, bentuk lazim RM) */
+.wang{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+.wang svg{display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.18))}
+.wang .w{display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--display);font-weight:700;font-size:18px;color:var(--muted)}
+.big2,.card p.big2{font-family:var(--display);font-weight:700;font-size:30px;margin:4px 0}
+.sm2{font-size:20px}
+.ex{font-family:var(--display);font-weight:700;font-size:30px;margin:0 0 8px}
+.ex .ans{color:var(--leaf)}
+.kol2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+table.t td,table.t th{font-size:21px;padding:6px 14px}
+table.t.mw td:first-child{font-weight:700}
+.pill4{display:inline-block;font-family:var(--display);font-weight:700;border-radius:999px;padding:2px 14px;color:#fff;background:var(--water);font-size:20px}
+.jar{border:4px solid var(--c);border-radius:14px 14px 34px 34px;background:var(--cs);padding:10px 16px 16px;text-align:center}
+.jar h3{color:var(--c);margin:0 0 6px}
+.jar .it{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.jar .it span{display:inline-flex;flex-direction:column;align-items:center;font-size:44px;line-height:1.1;background:var(--slide);border:2px solid var(--line);border-radius:12px;padding:4px 10px}
+.jar .it span small{font-size:15px;font-family:var(--display);font-weight:600;color:var(--ink)}
+.jar.k{--c:var(--leaf);--cs:var(--leaf-soft)}.jar.h{--c:var(--violet);--cs:var(--violet-soft)}
+.slide .kira .mk-lz{font-size:40px}
+.slide .kira .mk-lz.sm{font-size:30px}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="deck" id="deck">
+
+<section class="slide title" data-title="Tajuk">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Matematik Tahun 3 · KSSR Semakan · Nombor dan Operasi</p>
+      <div class="big">Unit 4<br><span>Wang</span></div>
+      <p style="font-size:26px">Tambah, tolak, darab dan bahagi wang hingga RM10 000, mata wang asing, simpanan dan penyelesaian masalah.</p>
+    </div>
+    <div class="fig" style="flex-direction:column;gap:14px">
+      <div class="wang" data-wang="100,50,20" data-saiz="150"></div>
+      <div class="wang" data-wang="10,5,1,0.5,0.2" data-saiz="110"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Objektif">
+  <p class="kick">Apa yang kita pelajari</p>
+  <h2>Objektif pembelajaran</h2>
+  <div class="grid g4" style="gap:14px">
+    <div class="card leaf"><h3>4.1 Tambah wang</h3><p>Dua atau tiga nilai wang, hasil tambah hingga RM10 000.</p></div>
+    <div class="card berry"><h3>4.2 Tolak wang</h3><p>Tolak satu atau dua nilai wang dalam lingkungan RM10 000.</p></div>
+    <div class="card sun"><h3>4.3 Tambah &amp; tolak</h3><p>Operasi bergabung, dari kiri ke kanan.</p></div>
+    <div class="card water"><h3>4.4 Darab wang</h3><p>Dengan nombor satu digit, 10, 100 dan 1 000.</p></div>
+    <div class="card violet"><h3>4.5 Bahagi wang</h3><p>Dengan nombor satu digit, 10, 100 dan 1 000.</p></div>
+    <div class="card soil"><h3>4.6 Mata wang asing</h3><p>Mata wang negara ASEAN dan nilai RM1.</p></div>
+    <div class="card leaf"><h3>4.7 Simpanan</h3><p>Keperluan dan kehendak sebagai asas simpanan.</p></div>
+    <div class="card water"><h3>4.8 Selesaikan masalah</h3><p>Reka cerita dan selesaikan masalah wang harian.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Wang Malaysia">
+  <p class="kick">Kenali wang kita</p>
+  <h2>Wang kertas dan syiling Malaysia</h2>
+  <div class="wang" data-wang="100,50,20,10,5,1" data-saiz="150" style="margin-bottom:14px"></div>
+  <div class="wang" data-wang="0.5,0.2,0.1,0.05" data-saiz="90" style="margin-bottom:18px"></div>
+  <div class="grid g2" style="gap:22px">
+    <div class="card sun lk"><h3>RM1 = 100 sen</h3><p class="big2">8 565 sen = <span style="color:var(--water)">RM85.65</span></p><p class="sm2">sen → ringgit: bahagi 100</p></div>
+    <div class="card water lk"><h3>Tulis wang dengan betul</h3><p class="big2">RM1 247.50</p><p class="sm2">RM di hadapan · ruang antara ribu dan ratus · 2 digit sen</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Tambah wang">
+  <p class="kick">4.1 Tambah wang</p>
+  <h2>RM1 247.50 + RM3 168.75</h2>
+  <div class="row">
+    <div class="txt">
+      <ul>
+        <li>Susun <b>titik perpuluhan</b> sebaris.</li>
+        <li>Mula dari lajur <b>sen</b> paling kanan.</li>
+        <li>Jika 10 atau lebih, <b>kumpul semula</b> 1 ke lajur di kiri.</li>
+        <li>Tulis <b>RM</b> dan titik perpuluhan dalam jawapan.</li>
+      </ul>
+    </div>
+    <div class="fig"><div data-lazim="+" data-a="1247.5" data-b="3168.75" data-dp="2" data-pre="RM"></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Tambah tiga nilai">
+  <p class="kick">4.1 Tambah tiga nilai wang</p>
+  <h2>RM1 836.45 + RM2 409.30 + RM975.60</h2>
+  <div class="kol2">
+    <div><h3>Langkah 1: dua nilai pertama</h3><div data-lazim="+" data-a="1836.45" data-b="2409.3" data-dp="2" data-pre="RM" data-kecil="1" data-teks="0"></div></div>
+    <div><h3>Langkah 2: tambah nilai ketiga</h3><div data-lazim="+" data-a="4245.75" data-b="975.6" data-dp="2" data-pre="RM" data-kecil="1" data-teks="0"></div></div>
+  </div>
+  <p class="lk ex" style="text-align:center">Jawapan: <span class="ans">RM5 221.35</span></p>
+</section>
+
+<section class="slide" data-title="Tolak wang">
+  <p class="kick">4.2 Tolak wang</p>
+  <h2>RM5 230 − RM1 845.60</h2>
+  <div class="row">
+    <div class="txt">
+      <ul>
+        <li>Tulis RM5 230 sebagai <b>RM5 230.00</b>.</li>
+        <li>Mula dari lajur <b>sen</b>.</li>
+        <li>Digit atas lebih kecil? <b>Pinjam</b> 1 daripada lajur di kiri.</li>
+        <li>Semak: jawapan + RM1 845.60 = RM5 230 ✓</li>
+      </ul>
+    </div>
+    <div class="fig"><div data-lazim="-" data-a="5230" data-b="1845.6" data-dp="2" data-pre="RM"></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Tolak dua nilai">
+  <p class="kick">4.2 Tolak dua nilai wang daripada satu nilai</p>
+  <h2>RM8 500 − RM1 275.50 − RM3 418.25</h2>
+  <div class="kol2">
+    <div><h3>Langkah 1</h3><div data-lazim="-" data-a="8500" data-b="1275.5" data-dp="2" data-pre="RM" data-kecil="1" data-teks="0"></div></div>
+    <div><h3>Langkah 2</h3><div data-lazim="-" data-a="7224.5" data-b="3418.25" data-dp="2" data-pre="RM" data-kecil="1" data-teks="0"></div></div>
+  </div>
+  <p class="lk ex" style="text-align:center">Jawapan: <span class="ans">RM3 806.25</span></p>
+</section>
+
+<section class="slide" data-title="Operasi bergabung">
+  <p class="kick">4.3 Operasi bergabung tambah dan tolak</p>
+  <h2>Buat dari kiri ke kanan</h2>
+  <div class="kol2">
+    <div>
+      <p class="ex">RM5 000 <span class="op sub">−</span> RM2 175.50 <span class="op add">+</span> RM968.35</p>
+      <ol class="steps">
+        <li class="lk"><span><b>Tolak dahulu:</b> RM5 000 − RM2 175.50 = <b>RM2 824.50</b></span></li>
+        <li class="lk"><span><b>Kemudian tambah:</b> RM2 824.50 + RM968.35 = <b>RM3 792.85</b></span></li>
+      </ol>
+    </div>
+    <div class="card sun">
+      <h3>Cari nilai yang hilang</h3>
+      <p class="ex" style="font-size:26px">RM6 735 − <span class="op">?</span> + RM3 542 = RM5 421</p>
+      <p class="lk sm2">RM6 735 + RM3 542 = RM10 277</p>
+      <p class="lk sm2">RM10 277 − RM5 421 = <b>RM4 856</b></p>
+      <p class="lk sm2">Semak: RM6 735 − RM4 856 + RM3 542 = RM5 421 ✓</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Darab wang">
+  <p class="kick">4.4 Darab wang</p>
+  <h2>4 × RM1 825.35</h2>
+  <div class="row">
+    <div class="fig"><div data-lazim="*" data-a="1825.35" data-b="4" data-dp="2" data-pre="RM"></div></div>
+    <div class="txt">
+      <h3>Darab dengan 10, 100, 1 000</h3>
+      <table class="t">
+        <tbody>
+          <tr class="lk"><td>RM46.85 × 10</td><td><b>RM468.50</b></td></tr>
+          <tr class="lk"><td>RM3.40 × 100</td><td><b>RM340</b></td></tr>
+          <tr class="lk"><td>RM2.10 × 1 000</td><td><b>RM2 100</b></td></tr>
+        </tbody>
+      </table>
+      <p class="note">Digit beralih 1, 2 atau 3 tempat ke kiri.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Bahagi wang">
+  <p class="kick">4.5 Bahagi wang</p>
+  <h2>RM84.60 ÷ 3</h2>
+  <div class="row">
+    <div class="fig"><div data-lazim="/" data-a="84.6" data-b="3" data-dp="2" data-pre="RM" data-kecil="1"></div></div>
+    <div class="txt">
+      <h3>Bahagi dengan 10, 100, 1 000</h3>
+      <table class="t">
+        <tbody>
+          <tr class="lk"><td>RM936.50 ÷ 10</td><td><b>RM93.65</b></td></tr>
+          <tr class="lk"><td>RM3 045 ÷ 100</td><td><b>RM30.45</b></td></tr>
+          <tr class="lk"><td>RM1 750 ÷ 1 000</td><td><b>RM1.75</b></td></tr>
+        </tbody>
+      </table>
+      <p class="note">Titik perpuluhan jawapan diletakkan tepat di atas titik perpuluhan.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Mata wang ASEAN">
+  <p class="kick">4.6 Mata wang asing</p>
+  <h2>Mata wang negara ASEAN</h2>
+  <div class="kol2">
+    <table class="t mw">
+      <thead><tr><th>Negara</th><th>Mata wang</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td>Malaysia</td><td>ringgit</td></tr>
+        <tr><td>Singapura</td><td>dolar</td></tr>
+        <tr><td>Brunei</td><td>dolar</td></tr>
+        <tr><td>Thailand</td><td>baht</td></tr>
+        <tr><td>Indonesia</td><td>rupiah</td></tr>
+      </tbody>
+    </table>
+    <table class="t mw">
+      <thead><tr><th>Negara</th><th>Mata wang</th></tr></thead>
+      <tbody>
+        <tr><td>Filipina</td><td>peso</td></tr>
+        <tr><td>Vietnam</td><td>dong</td></tr>
+        <tr><td>Laos</td><td>kip</td></tr>
+        <tr><td>Kemboja</td><td>riel</td></tr>
+        <tr><td>Myanmar</td><td>kyat</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="lk" style="font-size:24px;margin-top:14px">💡 <b>Singapura</b> dan <b>Brunei</b> sama-sama menggunakan <b>dolar</b>.</p>
+</section>
+
+<section class="slide" data-title="Nilai RM1">
+  <p class="kick">4.6 Nilai RM1 berbanding mata wang lain</p>
+  <h2>Kadar pertukaran berubah setiap hari</h2>
+  <div class="row">
+    <div class="txt">
+      <ol class="steps">
+        <li class="lk"><span>Catat tarikh carian: <b>hari / bulan / tahun</b>.</span></li>
+        <li class="lk"><span>Semak kadar semasa di bank atau internet bersama guru.</span></li>
+        <li class="lk"><span>Contoh: jika <b>RM1 ≈ 7.70 baht</b>, maka RM10 ≈ 10 × 7.70 = <b>77 baht</b>.</span></li>
+      </ol>
+      <p class="note">Nilai di atas hanya contoh. Gunakan kadar terkini apabila menjawab.</p>
+    </div>
+    <div class="fig" style="flex-direction:column;gap:12px">
+      <div class="wang" data-wang="1" data-saiz="170"></div>
+      <div style="font-family:var(--display);font-weight:700;font-size:40px">≈ ?</div>
+      <div><span class="pill4">baht</span> <span class="pill4" style="background:var(--soil)">rupiah</span> <span class="pill4" style="background:var(--berry)">dolar</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Keperluan & kehendak">
+  <p class="kick">4.7 Simpanan dan pelaburan</p>
+  <h2>Keperluan atau kehendak?</h2>
+  <div class="grid g2" style="gap:24px">
+    <div class="jar k lk"><h3>Keperluan</h3><p class="sm2">Mesti ada untuk hidup</p><div class="it"><span>🍚<small>makanan</small></span><span>👕<small>pakaian</small></span><span>🏠<small>tempat tinggal</small></span></div></div>
+    <div class="jar h lk"><h3>Kehendak</h3><p class="sm2">Seronok dimiliki, tetapi boleh hidup tanpanya</p><div class="it"><span>📱<small>telefon pintar</small></span><span>🎮<small>permainan video</small></span><span>⌚<small>jam tangan</small></span></div></div>
+  </div>
+  <p class="lk" style="font-size:24px;margin-top:18px">🐷 Belanja untuk <b>keperluan</b> dahulu. Simpan baki wang untuk masa hadapan atau untuk kehendak.</p>
+</section>
+
+<section class="slide" data-title="Tabung simpanan">
+  <p class="kick">4.7 Simpanan</p>
+  <h2>Mei Ling menyimpan RM15 setiap minggu</h2>
+  <div data-garis='{"min":0,"max":120,"tick":15,"label":15,"w":1100,"h":150,"marks":[[0,"RM0"]],"hops":[[0,15,"+15"],[15,30,"+15"],[30,45,"+15"],[45,60,"+15"],[60,75,"+15"],[75,90,"+15"],[90,105,"+15"],[105,120,"+15"]]}'></div>
+  <ol class="steps">
+    <li class="lk"><span>Selepas 8 minggu: RM15 × 8 = <b>RM120</b></span></li>
+    <li class="lk"><span>Dia membeli beg berharga RM95: RM120 − RM95 = <b>RM25</b> (baki simpanan)</span></li>
+  </ol>
+</section>
+
+<section class="slide" data-title="Reka cerita">
+  <p class="kick">4.8 Penyelesaian masalah</p>
+  <h2>Reka cerita daripada ayat matematik</h2>
+  <div class="grid g2" style="gap:24px">
+    <div class="card leaf">
+      <p class="ex">RM3 450 + RM2 880 = RM6 330</p>
+      <p class="lk">Simpanan Aina ialah <b>RM3 450</b>. Simpanan abangnya ialah <b>RM2 880</b>. Jumlah simpanan mereka berdua ialah <b>RM6 330</b>.</p>
+    </div>
+    <div class="card violet">
+      <p class="ex">RM8 750 ÷ 7 = RM1 250</p>
+      <p class="lk">Seorang dermawan menderma <b>RM8 750</b> sama rata kepada <b>7</b> buah rumah kebajikan. Setiap rumah menerima <b>RM1 250</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Selesaikan masalah">
+  <p class="kick">4.8 Penyelesaian masalah</p>
+  <h2>Kipas dan peti sejuk Encik Ravi</h2>
+  <p>Encik Ravi ada <b>RM2 000</b>. Dia membeli <b>3</b> buah kipas berharga <b>RM189.90</b> sebuah dan sebuah peti sejuk berharga <b>RM1 365</b>. Berapakah baki wangnya?</p>
+  <ol class="steps">
+    <li class="lk"><span><b>Faham:</b> cari baki wang selepas membeli barang.</span></li>
+    <li class="lk"><span><b>Rancang:</b> darab harga kipas, tambah harga peti sejuk, kemudian tolak daripada RM2 000.</span></li>
+    <li class="lk"><span><b>Kira:</b> 3 × RM189.90 = RM569.70 → RM569.70 + RM1 365 = RM1 934.70 → RM2 000 − RM1 934.70 = <b>RM65.30</b></span></li>
+    <li class="lk"><span><b>Semak:</b> RM1 934.70 + RM65.30 = RM2 000 ✓</span></li>
+  </ol>
+</section>
+
+<section class="slide" data-title="Main dan belajar">
+  <p class="kick">Main dan belajar · KBAT</p>
+  <h2>Bajet RM3 500: TV dan mesin basuh</h2>
+  <div class="row" style="align-items:flex-start">
+    <div class="txt">
+      <table class="t">
+        <thead><tr><th>Televisyen</th><th>Mesin basuh</th></tr></thead>
+        <tbody>
+          <tr><td>📺 A: RM1 290</td><td>🧺 P: RM1 875</td></tr>
+          <tr><td>📺 B: RM2 650</td><td>🧺 Q: RM1 460</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px">Encik Ram mahu membeli <b>sebuah televisyen dan sebuah mesin basuh</b>. Jumlah harga mesti dalam lingkungan RM3 500. Pasangan mana boleh dibeli?</p>
+    </div>
+    <div class="txt">
+      <table class="t">
+        <tbody>
+          <tr class="lk"><td>A + P</td><td>RM3 165</td><td>✅</td></tr>
+          <tr class="lk"><td>A + Q</td><td>RM2 750</td><td>✅</td></tr>
+          <tr class="lk"><td>B + P</td><td>RM4 525</td><td>❌</td></tr>
+          <tr class="lk"><td>B + Q</td><td>RM4 110</td><td>❌</td></tr>
+        </tbody>
+      </table>
+      <p class="lk note">TV B terlalu mahal: walaupun dengan mesin basuh paling murah, jumlahnya melebihi RM3 500.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Kuiz pantas">
+  <p class="kick">Uji minda</p>
+  <h2>Klik soalan untuk melihat jawapan</h2>
+  <div class="grid g2" style="gap:12px">
+    <div class="qz">
+      <details><summary>RM2 315 + RM682</summary><p>RM2 997</p></details>
+      <details><summary>RM9 432 − 7 960 sen</summary><p>RM9 352.40</p></details>
+      <details><summary>RM4 000 − RM1 342.50 + RM853.35</summary><p>RM3 510.85</p></details>
+      <details><summary>Mata wang Vietnam?</summary><p>dong</p></details>
+    </div>
+    <div class="qz">
+      <details><summary>7 × RM1 285</summary><p>RM8 995</p></details>
+      <details><summary>RM3 570 ÷ 3</summary><p>RM1 190</p></details>
+      <details><summary>RM57.35 × 10</summary><p>RM573.50</p></details>
+      <details><summary>Telefon pintar: keperluan atau kehendak?</summary><p>kehendak</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Rumusan">
+  <p class="kick">Rumusan</p>
+  <h2>Apa yang kita tahu?</h2>
+  <div class="grid g2" style="gap:18px">
+    <div class="card water"><h3>💰 Tulis wang</h3><p>RM1 = 100 sen. Susun titik perpuluhan sebaris. Jawapan sentiasa ada <b>RM</b>.</p></div>
+    <div class="card leaf"><h3>➕➖ Tambah &amp; tolak</h3><p>Mula dari sen. Kumpul semula atau pinjam. Operasi bergabung: kiri ke kanan.</p></div>
+    <div class="card violet"><h3>✖️➗ Darab &amp; bahagi</h3><p>× 10, 100, 1 000: digit ke kiri. ÷ 10, 100, 1 000: digit ke kanan.</p></div>
+    <div class="card soil"><h3>🌏 Mata wang &amp; 🐷 simpanan</h3><p>Kenali mata wang ASEAN. Utamakan keperluan, kemudian simpan.</p></div>
+  </div>
+</section>
+
+<section class="slide title" data-title="Penutup">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Syabas!</p>
+      <div class="big">Jom berlatih<br><span>Wang</span></div>
+      <p style="font-size:24px">Kira wang dalam dompet, beli barang di kedai, kira baki dan isi tabung simpanan dalam Makmal Matematik.</p>
+      <a class="cta" href="../index.html#unit4">Buka latihan &amp; makmal Unit 4</a>
+    </div>
+    <div class="fig" style="flex-direction:column;gap:14px">
+      <div class="wang" data-wang="50,10" data-saiz="160"></div>
+      <div class="wang" data-wang="0.5,0.2,0.1" data-saiz="100"></div>
+    </div>
+  </div>
+</section>
+
+</div></div>
+<nav class="bar" aria-label="Kawalan slaid">
+  <button class="b" id="prev" aria-label="Slaid sebelum">‹</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button class="b" id="next" aria-label="Slaid seterusnya">›</button>
+  <button class="b stp" id="step" title="Tunjuk langkah seterusnya dalam slaid ini (→)">👣 Langkah</button>
+  <span class="ttl" id="ttl"></span>
+  <span class="prog" aria-hidden="true"><i id="prog"></i></span>
+  <button class="b hide-s" id="theme" title="Tukar tema">Tema</button>
+  <button class="b hide-s" id="print" title="Cetak atau simpan sebagai PDF">Cetak</button>
+  <button class="b" id="fs" title="Skrin penuh (F)">⛶</button>
+  <a class="b hide-s" href="index.html" title="Senarai slaid semua unit">Semua unit</a>
+  <a class="b" href="../index.html" title="Kembali ke latihan dan makmal">Latihan</a>
+</nav>
+<script>
+/* Unit 4: lukis wang kertas dan syiling [data-wang="100,50,0.5"] (nilai dalam RM), [data-saiz] = lebar wang kertas (px) */
+(function(){
+  const C={100:['#7B4FBF','#4F2D8A'],50:['#1E9C9C','#11696A'],20:['#F08A24','#B35E0B'],10:['#D9443B','#99251E'],5:['#3E9B4F','#22662F'],1:['#2F6FD0','#1C4A94'],
+    0.5:['#E7B53C','#A57A12'],0.2:['#E7B53C','#A57A12'],0.1:['#C9CED6','#7D8591'],0.05:['#C9CED6','#7D8591']};
+  document.querySelectorAll('[data-wang]').forEach(e=>{const sz=+e.dataset.saiz||140;let h='';
+    e.dataset.wang.split(',').map(Number).forEach(v=>{const [c,d]=C[v]||C[1];
+      if(v>=1){h+=`<div class="w"><svg viewBox="0 0 96 48" width="${sz}" height="${sz/2}" role="img" aria-label="RM${v}"><rect x="1" y="1" width="94" height="46" rx="5" fill="${c}" stroke="${d}" stroke-width="2"/><rect x="6" y="6" width="84" height="36" rx="3" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/><circle cx="70" cy="24" r="13" fill="#fff" fill-opacity=".28"/><path d="M64 30 q6 -14 12 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><text x="10" y="19" font-size="10" fill="#fff" font-family="Fredoka,sans-serif" font-weight="700">RM</text><text x="10" y="39" font-size="${v>=100?20:23}" fill="#fff" font-family="Fredoka,sans-serif" font-weight="700">${v}</text></svg><span>RM${v}</span></div>`;}
+      else{const s=Math.round(v*100),cs=sz*.55;h+=`<div class="w"><svg viewBox="0 0 48 48" width="${cs}" height="${cs}" role="img" aria-label="${s} sen"><circle cx="24" cy="24" r="22" fill="${c}" stroke="${d}" stroke-width="2.5"/><circle cx="24" cy="24" r="17" fill="none" stroke="${d}" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="2 2"/><text x="24" y="27" text-anchor="middle" font-size="16" fill="#3a2a00" font-family="Fredoka,sans-serif" font-weight="700">${s}</text><text x="24" y="37" text-anchor="middle" font-size="7.5" fill="#3a2a00" font-family="Fredoka,sans-serif" font-weight="700">sen</text></svg><span>${s} sen</span></div>`;}});
+    e.innerHTML=h;});
+})();
+</script>
+<script src="../js/21-teras-makmal.js"></script>
+<script src="slaid.js"></script>
+</body>
+</html>

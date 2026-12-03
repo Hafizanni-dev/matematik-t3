@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drag & Drop – Matematik Tahun 3 (Unit 1–9)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/matematik.css">
+<link rel="stylesheet" href="css/susun-atur.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><h1>Drag <span class="amp">&amp;</span> Drop <span class="mt">Matematik</span></h1></div>
+    <div class="unitpick"><label for="chSel" class="sr">Pilih unit</label><select id="chSel" class="chsel" aria-label="Pilih unit"></select></div>
+    <div class="unitpick scenepick"><label for="sceneSel" class="sr">Pilih aktiviti makmal</label><select id="sceneSel" class="chsel" aria-label="Pilih aktiviti makmal" title="Pilih aktiviti Makmal Matematik"></select></div>
+    <div class="score" aria-live="polite"><span class="num" id="scoreNum">0 betul</span><div class="bar" id="scoreBar" aria-hidden="true"></div></div>
+    <div class="tools">
+      <button class="tbtn modul" id="pdfBtn" title="Buka halaman Modul Masteri PBD bagi unit ini (dengan jawapan)" aria-haspopup="dialog">📖 <span class="tl">Modul</span></button>
+      <a class="tbtn slaid" id="slaidBtn" href="slaid/index.html" target="_blank" rel="noopener" title="Buka slaid pengajaran unit ini">🖥️ <span class="tl">Slaid</span></a>
+      <div class="laysel wide-only" id="laySel" role="group" aria-label="Susun atur paparan"><button class="tbtn" data-lay="soalan" aria-pressed="false" title="Tunjuk soalan sahaja">📝 <span class="tl">Soalan</span></button><button class="tbtn" data-lay="both" aria-pressed="true" title="Tunjuk soalan dan makmal bersebelahan">◧ <span class="tl">Kedua-dua</span></button><button class="tbtn" data-lay="makmal" aria-pressed="false" title="Tunjuk makmal sahaja (skrin penuh dalam aplikasi)">🧮 <span class="tl">Makmal</span></button></div>
+      <details class="more" id="moreMenu">
+        <summary class="tbtn" title="Tetapan" aria-label="Tetapan">⚙<span class="tl"> Tetapan</span></summary>
+        <div class="more-pop" role="group" aria-label="Tetapan">
+          <div class="more-row"><span>Saiz teks</span><span class="more-grp"><button class="tbtn" id="fsDown" title="Kecilkan teks" aria-label="Kecilkan teks">A−</button><button class="tbtn" id="fsUp" title="Besarkan teks" aria-label="Besarkan teks">A+</button></span></div>
+          <div class="more-row"><span>Tema</span><button class="tbtn" id="themeBtn" title="Tukar tema">Auto</button></div>
+          <div class="more-row"><span>Kuiz untuk murid (QR)</span><a class="tbtn" id="liveBtn" href="guru.html" target="_blank" rel="noopener" title="Buka halaman guru Kuiz Langsung: murid imbas kod QR dan jawab kuiz, guru memantau">📡 Kuiz Langsung</a></div>
+          <div class="more-row"><span>Kemajuan unit</span><button class="tbtn danger" id="restartAll" title="Padam semua jawapan unit ini dan mula semula">Mula semula</button></div>
+        </div>
+      </details>
+    </div>
+  </header>
+  <nav class="viewtabs" id="viewTabs" role="tablist" aria-label="Pilih paparan">
+    <button role="tab" data-view="kuiz" aria-selected="true" aria-controls="quiz">✏️ Kuiz <span class="vt-badge" id="vtScore"></span></button>
+    <button role="tab" data-view="makmal" aria-selected="false" aria-controls="sim">🧮 Makmal</button>
+  </nav>
+  <main class="work" id="work" data-view="kuiz">
+    <section class="sim mk-sim" id="sim" aria-label="Makmal Matematik">
+      <div class="stage mk-stage" id="stage">
+        <div class="mk-root" id="mk"></div>
+        <div class="mk-ask" id="mkAsk" hidden></div>
+        <div class="mk-fx" id="mkFx" aria-hidden="true"></div>
+      </div>
+      <div class="mk-talk" id="mkTalk">
+        <svg class="mk-owl" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="38" rx="22" ry="22" fill="#8C5BE8"/><path d="M12 22 L18 8 L26 18Z M52 22 L46 8 L38 18Z" fill="#8C5BE8"/><ellipse cx="32" cy="44" rx="13" ry="13" fill="#E9DDFF"/><circle cx="23" cy="30" r="9" fill="#fff"/><circle cx="41" cy="30" r="9" fill="#fff"/><circle cx="24" cy="31" r="4.2" fill="#1A2433"/><circle cx="40" cy="31" r="4.2" fill="#1A2433"/><circle cx="25.5" cy="29.5" r="1.4" fill="#fff"/><circle cx="41.5" cy="29.5" r="1.4" fill="#fff"/><path d="M28 37 L32 42 L36 37Z" fill="#FFB300"/><path d="M14 46 q-6 6 0 12 M50 46 q6 6 0 12" stroke="#6C3FCF" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+        <p class="mk-say" id="caption" aria-live="polite"></p>
+        <span class="mk-stars" id="mkStars" title="Bintang yang dikumpul dalam Cuba sendiri">★ 0</span>
+      </div>
+      <div class="simctl">
+        <div class="grp" id="sceneCtl"></div>
+        <div class="sep"></div>
+        <div class="grp mk-act">
+          <button class="pill act rnd" id="rndBtn" title="Jana contoh baharu dengan nombor rawak">🎲 Contoh baharu</button>
+          <button class="pill act stp" id="stepBtn" title="Tunjuk langkah seterusnya">👣 Langkah</button>
+          <button class="pill act rst" id="resetBtn" title="Mula semula aktiviti ini">↺ Ulang</button>
+          <button class="pill act try" id="tryBtn" title="Jawab soalan sendiri dan kumpul bintang">✏️ Cuba sendiri</button>
+          <button class="pill act" id="fsBtn" title="Skrin penuh (untuk paparan di projektor)" aria-pressed="false">⛶ Skrin penuh</button>
+        </div>
+      </div>
+    </section>
+    <div class="splitter" id="splitter" role="separator" tabindex="0" aria-label="Laraskan saiz makmal dan kuiz" aria-orientation="vertical"></div>
+    <section class="quiz" id="quiz" aria-label="Kuiz drag and drop">
+      <div class="qhead">
+        <div class="qbar">
+          <button type="button" class="qpos" id="navToggle" aria-expanded="false" aria-controls="navgrid" title="Tunjuk semua soalan">
+            <span class="qpos-n" id="qPos">Soalan 1</span><span class="qpos-c" aria-hidden="true">▾</span>
+          </button>
+          <div class="fsels">
+            <label class="fsel"><span class="sr">Subtopik</span><select id="fSub" aria-label="Tapis subtopik"></select></label>
+            <label class="fsel"><span class="sr">Tahap</span><select id="fLv" aria-label="Tapis tahap"><option value="all">Semua tahap</option><option value="S">Sederhana</option><option value="K">KBAT</option></select></label>
+            <label class="fsel"><span class="sr">Tahap Penguasaan</span><select id="fTp" aria-label="Tapis Tahap Penguasaan"><option value="all">Semua TP</option><option value="TP1">TP1</option><option value="TP2">TP2</option><option value="TP3">TP3</option><option value="TP4">TP4</option><option value="TP5">TP5</option><option value="TP6">TP6</option></select></label>
+          </div>
+          <button type="button" class="tbtn info-btn" id="infoBtn" aria-expanded="false" aria-controls="pbd" title="Info Modul &amp; DSKP">ℹ<span class="tl"> Info</span></button>
+        </div>
+        <div class="navgrid" id="navgrid"></div>
+        <div class="pbd" id="pbd" hidden><div id="pbdBody"></div></div>
+      </div>
+      <article class="qcard" id="qcard">
+        <div class="qbody">
+          <div class="qmeta" id="qmeta"></div>
+          <h2 class="qtext" id="qtext"></h2>
+          <div class="zones-wrap" id="zwrap"><div class="zones" id="zones"></div></div>
+        </div>
+        <div class="dock-bar">
+          <div class="banklabel"><span>Seret jawapan ke petak, atau ketik jawapan kemudian ketik petak.</span><span id="bankCount"></span></div>
+          <div class="bank" id="bank" data-bank="1" aria-label="Bank jawapan"></div>
+          <div class="fb" id="fb" role="status" aria-live="polite"></div>
+          <div class="qact">
+            <button class="btn" id="prevBtn">Sebelum</button>
+            <button class="btn" id="nextBtn">Seterusnya</button>
+            <span class="sp"></span>
+            <button class="btn" id="resetQ">Kosongkan</button>
+            <button class="btn" id="redoQ" hidden>Buat semula soalan</button>
+            <button class="btn primary" id="checkBtn">Semak</button>
+            <button class="btn gold" id="submitBtn">Hantar semua</button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mbox" id="mbox"></div></div>
+<div class="pdfv" id="pdfv" role="dialog" aria-modal="true" aria-labelledby="pdfTitle" hidden>
+  <div class="pdfv-bar">
+    <h2 id="pdfTitle">Modul Masteri PBD</h2>
+    <div class="pdfv-chips" id="pdfChips" role="group" aria-label="Pilih unit"></div>
+    <div class="pdfv-ctl">
+      <button class="tbtn" id="pdfPrev" aria-label="Halaman sebelum">‹</button>
+      <span class="pdfv-pg" id="pdfPg" aria-live="polite"></span>
+      <button class="tbtn" id="pdfNext" aria-label="Halaman seterusnya">›</button>
+      <button class="tbtn" id="pdfOut" aria-label="Zum keluar">−</button>
+      <button class="tbtn" id="pdfZoom" title="Klik untuk muat lebar">100%</button>
+      <button class="tbtn" id="pdfIn" aria-label="Zum masuk">+</button>
+      <button class="tbtn ans-btn" id="pdfAns" aria-pressed="false" title="Tunjuk atau sembunyi SEMUA jawapan (merah) pada ruang kosong">✍️ Jawapan</button>
+      <button class="tbtn" id="pdfOne" aria-pressed="false" title="Mod mengajar: hover soalan dan klik untuk tunjuk jawapan satu demi satu">👆 Satu-satu</button>
+      <button class="tbtn one-only" id="pdfStep" title="Tunjuk jawapan seterusnya (kekunci J)">▶ Seterusnya</button>
+      <button class="tbtn one-only" id="pdfHide" title="Sembunyi semula semua jawapan">↺</button>
+      <button class="tbtn" id="pdfJ" aria-pressed="false" title="Tambah halaman Jawapan buku (J1–J8) bagi unit ini">Halaman J</button>
+      <a class="tbtn" id="pdfTab" target="_blank" rel="noopener" title="Buka PDF dalam tab baharu" hidden>Tab baharu</a>
+      <button class="tbtn" id="pdfClose" aria-label="Tutup"><span class="pdfv-lbl">Tutup</span> ✕</button>
+    </div>
+  </div>
+  <div class="pdfv-body" id="pdfBody"></div>
+</div>
+<script src="js/01-data-soalan-unit1.js"></script>
+<script src="js/02-data-soalan-unit2.js"></script>
+<script src="js/03-data-soalan-unit3.js"></script>
+<script src="js/04-data-soalan-unit4.js"></script>
+<script src="js/05-data-soalan-unit5.js"></script>
+<script src="js/06-data-soalan-unit6.js"></script>
+<script src="js/07-data-soalan-unit7.js"></script>
+<script src="js/08-data-soalan-unit8.js"></script>
+<script src="js/09-data-soalan-unit9.js"></script>
+<script src="js/20-pemuat-unit.js"></script>
+<script src="js/21-teras-makmal.js"></script>
+<script src="js/22-makmal-unit1.js"></script>
+<script src="js/23-makmal-unit2.js"></script>
+<script src="js/24-makmal-unit3.js"></script>
+<script src="js/25-makmal-unit4.js"></script>
+<script src="js/26-makmal-unit5.js"></script>
+<script src="js/27-makmal-unit6.js"></script>
+<script src="js/28-makmal-unit7.js"></script>
+<script src="js/29-makmal-unit8.js"></script>
+<script src="js/30-makmal-unit9.js"></script>
+<script src="js/35-enjin-kuiz.js"></script>
+<script src="js/37-lapisan-jawapan.js"></script>
+<script src="js/41-jawapan-unit1.js"></script>
+<script src="js/42-jawapan-unit2.js"></script>
+<script src="js/43-jawapan-unit3.js"></script>
+<script src="js/44-jawapan-unit4.js"></script>
+<script src="js/45-jawapan-unit5.js"></script>
+<script src="js/46-jawapan-unit6.js"></script>
+<script src="js/47-jawapan-unit7.js"></script>
+<script src="js/48-jawapan-unit8.js"></script>
+<script src="js/49-jawapan-unit9.js"></script>
+<script src="js/50-jawapan-ujian-progresif.js"></script>
+<script src="js/36-paparan-modul.js"></script>
+</body>
+</html>

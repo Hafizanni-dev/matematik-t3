@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ms" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kuiz Langsung (Guru) – Matematik Tahun 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/langsung.css">
+<style>html,body{height:auto!important;overflow:auto!important}</style>
+</head>
+<body class="guru">
+<header class="g-top">
+  <h1>📡 Kuiz Langsung · Guru</h1>
+  <span class="g-badge" id="gMode">Menyambung…</span>
+  <span style="flex:1"></span>
+  <button class="tbtn" id="gNew" hidden>＋ Sesi baharu</button>
+</header>
+<main class="g-main">
+  <!-- 1. sediakan sesi -->
+  <section class="g-card" id="gSetup">
+    <h2>1. Sediakan kuiz</h2>
+    <div class="g-row">
+      <label>Unit<select id="gUnit"></select></label>
+      <label>Soalan<select id="gSub"></select></label>
+      <button class="btn primary" id="gStart">▶ Mula sesi</button>
+    </div>
+    <p class="g-note">Murid mengimbas kod QR (atau buka pautan dan taip kod bilik), tulis nama, kemudian menjawab kuiz drag &amp; drop. Anda boleh memantau kemajuan dan menamatkan kuiz pada bila-bila masa.</p>
+    <p class="g-warn" id="gDemo" hidden><b>Mod demo:</b> Firebase belum ditetapkan, jadi murid hanya boleh disambung dalam <b>pelayar yang sama</b> (buka pautan murid dalam tab lain untuk mencuba). Untuk kegunaan kelas sebenar, isi <b>js/firebase-config.js</b>.</p>
+    <div id="gRoomsBox" hidden><p class="g-note">Sesi terdahulu pada peranti ini:</p><div class="g-rooms" id="gRooms"></div></div>
+  </section>
+
+  <!-- 2. sesi berjalan -->
+  <section class="g-card" id="gLive" hidden>
+    <div class="g-sess">
+      <div class="g-qr" id="gQr" title="Klik untuk paparan projektor"></div>
+      <div>
+        <div class="g-note" id="gTitle"></div>
+        <div>Kod bilik</div>
+        <div class="g-code" id="gCode">–</div>
+        <p class="g-link"><span id="gLink"></span> <button class="tbtn" id="gCopy">Salin pautan</button></p>
+        <span class="g-state open" id="gState">Dibuka</span>
+        <div class="g-btns">
+          <button class="btn" id="gProjBtn">⛶ Paparan projektor</button>
+          <button class="btn stop" id="gStop">⏹ Hentikan kuiz</button>
+          <button class="btn primary" id="gReopen" hidden>▶ Buka semula</button>
+          <button class="btn" id="gCsv">⬇ Muat turun keputusan (CSV)</button>
+          <button class="btn" id="gDel">🗑 Padam bilik</button>
+        </div>
+        <label class="g-note" style="display:flex;gap:.4rem;align-items:center"><input type="checkbox" id="gAuto"> Tamatkan kuiz secara automatik apabila semua murid selesai</label>
+      </div>
+    </div>
+  </section>
+  <section class="g-card" id="gMon" hidden>
+    <h2>2. Pantau murid</h2>
+    <div class="g-stats">
+      <div class="g-stat"><b id="sJoin">0</b><span>murid masuk</span></div>
+      <div class="g-stat"><b id="sOn">0</b><span>sedang bersambung</span></div>
+      <div class="g-stat"><b id="sFin">0</b><span>selesai semua soalan</span></div>
+      <div class="g-stat"><b id="sAvg">–</b><span>purata betul</span></div>
+    </div>
+    <div class="g-all" id="gAll" hidden>✅ Semua murid telah selesai. <button class="btn stop" id="gStop2">⏹ Hentikan kuiz sekarang</button></div>
+    <div class="g-tablewrap" style="margin-top:.8rem"><table class="g-table" id="gTable"></table></div>
+    <p class="g-note">Petak soalan: <span class="g-heat" style="display:inline-flex"><i class="k1"></i></span> betul · <span class="g-heat" style="display:inline-flex"><i class="kx"></i></span> sudah dicuba, belum betul · <span class="g-heat" style="display:inline-flex"><i></i></span> belum dijawab. Baris bawah = peratus murid yang betul bagi setiap soalan.</p>
+  </section>
+</main>
+<div class="g-proj" id="gProj" hidden></div>
+
+<script src="js/01-data-soalan-unit1.js"></script>
+<script src="js/02-data-soalan-unit2.js"></script>
+<script src="js/03-data-soalan-unit3.js"></script>
+<script src="js/04-data-soalan-unit4.js"></script>
+<script src="js/05-data-soalan-unit5.js"></script>
+<script src="js/06-data-soalan-unit6.js"></script>
+<script src="js/07-data-soalan-unit7.js"></script>
+<script src="js/08-data-soalan-unit8.js"></script>
+<script src="js/09-data-soalan-unit9.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/60-langsung.js"></script>
+<script src="js/62-kod-qr.js"></script>
+<script>window.__MURID_REL='dist/langsung/index.html';</script>
+<script src="js/63-langsung-guru.js"></script>
+</body>
+</html>

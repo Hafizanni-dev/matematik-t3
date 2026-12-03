@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slaid Matematik Tahun 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/matematik.css">
+<link rel="stylesheet" href="slaid.css">
+<style>
+body{overflow:auto}
+.hub{max-width:1180px;margin:0 auto;padding:36px 20px 48px}
+.hub header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:26px}
+.hub h1{font-size:46px;margin:0}
+.hub h1 span{background:linear-gradient(90deg,var(--pv-ribu),var(--pv-ratus) 50%,var(--pv-puluh));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hub header p{margin:4px 0 0;color:var(--muted);font-size:18px}
+.hub .top a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--display);font-weight:600;font-size:17px;color:#fff;background:var(--op-add);padding:10px 20px;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.units a{min-height:150px}
+.units a .ic{font-size:34px;line-height:1}
+.hub .note{margin-top:26px;font-size:16px}
+@media (max-width:900px){.units{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.units{grid-template-columns:1fr}.hub h1{font-size:34px}}
+</style>
+</head>
+<body>
+<main class="hub">
+  <header>
+    <div><h1>Slaid <span>Matematik Tahun 3</span></h1><p>KSSR Semakan · berdasarkan <i>Modul Masteri PBD Matematik Tahun 3</i> · 9 unit</p></div>
+    <div class="top"><a href="../index.html">✏️ Latihan &amp; Makmal</a></div>
+  </header>
+  <nav class="units" aria-label="Pilih unit">
+    <a href="unit1.html" class="pv-ribu"><b>Unit 1</b><span class="ic">🔢</span><span>Nombor hingga 10 000</span><small>Nilai tempat, cerakinan, anggaran, bundar, pola</small></a>
+    <a href="unit2.html" class="pv-ratus"><b>Unit 2</b><span class="ic">➕➖✖️➗</span><span>Tambah, Tolak, Darab dan Bahagi</span><small>Bentuk lazim, kumpul semula, pinjam, baki</small></a>
+    <a href="unit3.html" class="pv-puluh"><b>Unit 3</b><span class="ic">🍕</span><span>Pecahan, Perpuluhan dan Peratus</span><small>Pecahan setara, perpuluhan, peratus</small></a>
+    <a href="unit4.html" class="pv-sa"><b>Unit 4</b><span class="ic">💰</span><span>Wang</span><small>Nilai wang hingga RM10 000, operasi, simpanan</small></a>
+    <a href="unit5.html" class="pv-pt"><b>Unit 5</b><span class="ic">🕒</span><span>Masa dan Waktu</span><small>Sistem 12 jam, tempoh, perkaitan unit masa</small></a>
+    <a href="unit6.html" class="pv-ribu"><b>Unit 6</b><span class="ic">📏</span><span>Panjang, Jisim dan Isi Padu Cecair</span><small>Unit ukuran, tukar unit, operasi</small></a>
+    <a href="unit7.html" class="pv-ratus"><b>Unit 7</b><span class="ic">🔷</span><span>Bentuk</span><small>Bentuk 3D dan 2D, ciri-ciri</small></a>
+    <a href="unit8.html" class="pv-puluh"><b>Unit 8</b><span class="ic">📍</span><span>Kedudukan</span><small>Kedudukan dan arah pada grid</small></a>
+    <a href="unit9.html" class="pv-sa"><b>Unit 9</b><span class="ic">📊</span><span>Data</span><small>Piktograf dan carta palang</small></a>
+  </nav>
+  <p class="note muted">Dalam slaid: ← / → untuk bergerak, <b>→</b> juga mendedahkan langkah jalan kira satu demi satu, <b>F</b> untuk skrin penuh, butang <b>Cetak</b> untuk PDF.</p>
+</main>
+<script>try{const t=localStorage.getItem('slaid-mt3-tema');if(t&&t!=='auto')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</body>
+</html>

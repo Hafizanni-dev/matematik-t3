@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slaid Unit 2 Tambah, Tolak, Darab dan Bahagi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/matematik.css">
+<link rel="stylesheet" href="slaid.css">
+<style>
+/* tambahan slaid unit 2 */
+.u2ops{display:grid;grid-template-columns:repeat(2,130px);gap:18px}
+.u2ops span{display:flex;align-items:center;justify-content:center;height:130px;border-radius:30px;font-family:var(--display);font-weight:700;font-size:84px;color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.u2two{display:flex;gap:26px;align-items:flex-start;justify-content:center}
+.u2arr{font-family:var(--display);font-weight:700;font-size:44px;color:var(--ac);align-self:center}
+.u2cap{font-family:var(--display);font-weight:700;font-size:22px;text-align:center;margin:0 0 6px}
+.u2res{font-family:var(--display);font-weight:700;font-size:34px;text-align:center}
+.u2tb{border-collapse:separate;border-spacing:6px;font-family:var(--display);font-weight:700;text-align:center;margin:0 auto}
+.u2tb td{background:var(--panel);border:3px solid var(--line);border-radius:12px;font-size:30px;padding:4px 18px}
+.u2tb td.h{background:var(--violet-soft);border-color:var(--violet)}
+.u2tb td.x{color:var(--op-mul);background:none;border:0}
+table.t.u2anu td{font-size:22px;vertical-align:middle;padding:16px 12px}
+table.t.u2anu td.m{font-family:var(--display);font-weight:700;font-size:30px;white-space:nowrap}
+.u2bar text{font-family:var(--display);font-weight:700;fill:var(--ink)}
+.card .u2story{font-size:21px;margin:0;flex:1}
+.u2rc{display:flex;gap:24px;align-items:center;padding:14px 22px}
+.u2rc .u2res{flex:0 0 430px;text-align:left;font-size:32px;margin:0;white-space:nowrap}
+.slide .kira .mk-steps{font-size:18px}
+table.t.u2b td{font-size:24px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="deck" id="deck">
+
+<section class="slide title" data-title="Tajuk">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Matematik Tahun 3 · KSSR Semakan · Nombor dan Operasi</p>
+      <div class="big">Unit 2<br><span>Tambah, Tolak,</span><br><span>Darab dan Bahagi</span></div>
+      <p style="font-size:26px">Kira dalam lingkungan 10&nbsp;000 dengan bentuk lazim, garis nombor dan model.</p>
+    </div>
+    <div class="fig"><div class="u2ops" aria-label="Simbol tambah, tolak, darab dan bahagi">
+      <span style="background:var(--op-add)">+</span><span style="background:var(--op-sub)">−</span>
+      <span style="background:var(--op-mul)">×</span><span style="background:var(--op-div)">÷</span>
+    </div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Objektif">
+  <p class="kick">Hari ini kita belajar</p>
+  <h2>Objektif pembelajaran</h2>
+  <div class="grid g4">
+    <div class="card leaf"><h3>2.1 Tambah</h3><p>Tambah dua dan tiga nombor hingga 10&nbsp;000.</p></div>
+    <div class="card berry"><h3>2.2 Tolak</h3><p>Tolak dua nombor dan tolak berturut-turut.</p></div>
+    <div class="card violet"><h3>2.3 Darab</h3><p>Darab dengan 1 digit, 10, 100 dan 1&nbsp;000.</p></div>
+    <div class="card water"><h3>2.4 Bahagi</h3><p>Bahagi dengan 1 digit, 10, 100 dan 1&nbsp;000, dengan baki.</p></div>
+    <div class="card sun"><h3>2.5 Bergabung</h3><p>Operasi bergabung tambah dan tolak.</p></div>
+    <div class="card soil"><h3>2.6 Anu</h3><p>Kenal pasti anu dan tulis ayat matematik.</p></div>
+    <div class="card leaf"><h3>2.7 Masalah</h3><p>Reka cerita dan selesaikan masalah harian.</p></div>
+    <div class="card violet"><h3>Main &amp; belajar</h3><p>Model bar dan soalan KBAT.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Tambah dua nombor">
+  <p class="kick">2.1 Tambah · SP 2.1.1</p>
+  <h2>2&nbsp;487 + 3&nbsp;643 = ?</h2>
+  <div class="row">
+    <div class="txt">
+      <ul>
+        <li>Susun digit ikut <b>nilai tempat</b>: sa di bawah sa.</li>
+        <li>Mula dari lajur <b class="pv-sa pvc">sa</b>.</li>
+        <li>Hasil 10 atau lebih? <b>Kumpul semula</b> 1 ke lajur di sebelah kiri.</li>
+      </ul>
+      <p class="note" style="font-size:19px">Semak: 2&nbsp;487 lebih kurang 2&nbsp;500, 3&nbsp;643 lebih kurang 3&nbsp;600. Jawapan lebih kurang 6&nbsp;100.</p>
+    </div>
+    <div class="fig"><div data-lazim="+" data-a="2487" data-b="3643"></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Tambah tiga nombor">
+  <p class="kick">2.1 Tambah · SP 2.1.2</p>
+  <h2>3&nbsp;893 + 46 + 4&nbsp;509 = ?</h2>
+  <p>Tambah dua nombor dahulu, kemudian tambah nombor ketiga.</p>
+  <div class="u2two">
+    <div><p class="u2cap">Langkah 1</p><div data-lazim="+" data-a="3893" data-b="46" data-teks="0"></div></div>
+    <div class="u2arr lk">→</div>
+    <div><p class="u2cap">Langkah 2</p><div data-lazim="+" data-a="3939" data-b="4509" data-teks="0"></div></div>
+  </div>
+  <p class="u2res lk">3&nbsp;893 + 46 + 4&nbsp;509 = <b style="color:var(--op-add)">8&nbsp;448</b></p>
+</section>
+
+<section class="slide" data-title="Tolak dua nombor">
+  <p class="kick">2.2 Tolak · SP 2.2.1</p>
+  <h2>7&nbsp;896 − 3&nbsp;989 = ?</h2>
+  <div class="row">
+    <div class="txt">
+      <ul>
+        <li>Mula dari lajur <b class="pv-sa pvc">sa</b>.</li>
+        <li>Digit atas lebih kecil? <b>Pinjam 1</b> dari lajur di sebelah kiri. 1 puluh = 10 sa.</li>
+        <li>Semak dengan tambah: 3&nbsp;907 + 3&nbsp;989 = 7&nbsp;896.</li>
+      </ul>
+    </div>
+    <div class="fig"><div data-lazim="-" data-a="7896" data-b="3989"></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Tolak dengan sifar">
+  <p class="kick">2.2 Tolak · SP 2.2.1</p>
+  <h2>4&nbsp;000 − 789 = ?</h2>
+  <div class="row">
+    <div class="txt">
+      <p>Lajur sa, puluh dan ratus ialah <b>0</b>. Tidak boleh pinjam dari 0!</p>
+      <ul>
+        <li>Pinjam terus dari lajur <b class="pv-ribu pvc">ribu</b>: 4 jadi 3.</li>
+        <li>Ratus dan puluh menjadi <b>9</b>, sa menjadi <b>10</b>.</li>
+        <li>Kemudian tolak seperti biasa.</li>
+      </ul>
+    </div>
+    <div class="fig"><div data-lazim="-" data-a="4000" data-b="789"></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Tolak berturut-turut">
+  <p class="kick">2.2 Tolak · SP 2.2.2</p>
+  <h2>6&nbsp;093 − 109 − 2&nbsp;462 = ?</h2>
+  <p>Tolak dari kiri ke kanan: tolak nombor kedua dahulu, kemudian nombor ketiga.</p>
+  <div class="u2two">
+    <div><p class="u2cap">Langkah 1</p><div data-lazim="-" data-a="6093" data-b="109" data-teks="0"></div></div>
+    <div class="u2arr lk">→</div>
+    <div><p class="u2cap">Langkah 2</p><div data-lazim="-" data-a="5984" data-b="2462" data-teks="0"></div></div>
+  </div>
+  <p class="u2res lk">6&nbsp;093 − 109 − 2&nbsp;462 = <b style="color:var(--op-sub)">3&nbsp;522</b></p>
+</section>
+
+<section class="slide" data-title="Darab bentuk lazim">
+  <p class="kick">2.3 Darab · SP 2.3.1</p>
+  <h2>145 × 7 = ?</h2>
+  <div class="row">
+    <div class="txt">
+      <ul>
+        <li>Darab setiap digit dengan <b>7</b>, mula dari lajur <b class="pv-sa pvc">sa</b>.</li>
+        <li>Hasil 10 atau lebih? Tulis digit sa, <b>kumpul semula</b> puluhnya ke lajur seterusnya.</li>
+        <li>Ingat sifir 7: 5 × 7 = 35, 4 × 7 = 28, 1 × 7 = 7.</li>
+      </ul>
+    </div>
+    <div class="fig"><div data-lazim="*" data-a="145" data-b="7"></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Darab cara lain">
+  <p class="kick">2.3 Darab · SP 2.3.1</p>
+  <h2>Banyak cara untuk mendarab</h2>
+  <div class="grid g2" style="align-items:start">
+    <div class="card violet"><h3>Cara cerakin: 145 × 7</h3>
+      <table class="u2tb">
+        <tr><td class="x">×</td><td class="h">100</td><td class="h">40</td><td class="h">5</td></tr>
+        <tr><td class="h">7</td><td class="lk">700</td><td class="lk">280</td><td class="lk">35</td></tr>
+      </table>
+      <p class="lk" style="text-align:center;margin-top:10px;font-size:22px">700 + 280 + 35 = <b>1&nbsp;015</b></p>
+    </div>
+    <div class="card water"><h3>Lompat sama besar: 5 × 1&nbsp;200</h3>
+      <div data-garis='{"min":0,"max":6000,"tick":600,"label":1200,"w":520,"h":170,"hops":[[0,1200,"1"],[1200,2400,"2"],[2400,3600,"3"],[3600,4800,"4"],[4800,6000,"5"]]}'></div>
+      <p class="lk" style="text-align:center;font-size:22px">5 lompatan 1&nbsp;200: 5 × 1&nbsp;200 = <b>6&nbsp;000</b></p>
+    </div>
+  </div>
+  <div class="card sun lk" style="margin-top:22px"><p style="margin:0;font-size:22px"><b>Darab = tambah berulang:</b> 1&nbsp;200 + 1&nbsp;200 + 1&nbsp;200 + 1&nbsp;200 + 1&nbsp;200 = <b>6&nbsp;000</b></p></div>
+</section>
+
+<section class="slide" data-title="Darab 10, 100, 1 000">
+  <p class="kick">2.3 Darab · SP 2.3.1</p>
+  <h2>Darab dengan 10, 100 dan 1&nbsp;000</h2>
+  <div class="row">
+    <div class="txt">
+      <p>Tambah sifar di sebelah kanan nombor:</p>
+      <table class="t u2b">
+        <tr class="lk"><td><span class="n">452 × 10</span></td><td>tambah <b>1</b> sifar</td><td><b class="n">4&nbsp;520</b></td></tr>
+        <tr class="lk"><td><span class="n">86 × 100</span></td><td>tambah <b>2</b> sifar</td><td><b class="n">8&nbsp;600</b></td></tr>
+        <tr class="lk"><td><span class="n">7 × 1&nbsp;000</span></td><td>tambah <b>3</b> sifar</td><td><b class="n">7&nbsp;000</b></td></tr>
+        <tr class="lk"><td><span class="n">10 × 452</span></td><td>sama dengan 452 × 10</td><td><b class="n">4&nbsp;520</b></td></tr>
+      </table>
+    </div>
+    <div class="fig"><div data-lazim="*" data-a="86" data-b="100"></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Maksud bahagi">
+  <p class="kick">2.4 Bahagi · SP 2.4.1</p>
+  <h2>Bahagi = kongsi sama banyak</h2>
+  <div class="row">
+    <div class="txt">
+      <p>40 kereta mainan dibahagi sama banyak ke dalam <b>5</b> kotak.</p>
+      <p class="lk">Setiap kotak dapat <b>8</b> buah kereta.</p>
+      <div class="math lk" style="justify-content:flex-start"><span class="nb">40</span><span class="op div">÷</span><span class="nb">5</span><span>=</span><span class="nb">8</span></div>
+      <p class="lk">Semak dengan darab: 5 × 8 = 40 ✓</p>
+      <p class="lk">Bahagi juga <b>tolak berulang</b>: 30 − 10 − 10 − 10 = 0, tolak 3 kali, jadi 30 ÷ 10 = <b>3</b>.</p>
+    </div>
+    <div class="fig"><div data-kumpulan="5,8,🚗,0"></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Bahagi panjang">
+  <p class="kick">2.4 Bahagi · SP 2.4.1</p>
+  <h2>945 ÷ 5 = ?</h2>
+  <div class="row">
+    <div class="txt">
+      <p>Ingat: <b>Bahagi → Darab → Tolak → Turunkan</b>.</p>
+      <ol class="steps">
+        <li><span>9 ÷ 5 = 1, baki 4.</span></li>
+        <li><span>Turunkan 4 → 44. 44 ÷ 5 = 8, baki 4.</span></li>
+        <li><span>Turunkan 5 → 45. 45 ÷ 5 = 9, baki 0.</span></li>
+      </ol>
+      <p class="note" style="font-size:19px">Semak: 189 × 5 = 945 ✓</p>
+    </div>
+    <div class="fig"><div data-lazim="/" data-a="945" data-b="5" data-kecil="1"></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Bahagi 10, 100, 1 000">
+  <p class="kick">2.4 Bahagi · SP 2.4.1</p>
+  <h2>8&nbsp;030 ÷ 100 = ?</h2>
+  <div class="row">
+    <div class="txt">
+      <p>8 dan 80 lebih kecil daripada 100, jadi mula dengan <b>803</b>.</p>
+      <p class="lk">Jawapan: <b>80 baki 30</b>. Baki mesti lebih kecil daripada pembahagi.</p>
+      <table class="t u2b">
+        <tr class="lk"><td><span class="n">9&nbsp;000 ÷ 1&nbsp;000</span></td><td>buang <b>3</b> sifar</td><td><b class="n">9</b></td></tr>
+        <tr class="lk"><td><span class="n">3&nbsp;000 ÷ 100</span></td><td>buang <b>2</b> sifar</td><td><b class="n">30</b></td></tr>
+        <tr class="lk"><td><span class="n">4&nbsp;520 ÷ 10</span></td><td>buang <b>1</b> sifar</td><td><b class="n">452</b></td></tr>
+      </table>
+    </div>
+    <div class="fig"><div data-lazim="/" data-a="8030" data-b="100" data-kecil="1"></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Bergabung: garis nombor">
+  <p class="kick">2.5 Operasi bergabung · SP 2.5.1</p>
+  <h2>22 + 9 − 4 = ?</h2>
+  <p>Operasi bergabung tambah dan tolak: kira <b>dari kiri ke kanan</b>.</p>
+  <div data-garis='{"min":20,"max":32,"tick":1,"label":1,"w":1100,"h":220,"marks":[[22,"mula"]],"hops":[[22,31,"+9"],[31,27,"−4","var(--op-sub)"]]}'></div>
+  <ol class="steps">
+    <li class="lk"><span>Mula di 22, lompat ke kanan 9: 22 + 9 = <b>31</b></span></li>
+    <li class="lk"><span>Dari 31, lompat ke kiri 4: 31 − 4 = <b>27</b></span></li>
+  </ol>
+  <div class="math lk" style="margin-top:14px"><span class="nb">22</span><span class="op add">+</span><span class="nb">9</span><span class="op sub">−</span><span class="nb">4</span><span>=</span><span class="nb">27</span></div>
+</section>
+
+<section class="slide" data-title="Bergabung: bentuk lazim">
+  <p class="kick">2.5 Operasi bergabung · SP 2.5.1</p>
+  <h2>9&nbsp;046 − 3&nbsp;427 + 809 = ?</h2>
+  <p>Tolak dahulu (dari kiri), kemudian tambah.</p>
+  <div class="u2two">
+    <div><p class="u2cap">Langkah 1: tolak</p><div data-lazim="-" data-a="9046" data-b="3427" data-teks="0"></div></div>
+    <div class="u2arr lk">→</div>
+    <div><p class="u2cap">Langkah 2: tambah</p><div data-lazim="+" data-a="5619" data-b="809" data-teks="0"></div></div>
+  </div>
+  <p class="u2res lk">9&nbsp;046 − 3&nbsp;427 + 809 = <b style="color:var(--leaf)">6&nbsp;428</b></p>
+</section>
+
+<section class="slide" data-title="Penggunaan anu">
+  <p class="kick">2.6 Penggunaan anu · SP 2.6.1, 2.6.2</p>
+  <h2>Anu = nombor yang belum diketahui ☐</h2>
+  <table class="t u2anu">
+    <tr><th>Situasi</th><th>Anu</th><th>Ayat matematik</th></tr>
+    <tr><td>Aina ada 24 biji guli. Ibu beri lagi beberapa biji. Sekarang dia ada 56 biji.</td><td><span class="lk">guli daripada ibu</span></td><td class="m"><span class="lk">24 + ☐ = 56</span></td></tr>
+    <tr><td>Ada beberapa biji kuih di kantin. 75 biji dijual. Tinggal 120 biji.</td><td><span class="lk">bilangan asal kuih</span></td><td class="m"><span class="lk">☐ − 75 = 120</span></td></tr>
+    <tr><td>Pak Abu ada beberapa bakul. Setiap bakul ada 24 biji rambutan. Jumlahnya 96 biji.</td><td><span class="lk">bilangan bakul</span></td><td class="m"><span class="lk">☐ × 24 = 96</span></td></tr>
+    <tr><td>Maya kongsi 49 biji belon sama banyak. Setiap kawan dapat 7 biji.</td><td><span class="lk">bilangan kawan</span></td><td class="m"><span class="lk">49 ÷ ☐ = 7</span></td></tr>
+  </table>
+</section>
+
+<section class="slide" data-title="Reka cerita">
+  <p class="kick">2.7 Penyelesaian masalah · SP 2.7.1, 2.7.2</p>
+  <h2>Reka cerita daripada ayat matematik</h2>
+  <div class="grid" style="gap:18px">
+    <div class="card violet u2rc"><p class="u2res">4 × 2&nbsp;450 = <span class="lk">9&nbsp;800</span></p>
+      <p class="u2story lk">Sebuah kilang membungkus 2&nbsp;450 biji telur setiap hari. Dalam 4 hari, kilang itu membungkus <b>9&nbsp;800</b> biji telur.</p></div>
+    <div class="card water u2rc"><p class="u2res">6&nbsp;148 ÷ 5 = <span class="lk">1&nbsp;229 baki 3</span></p>
+      <p class="u2story lk">Cikgu Lim membahagi 6&nbsp;148 helai kertas sama banyak kepada 5 kelas. Setiap kelas dapat <b>1&nbsp;229</b> helai. Baki <b>3</b> helai.</p></div>
+    <div class="card sun u2rc"><p class="u2res">6&nbsp;200 + 750 − 4&nbsp;872 = <span class="lk">2&nbsp;078</span></p>
+      <p class="u2story lk">Perpustakaan ada 6&nbsp;200 buku cerita dan 750 buku sains. 4&nbsp;872 buah buku dipinjam. Tinggal <b>2&nbsp;078</b> buah buku.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Selesaikan masalah">
+  <p class="kick">2.7 Penyelesaian masalah · SP 2.7.3</p>
+  <h2>Air soya di dua buah gerai</h2>
+  <div class="row">
+    <div class="txt">
+      <p>Gerai Pak Ali menjual <b>2&nbsp;615</b> kotak air soya. Gerai Mak Siti menjual <b>1&nbsp;171</b> kotak <b>lebih daripada</b> Gerai Pak Ali. Berapakah jumlah air soya yang dijual oleh kedua-dua gerai?</p>
+      <ol class="steps">
+        <li class="lk"><span><b>Fahami:</b> cari jualan Gerai Mak Siti dahulu, kemudian jumlah.</span></li>
+        <li class="lk"><span><b>Rancang:</b> tambah, kemudian tambah lagi.</span></li>
+        <li class="lk"><span><b>Selesai:</b> 2&nbsp;615 + 1&nbsp;171 = <b>3&nbsp;786</b> &nbsp;→&nbsp; 2&nbsp;615 + 3&nbsp;786 = <b>6&nbsp;401</b></span></li>
+        <li class="lk"><span><b>Semak:</b> 6&nbsp;401 − 3&nbsp;786 = 2&nbsp;615 ✓ &nbsp; Jawapan: <b>6&nbsp;401 kotak</b></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Main dan belajar: KBAT">
+  <p class="kick">Main dan belajar · KBAT</p>
+  <h2>Kad hijau dan kad kuning</h2>
+  <div class="row">
+    <div class="txt">
+      <p>Jumlah kad hijau dan kad kuning ialah <b>8&nbsp;295</b> keping. Kad hijau <b>2 kali</b> kad kuning. Berapakah kad kuning?</p>
+      <ol class="steps">
+        <li class="lk"><span>Lukis model bar: kuning 1 bahagian, hijau 2 bahagian. Semuanya <b>3</b> bahagian.</span></li>
+        <li class="lk"><span>8&nbsp;295 ÷ 3 = <b>2&nbsp;765</b> → kad kuning</span></li>
+        <li class="lk"><span>Kad hijau: 2 × 2&nbsp;765 = 5&nbsp;530. Semak: 2&nbsp;765 + 5&nbsp;530 = 8&nbsp;295 ✓</span></li>
+      </ol>
+    </div>
+    <div class="fig">
+      <svg class="u2bar" viewBox="0 0 470 250" width="470" role="img" aria-label="Model bar: kuning satu bahagian, hijau dua bahagian, jumlah 8 295">
+        <text x="0" y="70" font-size="22">Kuning</text>
+        <rect x="100" y="40" width="110" height="46" rx="8" fill="var(--sun-soft)" stroke="var(--sun)" stroke-width="4"/>
+        <text x="0" y="150" font-size="22">Hijau</text>
+        <rect x="100" y="120" width="110" height="46" rx="8" fill="var(--leaf-soft)" stroke="var(--leaf)" stroke-width="4"/>
+        <rect x="210" y="120" width="110" height="46" rx="8" fill="var(--leaf-soft)" stroke="var(--leaf)" stroke-width="4"/>
+        <path d="M340 40 q14 0 14 14 v44 q0 12 12 12 q-12 0 -12 12 v32 q0 12 -14 12" fill="none" stroke="var(--violet)" stroke-width="4"/>
+        <text x="372" y="118" font-size="24" fill="var(--violet)">8&nbsp;295</text>
+        <text x="155" y="214" font-size="20" text-anchor="middle">1 bahagian = ?</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Kuiz pantas">
+  <p class="kick">Uji minda</p>
+  <h2>Klik soalan untuk melihat jawapan</h2>
+  <div class="qz">
+    <details><summary>3&nbsp;518 + 542 + 2&nbsp;345 = ?</summary><p>6&nbsp;405</p></details>
+    <details><summary>8&nbsp;002 − 5&nbsp;128 = ?</summary><p>2&nbsp;874</p></details>
+    <details><summary>398 × 4 = ?</summary><p>1&nbsp;592</p></details>
+    <details><summary>643 ÷ 5 = ?</summary><p>128 baki 3</p></details>
+    <details><summary>2&nbsp;450 + 5&nbsp;892 − 4&nbsp;756 = ?</summary><p>3&nbsp;586 (8&nbsp;342 − 4&nbsp;756)</p></details>
+    <details><summary>☐ ÷ 4 = 213 baki 1. Apakah nombor ☐?</summary><p>853 (213 × 4 = 852, 852 + 1 = 853)</p></details>
+  </div>
+</section>
+
+<section class="slide" data-title="Rumusan">
+  <p class="kick">Ingat!</p>
+  <h2>Rumusan Unit 2</h2>
+  <div class="grid g2">
+    <div class="card leaf"><h3>+ Tambah</h3><ul><li>Susun ikut nilai tempat, mula dari sa.</li><li>10 atau lebih → kumpul semula.</li></ul></div>
+    <div class="card berry"><h3>− Tolak</h3><ul><li>Digit atas kecil → pinjam 1 dari kiri.</li><li>Tolak berturut-turut: dari kiri ke kanan.</li></ul></div>
+    <div class="card violet"><h3>× Darab</h3><ul><li>Darab setiap digit, kumpul semula.</li><li>× 10, 100, 1&nbsp;000 → tambah 1, 2, 3 sifar.</li></ul></div>
+    <div class="card water"><h3>÷ Bahagi</h3><ul><li>Bahagi → darab → tolak → turunkan.</li><li>Baki mesti lebih kecil daripada pembahagi.</li></ul></div>
+  </div>
+  <div class="card sun" style="margin-top:20px"><p style="margin:0;font-size:21px"><b>Operasi bergabung + dan −:</b> kira dari kiri ke kanan. <b>Anu ☐</b> ialah nombor yang belum diketahui.</p></div>
+</section>
+
+<section class="slide title" data-title="Penutup">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Syabas!</p>
+      <div class="big">Jom berlatih<br><span>di Makmal Matematik</span></div>
+      <p>Tukar nombor, pilih + − × ÷ dan lihat jalan kira langkah demi langkah.</p>
+      <a class="cta" href="../index.html#unit2">Buka latihan &amp; makmal Unit 2</a>
+    </div>
+    <div class="fig"><div class="u2ops" aria-hidden="true"><span style="background:var(--op-add)">+</span><span style="background:var(--op-sub)">−</span><span style="background:var(--op-mul)">×</span><span style="background:var(--op-div)">÷</span></div></div>
+  </div>
+</section>
+
+</div></div>
+<nav class="bar" aria-label="Kawalan slaid">
+  <button class="b" id="prev" aria-label="Slaid sebelum">‹</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button class="b" id="next" aria-label="Slaid seterusnya">›</button>
+  <button class="b stp" id="step" title="Tunjuk langkah seterusnya dalam slaid ini (→)">👣 Langkah</button>
+  <span class="ttl" id="ttl"></span>
+  <span class="prog" aria-hidden="true"><i id="prog"></i></span>
+  <button class="b hide-s" id="theme" title="Tukar tema">Tema</button>
+  <button class="b hide-s" id="print" title="Cetak atau simpan sebagai PDF">Cetak</button>
+  <button class="b" id="fs" title="Skrin penuh (F)">⛶</button>
+  <a class="b hide-s" href="index.html" title="Senarai slaid semua unit">Semua unit</a>
+  <a class="b" href="../index.html" title="Kembali ke latihan dan makmal">Latihan</a>
+</nav>
+<script src="../js/21-teras-makmal.js"></script>
+<script src="slaid.js"></script>
+</body>
+</html>

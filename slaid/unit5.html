@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slaid Unit 5 Masa dan Waktu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/matematik.css">
+<link rel="stylesheet" href="slaid.css">
+<style>
+/* tambahan Unit 5 (jam, kalendar, bentuk lazim berunit) */
+.jam svg{display:block}
+.jam .fc{fill:var(--slide);stroke:var(--water);stroke-width:8}
+.jam .tk{stroke:var(--muted);stroke-width:1.6}.jam .tk.b{stroke:var(--ink);stroke-width:3.6}
+.jam text{font-family:var(--display);font-weight:700;font-size:23px;fill:var(--ink)}
+.jam .hh{stroke:var(--soil);stroke-width:10;stroke-linecap:round}.jam .mh{stroke:var(--water);stroke-width:6.5;stroke-linecap:round}
+.jam .pin{fill:var(--ink)}
+.dig{display:inline-flex;align-items:baseline;gap:10px;background:#132033;color:#7CFFB2;font-family:var(--display);font-weight:700;border-radius:14px;padding:4px 18px;border:3px solid #33476B}
+.dig b{font-size:46px}.dig i{font-style:normal;color:#FFE08A;font-size:22px}
+.kal{border-collapse:separate;border-spacing:4px;font-family:var(--display);font-weight:700}
+.kal th{background:var(--water);color:#fff;font-size:15px;padding:4px 6px;border-radius:8px}
+.kal th:first-child{background:var(--berry)}
+.kal td{width:62px;height:44px;background:var(--panel);border:2px solid var(--line);border-radius:10px;font-size:20px;vertical-align:top;padding:2px 7px;position:relative}
+.kal td.e{background:none;border:none}
+.kal td.sun{color:var(--berry)}
+.kal td.hi{background:var(--leaf-soft);border-color:var(--leaf)}
+.kal td.tg{background:var(--sun-soft);border-color:var(--sun);box-shadow:0 0 0 3px var(--sun)}
+.kal td small{display:block;font-size:10px;line-height:1;color:var(--berry)}
+.kol{border-collapse:collapse;font-family:var(--display);font-weight:700;font-size:34px}
+.kol th{font-size:17px;color:#fff;padding:3px 12px;border-radius:8px 8px 0 0}
+.kol th.j{background:var(--water)}.kol th.m{background:var(--soil)}
+.kol td{padding:2px 14px;text-align:center;min-width:70px}
+.kol td.op{color:var(--leaf);min-width:30px}.kol td.op.sub{color:var(--berry)}.kol td.op.mul{color:var(--water)}
+.kol tr.ul td:nth-child(2),.kol tr.ul td:nth-child(3){border-bottom:3px solid var(--ink)}
+.kol tr.dl td:nth-child(2),.kol tr.dl td:nth-child(3){border-bottom:6px double var(--ink);color:var(--water)}
+.kol td.nt{font-family:var(--body);font-weight:400;font-size:20px;text-align:left;color:var(--muted);min-width:0}
+.kol td.nt b{color:var(--ink)}
+.kol td.x{text-decoration:line-through;text-decoration-color:var(--berry);color:var(--muted)}
+.kol .sm{font-size:22px;color:var(--berry)}
+.pill5{display:inline-block;font-family:var(--display);font-weight:700;border-radius:999px;padding:2px 14px;color:#fff}
+.bar5{display:flex;gap:3px;padding:3px;border:3px solid var(--water);border-radius:10px;width:fit-content}
+.bar5 i{display:block;width:9px;height:34px;border-radius:3px;background:var(--water)}
+.bar5.p{border-color:var(--soil)}.bar5.p i{background:var(--soil)}.bar5.p i.o{background:var(--soil-soft)}
+.big2,.card p.big2{font-family:var(--display);font-weight:700;font-size:30px;margin:4px 0}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="deck" id="deck">
+
+<section class="slide title" data-title="Tajuk">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Matematik Tahun 3 · KSSR Semakan · Sukatan dan Geometri</p>
+      <div class="big">Unit 5<br><span>Masa dan Waktu</span></div>
+      <p style="font-size:26px">Baca jam, tukar unit masa, guna kalendar, dan kira masa dengan + − × ÷.</p>
+    </div>
+    <div class="fig" style="flex-direction:column;gap:16px"><div class="jam" data-jam="7:30" data-size="300"></div><div class="dig"><b>7:30</b><i>pagi</i></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Objektif">
+  <p class="kick">Apa yang kita pelajari</p>
+  <h2>Objektif pembelajaran</h2>
+  <div class="grid g3" style="gap:14px">
+    <div class="card leaf"><h3>5.1 Waktu</h3><p>Baca jadual waktu dan waktu sebelum, semasa, selepas aktiviti.</p></div>
+    <div class="card water"><h3>5.2 Perkaitan masa</h3><p>Minggu–hari, tahun–bulan, jam–minit, minit–saat.</p></div>
+    <div class="card violet"><h3>5.3 Kalendar</h3><p>Dapatkan maklumat daripada kalendar Masihi.</p></div>
+    <div class="card sun"><h3>5.4 – 5.6 Tambah &amp; tolak</h3><p>Hingga tiga nilai masa, termasuk operasi bergabung.</p></div>
+    <div class="card berry"><h3>5.7 – 5.8 Darab &amp; bahagi</h3><p>Masa dengan nombor satu digit.</p></div>
+    <div class="card soil"><h3>5.9 Selesaikan masalah</h3><p>Reka cerita dan selesaikan masalah harian.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Sistem 12 jam">
+  <p class="kick">5.1 Waktu dalam jam dan minit</p>
+  <h2>Pagi, tengah hari, petang, malam</h2>
+  <div class="grid g4" style="gap:16px;margin-bottom:18px">
+    <div class="card sun" style="text-align:center"><div style="font-size:48px">🌅</div><h3>Pagi</h3><p>selepas 12 tengah malam hingga sebelum 12 tengah hari</p><p class="big2">7:15 pagi</p></div>
+    <div class="card leaf" style="text-align:center"><div style="font-size:48px">☀️</div><h3>Tengah hari</h3><p>sekitar pukul 12 hingga 1 lebih</p><p class="big2">1:00 tengah hari</p></div>
+    <div class="card soil" style="text-align:center"><div style="font-size:48px">🌇</div><h3>Petang</h3><p>selepas tengah hari hingga senja</p><p class="big2">5:30 petang</p></div>
+    <div class="card violet" style="text-align:center"><div style="font-size:48px">🌙</div><h3>Malam</h3><p>selepas senja hingga 12 tengah malam</p><p class="big2">9:30 malam</p></div>
+  </div>
+  <p class="lk" style="font-size:24px">🕛 <b>12:00 tengah malam</b> ialah permulaan hari baharu. Sistem 12 jam guna perkataan <b>pagi / tengah hari / petang / malam</b>.</p>
+</section>
+
+<section class="slide" data-title="Membaca jam">
+  <p class="kick">5.1 Waktu dalam jam dan minit</p>
+  <h2>Membaca jam analog</h2>
+  <div class="row">
+    <div class="fig"><div class="jam" data-jam="3:30" data-size="360"></div></div>
+    <div class="txt">
+      <ol class="steps">
+        <li class="lk"><span><b style="color:var(--soil)">Jarum pendek</b> (jam) sudah melepasi 3 → pukul <b>3</b>.</span></li>
+        <li class="lk"><span><b style="color:var(--water)">Jarum panjang</b> (minit) menunjuk 6 → kira 5, 10, 15, 20, 25, 30 → <b>30 minit</b>.</span></li>
+        <li class="lk"><span>Waktu murid pulang dari sekolah → sebelah <b>petang</b>.</span></li>
+        <li class="lk"><span>Jawapan: <span class="dig"><b>3:30</b><i>petang</i></span></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Jadual waktu">
+  <p class="kick">5.1 Jadual waktu</p>
+  <h2>Jadual Hari Sukan</h2>
+  <div class="row" style="align-items:flex-start">
+    <div class="txt">
+      <table class="t">
+        <thead><tr><th>Waktu</th><th>Aktiviti</th></tr></thead>
+        <tbody>
+          <tr><td>7:30 pagi</td><td>Perhimpunan</td></tr>
+          <tr><td>8:00 pagi</td><td>Perbarisan rumah sukan</td></tr>
+          <tr class="hi"><td>9:15 pagi</td><td>Acara balapan</td></tr>
+          <tr><td>11:45 pagi</td><td>Penyampaian hadiah</td></tr>
+          <tr><td>12:30 tengah hari</td><td>Bersurai</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="txt" style="flex:1">
+      <div class="qz">
+        <details><summary>Bilakah acara balapan bermula?</summary><p>9:15 pagi</p></details>
+        <details><summary>Aktiviti <i>sebelum</i> acara balapan?</summary><p>Perbarisan rumah sukan (8:00 pagi)</p></details>
+        <details><summary>Aktiviti <i>selepas</i> acara balapan?</summary><p>Penyampaian hadiah (11:45 pagi)</p></details>
+        <details><summary>Pukul berapakah murid bersurai?</summary><p>12:30 tengah hari</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Perkaitan masa">
+  <p class="kick">5.2 Perkaitan dalam masa</p>
+  <h2>Ingat empat perkaitan ini!</h2>
+  <div class="grid g4" style="gap:18px">
+    <div class="card water" style="text-align:center"><div style="font-size:52px">📅</div><p class="big2">1 minggu</p><p class="big2" style="color:var(--water)">= 7 hari</p></div>
+    <div class="card violet" style="text-align:center"><div style="font-size:52px">🗓️</div><p class="big2">1 tahun</p><p class="big2" style="color:var(--violet)">= 12 bulan</p></div>
+    <div class="card soil" style="text-align:center"><div style="font-size:52px">🕐</div><p class="big2">1 jam</p><p class="big2" style="color:var(--soil)">= 60 minit</p></div>
+    <div class="card leaf" style="text-align:center"><div style="font-size:52px">⏱️</div><p class="big2">1 minit</p><p class="big2" style="color:var(--leaf)">= 60 saat</p></div>
+  </div>
+  <p class="lk" style="font-size:24px;margin-top:24px">Unit besar → unit kecil: <b>darab</b> (× 60, × 7, × 12). Unit kecil → unit besar: <b>bahagi</b> (÷ 60, ÷ 7, ÷ 12).</p>
+</section>
+
+<section class="slide" data-title="Tukar unit masa">
+  <p class="kick">5.2 Tukar unit masa</p>
+  <h2>Jam ↔ minit</h2>
+  <div class="grid g2" style="gap:28px">
+    <div class="card water">
+      <h3>5 jam 45 minit = ? minit</h3>
+      <p class="lk">5 jam = 5 × 60 = <b>300 minit</b></p>
+      <p class="lk">300 + 45 = <b>345 minit</b></p>
+      <div class="lk" data-bar5="5,45" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"></div>
+    </div>
+    <div class="card soil">
+      <h3>200 minit = ? jam ? minit</h3>
+      <p class="lk">200 ÷ 60 = <b>3 baki 20</b> (3 × 60 = 180)</p>
+      <p class="lk">3 kumpulan 60 minit = <b>3 jam</b>, baki <b>20 minit</b></p>
+      <p class="lk big2" style="font-size:30px">200 minit = 3 jam 20 minit</p>
+      <div class="lk" data-bar5="3,20" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"></div>
+    </div>
+  </div>
+  <p class="note">Bar biru = 1 jam (60 minit). Bar jingga = minit yang tinggal.</p>
+</section>
+
+<section class="slide" data-title="Kalendar">
+  <p class="kick">5.3 Kalendar</p>
+  <h2>Kalendar Ogos 2026</h2>
+  <div class="row" style="align-items:flex-start">
+    <div class="fig"><div data-kalendar="2026-8" data-tanda="1,8,15,22,29" data-sasar="31"></div></div>
+    <div class="txt">
+      <ul>
+        <li class="lk">Bulan Ogos ada <b>31 hari</b>.</li>
+        <li class="lk">1 Ogos 2026 jatuh pada hari <b>Sabtu</b>.</li>
+        <li class="lk">Ada <b>5 hari Sabtu</b>: 1, 8, 15, 22, 29.</li>
+        <li class="lk">Hari Kebangsaan, 31 Ogos 2026, jatuh pada hari <b>Isnin</b>.</li>
+        <li class="lk">2 minggu selepas 10 Ogos (Isnin) ialah <b>24 Ogos</b> (Isnin juga!).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Tambah masa">
+  <p class="kick">5.4 Tambah masa</p>
+  <h2>3 jam 45 minit + 2 jam 30 minit</h2>
+  <table class="kol">
+    <tr><th></th><th class="j">jam</th><th class="m">minit</th><th></th></tr>
+    <tr><td></td><td>3</td><td>45</td><td></td></tr>
+    <tr class="ul"><td class="op">+</td><td>2</td><td>30</td><td></td></tr>
+    <tr class="lk"><td></td><td>5</td><td>75</td><td class="nt">Tambah: 45 + 30 = <b>75 minit</b>, 3 + 2 = <b>5 jam</b></td></tr>
+    <tr class="lk"><td></td><td class="sm">+ 1</td><td class="sm">− 60</td><td class="nt">75 minit lebih daripada 60. <b>60 minit = 1 jam</b> (kumpul semula)</td></tr>
+    <tr class="lk dl"><td></td><td>6</td><td>15</td><td class="nt">Jawapan: <b>6 jam 15 minit</b></td></tr>
+  </table>
+  <p class="note">Ingat: minit hanya sampai 59. Jika 60 minit atau lebih, tukar 60 minit kepada 1 jam.</p>
+</section>
+
+<section class="slide" data-title="Tolak masa">
+  <p class="kick">5.5 Tolak masa</p>
+  <h2>6 jam 10 minit − 2 jam 35 minit</h2>
+  <table class="kol">
+    <tr><th></th><th class="j">jam</th><th class="m">minit</th><th></th></tr>
+    <tr><td></td><td>6</td><td>10</td><td></td></tr>
+    <tr class="ul"><td class="op sub">−</td><td>2</td><td>35</td><td></td></tr>
+    <tr class="lk"><td></td><td class="sm">5</td><td class="sm">70</td><td class="nt">10 minit tidak cukup. <b>Pinjam 1 jam = 60 minit</b>: 60 + 10 = 70</td></tr>
+    <tr class="lk"><td></td><td></td><td>35</td><td class="nt">minit: 70 − 35 = <b>35</b></td></tr>
+    <tr class="lk dl"><td></td><td>3</td><td>35</td><td class="nt">jam: 5 − 2 = <b>3</b>. Jawapan: <b>3 jam 35 minit</b></td></tr>
+  </table>
+  <p class="lk" style="font-size:22px;margin-top:14px">Satu unit: <b>51 minit − 24 minit = 27 minit</b> · <b>43 saat − 39 saat = 4 saat</b></p>
+</section>
+
+<section class="slide" data-title="Operasi bergabung">
+  <p class="kick">5.6 Operasi bergabung tambah dan tolak</p>
+  <h2>Buat dari kiri ke kanan</h2>
+  <div class="eq" style="font-size:30px">3 jam 25 minit <span class="op add">+</span> 2 jam 50 minit <span class="op sub">−</span> 1 jam 40 minit</div>
+  <ol class="steps">
+    <li class="lk"><span><b>Tambah dahulu:</b> 25 + 50 = 75 minit = 1 jam 15 minit. 3 + 2 + 1 = 6 → <b>6 jam 15 minit</b></span></li>
+    <li class="lk"><span><b>Tolak:</b> 15 minit tidak cukup untuk ditolak 40 minit. Pinjam 1 jam → <b>5 jam 75 minit</b></span></li>
+    <li class="lk"><span>75 − 40 = 35 minit, 5 − 1 = 4 jam</span></li>
+    <li class="lk"><span>Jawapan: <b class="big2" style="color:var(--leaf)">4 jam 35 minit</b></span></li>
+  </ol>
+</section>
+
+<section class="slide" data-title="Darab masa">
+  <p class="kick">5.7 Darab masa</p>
+  <h2>Darab dengan nombor satu digit</h2>
+  <div class="grid g2" style="gap:28px;align-items:start">
+    <div>
+      <h3>3 × 2 jam 25 minit</h3>
+      <table class="kol" style="font-size:30px">
+        <tr><th></th><th class="j">jam</th><th class="m">minit</th></tr>
+        <tr><td></td><td>2</td><td>25</td></tr>
+        <tr class="ul"><td class="op mul">×</td><td></td><td>3</td></tr>
+        <tr class="lk"><td></td><td>6</td><td>75</td></tr>
+        <tr class="lk dl"><td></td><td>7</td><td>15</td></tr>
+      </table>
+      <p class="lk" style="font-size:19px">75 minit = 1 jam 15 minit → 6 + 1 = <b>7 jam 15 minit</b></p>
+    </div>
+    <div>
+      <h3>4 × 35 minit (satu unit)</h3>
+      <div data-lazim="*" data-a="35" data-b="4" data-kecil="1" data-teks="0"></div>
+      <p class="lk" style="font-size:19px">140 minit = 120 + 20 = <b>2 jam 20 minit</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Bahagi masa">
+  <p class="kick">5.8 Bahagi masa</p>
+  <h2>Bahagi dengan nombor satu digit</h2>
+  <div class="grid g2" style="gap:28px;align-items:start">
+    <div>
+      <h3>156 saat ÷ 3</h3>
+      <div data-lazim="/" data-a="156" data-b="3" data-kecil="1" data-teks="0"></div>
+    </div>
+    <div>
+      <h3>9 jam 20 minit ÷ 4</h3>
+      <ol class="steps">
+        <li class="lk"><span>Jam: 9 ÷ 4 = <b>2</b> baki <b>1 jam</b></span></li>
+        <li class="lk"><span>Baki 1 jam = 60 minit. 60 + 20 = <b>80 minit</b></span></li>
+        <li class="lk"><span>Minit: 80 ÷ 4 = <b>20</b></span></li>
+        <li class="lk"><span>Jawapan: <b>2 jam 20 minit</b></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Selesaikan masalah">
+  <p class="kick">5.9 Penyelesaian masalah</p>
+  <h2>Latihan piano Mei Ling</h2>
+  <p>Mei Ling berlatih piano <b>50 minit</b> pada hari Sabtu. Pada hari Ahad, dia berlatih <b>3 kali</b> masa itu. Berapakah jumlah masa latihannya, dalam jam dan minit?</p>
+  <ol class="steps">
+    <li class="lk"><span><b>Faham:</b> Sabtu 50 minit. Ahad 3 × 50 minit. Cari jumlah.</span></li>
+    <li class="lk"><span><b>Rancang:</b> darab dahulu, kemudian tambah, akhirnya tukar kepada jam dan minit.</span></li>
+    <li class="lk"><span><b>Kira:</b> 3 × 50 = 150 minit. 50 + 150 = 200 minit = <b>3 jam 20 minit</b>.</span></li>
+    <li class="lk"><span><b>Semak:</b> 3 jam 20 minit = 180 + 20 = 200 minit ✓</span></li>
+  </ol>
+</section>
+
+<section class="slide" data-title="Main dan belajar">
+  <p class="kick">Main dan belajar · KBAT</p>
+  <h2>Dua jawapan yang mungkin!</h2>
+  <div class="row">
+    <div class="txt">
+      <p>Ali mengambil masa <b>1 jam 40 minit</b> untuk menyiapkan model kapal. Beza masa Ali dengan Ravi ialah <b>25 minit</b>.</p>
+      <p>Berapakah masa yang mungkin diambil oleh Ravi?</p>
+      <p class="lk">🐢 Jika Ravi lebih lambat: 1 jam 40 minit + 25 minit = 1 jam 65 minit = <b>2 jam 5 minit</b></p>
+      <p class="lk">🐇 Jika Ravi lebih cepat: 1 jam 40 minit − 25 minit = <b>1 jam 15 minit</b></p>
+    </div>
+    <div class="fig" style="font-size:120px">🚢</div>
+  </div>
+  <p class="note">Cuba dalam makmal: tab <b>Kira Masa</b>, pilih + dan −.</p>
+</section>
+
+<section class="slide" data-title="Kuiz pantas">
+  <p class="kick">Uji minda</p>
+  <h2>Klik soalan untuk melihat jawapan</h2>
+  <div class="grid g2" style="gap:12px">
+    <div class="qz">
+      <details><summary>4 jam = ? minit</summary><p>240 minit</p></details>
+      <details><summary>180 saat = ? minit</summary><p>3 minit</p></details>
+      <details><summary>2 minggu = ? hari</summary><p>14 hari</p></details>
+      <details><summary>250 minit = ? jam ? minit</summary><p>4 jam 10 minit</p></details>
+    </div>
+    <div class="qz">
+      <details><summary>2 jam 35 minit + 1 jam 50 minit</summary><p>4 jam 25 minit</p></details>
+      <details><summary>36 minit 16 saat − 18 minit 45 saat</summary><p>17 minit 31 saat</p></details>
+      <details><summary>4 × 1 jam 15 minit</summary><p>5 jam</p></details>
+      <details><summary>296 saat ÷ 8</summary><p>37 saat</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Rumusan">
+  <p class="kick">Rumusan</p>
+  <h2>Apa yang kita tahu?</h2>
+  <div class="grid g2" style="gap:18px">
+    <div class="card water"><h3>🕒 Waktu</h3><p>Jarum pendek = jam, jarum panjang = minit. Sistem 12 jam: pagi, tengah hari, petang, malam.</p></div>
+    <div class="card violet"><h3>🔁 Perkaitan</h3><p>1 minggu = 7 hari · 1 tahun = 12 bulan · 1 jam = 60 minit · 1 minit = 60 saat.</p></div>
+    <div class="card leaf"><h3>➕➖ Tambah &amp; tolak</h3><p>Kira unit kecil dahulu. Kumpul semula atau pinjam <b>60</b>, bukan 10!</p></div>
+    <div class="card soil"><h3>✖️➗ Darab &amp; bahagi</h3><p>Darab: tukar 60 minit/saat kepada 1 jam/minit. Bahagi: tukar baki jam kepada minit.</p></div>
+  </div>
+</section>
+
+<section class="slide title" data-title="Penutup">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Syabas!</p>
+      <div class="big">Jom berlatih<br><span>Masa dan Waktu</span></div>
+      <p style="font-size:24px">Seret jarum jam, tukar unit, kira masa dan baca kalendar dalam Makmal Matematik.</p>
+      <a class="cta" href="../index.html#unit5">Buka latihan &amp; makmal Unit 5</a>
+    </div>
+    <div class="fig"><div class="jam" data-jam="10:10" data-size="300"></div></div>
+  </div>
+</section>
+
+</div></div>
+<nav class="bar" aria-label="Kawalan slaid">
+  <button class="b" id="prev" aria-label="Slaid sebelum">‹</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button class="b" id="next" aria-label="Slaid seterusnya">›</button>
+  <button class="b stp" id="step" title="Tunjuk langkah seterusnya dalam slaid ini (→)">👣 Langkah</button>
+  <span class="ttl" id="ttl"></span>
+  <span class="prog" aria-hidden="true"><i id="prog"></i></span>
+  <button class="b hide-s" id="theme" title="Tukar tema">Tema</button>
+  <button class="b hide-s" id="print" title="Cetak atau simpan sebagai PDF">Cetak</button>
+  <button class="b" id="fs" title="Skrin penuh (F)">⛶</button>
+  <a class="b hide-s" href="index.html" title="Senarai slaid semua unit">Semua unit</a>
+  <a class="b" href="../index.html" title="Kembali ke latihan dan makmal">Latihan</a>
+</nav>
+<script>
+/* Unit 5: lukis jam analog [data-jam="h:mm"] dan kalendar [data-kalendar="yyyy-m"] */
+(function(){
+  const NS='http://www.w3.org/2000/svg';
+  document.querySelectorAll('[data-jam]').forEach(e=>{const [h,m]=e.dataset.jam.split(':').map(Number),sz=+e.dataset.size||300;
+    let s=`<svg xmlns="${NS}" viewBox="-120 -120 240 240" width="${sz}" height="${sz}" role="img" aria-label="Jam menunjukkan ${e.dataset.jam}"><circle r="112" class="fc"/>`;
+    for(let i=0;i<60;i++){const a=i*Math.PI/30,b=i%5===0,r1=b?91:98;s+=`<line class="tk${b?' b':''}" x1="${(Math.sin(a)*r1).toFixed(1)}" y1="${(-Math.cos(a)*r1).toFixed(1)}" x2="${(Math.sin(a)*104).toFixed(1)}" y2="${(-Math.cos(a)*104).toFixed(1)}"/>`;}
+    for(let i=1;i<=12;i++){const a=i*Math.PI/6;s+=`<text x="${(Math.sin(a)*73).toFixed(1)}" y="${(-Math.cos(a)*73+8).toFixed(1)}" text-anchor="middle">${i}</text>`;}
+    s+=`<line class="mh" x1="0" y1="16" x2="0" y2="-86" transform="rotate(${m*6})"/><line class="hh" x1="0" y1="12" x2="0" y2="-54" transform="rotate(${(h%12)*30+m*.5})"/><circle r="7" class="pin"/></svg>`;
+    e.innerHTML=s;});
+  document.querySelectorAll('[data-bar5]').forEach(e=>{const [j,m]=e.dataset.bar5.split(',').map(Number),cell=k=>'<i'+(k?'':' class="o"')+'></i>';let s='';
+    for(let i=0;i<j;i++)s+='<span class="bar5">'+Array.from({length:12},()=>cell(1)).join('')+'</span>';
+    if(m)s+='<span class="bar5 p">'+Array.from({length:12},(_,i)=>cell(i<m/5)).join('')+'</span>';e.innerHTML=s;});
+  const HARI=['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'],EV={'31-8':'H. Kebangsaan','1-5':'H. Pekerja','16-9':'H. Malaysia'};
+  document.querySelectorAll('[data-kalendar]').forEach(e=>{const [y,m]=e.dataset.kalendar.split('-').map(Number),n=new Date(y,m,0).getDate(),f=new Date(y,m-1,1).getDay();
+    const tanda=(e.dataset.tanda||'').split(',').map(Number),sas=+e.dataset.sasar||0;
+    let s='<table class="kal"><tr>'+HARI.map(h=>`<th>${h}</th>`).join('')+'</tr><tr>';
+    for(let i=0;i<f;i++)s+='<td class="e"></td>';
+    for(let d=1;d<=n;d++){const w=(f+d-1)%7;if(w===0&&d>1)s+='</tr><tr>';const c=[w===0?'sun':'',tanda.includes(d)?'hi':'',d===sas?'tg':''].join(' ');s+=`<td class="${c}">${d}${EV[d+'-'+m]?'<small>'+EV[d+'-'+m]+'</small>':''}</td>`;}
+    e.innerHTML=s+'</tr></table>';});
+})();
+</script>
+<script src="../js/21-teras-makmal.js"></script>
+<script src="slaid.js"></script>
+</body>
+</html>

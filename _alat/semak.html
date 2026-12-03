@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><title>memuat</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+html,body{margin:0;background:#fff;overflow:visible;height:auto}
+.pdfv{position:static;display:block;background:#fff}
+.sheet{position:relative;width:var(--pw);overflow:hidden}
+.sheet img{display:block;width:100%}
+.grid{position:absolute;inset:0;pointer-events:none}
+</style></head>
+<body>
+<!-- Alat semakan kedudukan jawapan. Buka terus (file://) : _alat/semak.html?p=20
+     p = halaman PDF, w = lebar (px), grid=0 sembunyi grid, ans=0 sembunyi jawapan.
+     Grid: setiap garisan = 1% (garisan tebal setiap 5%). -->
+<div class="pdfv show-ans"><div class="pdfv-page"><div class="sheet" id="sheet"><img id="im" alt=""><svg class="grid" id="grid"></svg><div class="ans" id="ans"></div></div></div></div>
+<script src="../js/37-lapisan-jawapan.js"></script>
+<script>
+const Q=new URLSearchParams(location.search),P=+Q.get("p")||5,W=+Q.get('w')||1200,GRID=Q.get('grid')!=='0',ANS=Q.get('ans')!=='0';
+const files=[];for(let n=1;n<=9;n++)files.push(`../js/${40+n}-jawapan-unit${n}.js?t=${Date.now()}`);files.push(`../js/50-jawapan-ujian-progresif.js?t=${Date.now()}`);
+function load(src){return new Promise(r=>{const s=document.createElement('script');s.src=src;s.onload=s.onerror=r;document.head.appendChild(s);});}
+const sh=document.getElementById('sheet');sh.style.setProperty('--pw',W+'px');
+Promise.all(files.map(load)).then(()=>new Promise((ok,no)=>{const im=document.getElementById('im');im.onload=()=>ok(im);im.onerror=()=>no(new Error('imej tiada'));im.src='../pdf/halaman/p'+String(P).padStart(3,'0')+'.jpg';}))
+.then(im=>{
+  sh.style.setProperty('--ar',im.naturalWidth/im.naturalHeight);const H=Math.round(W*im.naturalHeight/im.naturalWidth),g=document.getElementById('grid');g.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  if(GRID){let s='';
+    for(let i=1;i<100;i++){const x=W*i/100,y=H*i/100,maj=i%5===0;
+      s+=`<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="${maj?'rgba(0,90,255,.55)':'rgba(0,150,255,.18)'}" stroke-width="${maj?1:.6}"/>`;
+      s+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${maj?'rgba(0,90,255,.55)':'rgba(0,150,255,.18)'}" stroke-width="${maj?1:.6}"/>`;
+      if(maj){[[x+2,12],[x+2,H-4]].forEach(([a,b])=>s+=`<text x="${a}" y="${b}" font-size="11" fill="#0047d6" font-family="Arial" font-weight="700">${i}</text>`);
+        [[2,y-2],[W-20,y-2]].forEach(([a,b])=>s+=`<text x="${a}" y="${b}" font-size="11" fill="#0047d6" font-family="Arial" font-weight="700">${i}</text>`);}
+    }g.innerHTML=s;}
+  if(ANS)PBDJawapan.lukis(document.getElementById('ans'),P);
+  document.title='siap '+H;
+}).catch(e=>{document.title='ralat '+e.message;});
+</script>
+</body></html>

@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Bina imej halaman Modul PBD</title>
+<!-- Dibuka oleh _alat/bina-imej.ps1 (Chrome tanpa kepala, --allow-file-access-from-files). -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const docP=pdfjsLib.getDocument({url:'../pdf/matematik-t3.pdf'}).promise;
+docP.then(d=>{document.title='siap '+d.numPages;},e=>{document.title='ralat '+e.message;});
+/* Kembalikan halaman p sebagai data URL JPEG dengan lebar w px. */
+window.render=(p,w,q)=>docP.then(d=>d.getPage(p)).then(page=>{
+  const v1=page.getViewport({scale:1}),v=page.getViewport({scale:w/v1.width});
+  const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+  return page.render({canvasContext:x,viewport:v}).promise.then(()=>c.toDataURL('image/jpeg',q));
+});
+</script>

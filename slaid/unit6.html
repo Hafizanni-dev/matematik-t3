@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slaid Unit 6 Panjang, Jisim dan Isi Padu Cecair</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/matematik.css">
+<link rel="stylesheet" href="slaid.css">
+<style>
+/* tambahan Unit 6 (pita ukur, penimbang, jag, bentuk lazim berunit) */
+.kol{border-collapse:collapse;font-family:var(--display);font-weight:700;font-size:34px}
+.kol th{font-size:17px;color:#fff;padding:3px 12px;border-radius:8px 8px 0 0}
+.kol th.b{background:var(--water)}.kol th.k{background:var(--soil)}
+.kol td{padding:2px 14px;text-align:center;min-width:70px}
+.kol td.op{color:var(--leaf);min-width:30px}.kol td.op.sub{color:var(--berry)}.kol td.op.mul{color:var(--water)}
+.kol tr.ul td:nth-child(2),.kol tr.ul td:nth-child(3){border-bottom:3px solid var(--ink)}
+.kol tr.dl td:nth-child(2),.kol tr.dl td:nth-child(3){border-bottom:6px double var(--ink);color:var(--water)}
+.kol td.nt{font-family:var(--body);font-weight:400;font-size:19px;text-align:left;color:var(--muted);min-width:0}
+.kol td.nt b{color:var(--ink)}
+.kol td.x{text-decoration:line-through;text-decoration-color:var(--berry);color:var(--muted)}
+.kol .sm{font-size:22px;color:var(--berry)}
+.kol.s{font-size:28px}.kol.s td{padding:1px 10px;min-width:56px}
+.big2,.card p.big2{font-family:var(--display);font-weight:700;font-size:30px;margin:4px 0}
+.rel{font-family:var(--display);font-weight:700;text-align:center}
+.rel .u{font-size:40px}
+.rel .ar{display:flex;justify-content:center;gap:18px;font-size:20px}
+.rel .ar span{padding:2px 12px;border-radius:999px;color:#fff}
+.zero{color:var(--berry);text-decoration:underline wavy}
+.fig svg text{font-family:var(--display);font-weight:700}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="deck" id="deck">
+
+<section class="slide title" data-title="Tajuk">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Matematik Tahun 3 · KSSR Semakan · Sukatan dan Geometri</p>
+      <div class="big">Unit 6<br><span>Panjang, Jisim dan Isi Padu Cecair</span></div>
+      <p style="font-size:26px">Ukur, timbang dan sukat. Tukar unit, kemudian kira dengan + − × ÷.</p>
+    </div>
+    <div class="fig" style="font-size:110px;line-height:1.1;text-align:center">📏<br>⚖️ 🥛</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Objektif">
+  <p class="kick">Apa yang kita pelajari</p>
+  <h2>Objektif pembelajaran</h2>
+  <div class="grid g2" style="gap:16px">
+    <div class="card water"><h3>6.1 Panjang (m, cm)</h3><p>Tukar unit; tambah hingga tiga ukuran; tolak berturut-turut; darab dan bahagi dengan nombor satu digit.</p></div>
+    <div class="card violet"><h3>6.2 Jisim (kg, g)</h3><p>Baca penimbang, tukar kg ↔ g, dan kira jisim dengan + − × ÷.</p></div>
+    <div class="card leaf"><h3>6.3 Isi padu cecair (ℓ, mℓ)</h3><p>Baca jag penyukat, tukar ℓ ↔ mℓ, dan kira isi padu dengan + − × ÷.</p></div>
+    <div class="card sun"><h3>6.4 Penyelesaian masalah</h3><p>Reka cerita daripada ayat matematik dan selesaikan masalah harian.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Perkaitan unit">
+  <p class="kick">Ingat tiga perkaitan ini!</p>
+  <h2>Unit besar ↔ unit kecil</h2>
+  <div class="grid g3" style="gap:18px">
+    <div class="card water rel"><div style="font-size:56px">📏</div><p class="u">1 m = 100 cm</p>
+      <div class="ar"><span style="background:var(--water)">m → cm: × 100</span></div><div class="ar" style="margin-top:6px"><span style="background:var(--soil)">cm → m: ÷ 100</span></div></div>
+    <div class="card violet rel"><div style="font-size:56px">⚖️</div><p class="u">1 kg = 1 000 g</p>
+      <div class="ar"><span style="background:var(--violet)">kg → g: × 1 000</span></div><div class="ar" style="margin-top:6px"><span style="background:var(--soil)">g → kg: ÷ 1 000</span></div></div>
+    <div class="card leaf rel"><div style="font-size:56px">🥛</div><p class="u">1 ℓ = 1 000 mℓ</p>
+      <div class="ar"><span style="background:var(--leaf)">ℓ → mℓ: × 1 000</span></div><div class="ar" style="margin-top:6px"><span style="background:var(--soil)">mℓ → ℓ: ÷ 1 000</span></div></div>
+  </div>
+  <p class="lk" style="font-size:24px;margin-top:22px">Unit besar → unit kecil: <b>darab</b>. Unit kecil → unit besar: <b>bahagi</b>. Unit besar ialah m, kg dan ℓ.</p>
+</section>
+
+<section class="slide" data-title="Membaca pita ukur">
+  <p class="kick">6.1 Panjang</p>
+  <h2>Membaca pita ukur</h2>
+  <div class="fig" style="justify-content:center">
+    <svg viewBox="0 0 1000 200" width="1060" height="212" role="img" aria-label="Pita ukur dari 1 m hingga 2 m, reben berakhir pada 145 cm">
+      <rect x="20" y="96" width="960" height="80" rx="8" fill="#FFD43B" stroke="#B38600" stroke-width="3"/>
+      <g stroke="#3A2C00">
+        <path d="M40 96v34M130 96v34M220 96v34M310 96v34M400 96v34M490 96v34M580 96v34M670 96v34M760 96v34M850 96v34M940 96v34" stroke-width="3"/>
+        <path d="M85 96v22M175 96v22M265 96v22M355 96v22M445 96v22M535 96v22M625 96v22M715 96v22M805 96v22M895 96v22" stroke-width="2"/>
+      </g>
+      <g font-size="22" fill="#3A2C00" text-anchor="middle"><text x="130" y="158">110</text><text x="220" y="158">120</text><text x="310" y="158">130</text><text x="400" y="158">140</text><text x="490" y="158">150</text><text x="580" y="158">160</text><text x="670" y="158">170</text><text x="760" y="158">180</text><text x="850" y="158">190</text></g>
+      <rect x="22" y="140" width="60" height="30" rx="7" fill="#E8384F"/><text x="52" y="162" font-size="20" fill="#fff" text-anchor="middle">1 m</text>
+      <rect x="912" y="140" width="66" height="30" rx="7" fill="#E8384F"/><text x="945" y="162" font-size="20" fill="#fff" text-anchor="middle">2 m</text>
+      <path d="M20 62 l10 -8 l-10 -8 l10 -8" stroke="#E8384F" stroke-width="4" fill="none"/>
+      <rect x="28" y="44" width="417" height="22" rx="5" fill="#E8384F"/>
+      <line x1="445" y1="30" x2="445" y2="186" stroke="#2F80ED" stroke-width="4"/>
+      <text x="445" y="22" font-size="24" fill="#2F80ED" text-anchor="middle">hujung reben</text>
+    </svg>
+  </div>
+  <ol class="steps">
+    <li class="lk"><span>Reben melepasi tanda <b>1 m</b>. 1 m = <b>100 cm</b>.</span></li>
+    <li class="lk"><span>Selepas 1 m, kira lagi: 140, kemudian 5 garis kecil → <b>45 cm</b>.</span></li>
+    <li class="lk"><span>Panjang reben = <b>1 m 45 cm</b> = 100 cm + 45 cm = <b>145 cm</b>.</span></li>
+  </ol>
+</section>
+
+<section class="slide" data-title="Tukar m dan cm">
+  <p class="kick">6.1 Tukar unit panjang</p>
+  <h2>m ↔ cm</h2>
+  <div class="grid g2" style="gap:28px">
+    <div class="card water">
+      <h3>4 m 35 cm = ? cm</h3>
+      <p class="lk">4 m = 4 × 100 = <b>400 cm</b></p>
+      <p class="lk">400 cm + 35 cm = <b>435 cm</b></p>
+      <h3 class="lk" style="margin-top:14px">4 m 6 cm = ? cm</h3>
+      <p class="lk">400 + 6 = <b>4<span class="zero">0</span>6 cm</b> (bukan 46 cm!)</p>
+    </div>
+    <div class="card soil">
+      <h3>2 309 cm = ? m ? cm</h3>
+      <p class="lk">2 309 ÷ 100 = <b>23 baki 9</b></p>
+      <p class="lk">23 kumpulan 100 cm = <b>23 m</b>, baki <b>9 cm</b></p>
+      <p class="lk big2">2 309 cm = 23 m 9 cm</p>
+      <p class="lk" style="font-size:20px">Petua: <b>2 digit terakhir</b> ialah cm → 23<b style="color:var(--soil)">09</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Tambah panjang">
+  <p class="kick">6.1 Tambah panjang</p>
+  <h2>4 m 28 cm + 2 m 85 cm</h2>
+  <table class="kol">
+    <tr><th></th><th class="b">m</th><th class="k">cm</th><th></th></tr>
+    <tr><td></td><td>4</td><td>28</td><td></td></tr>
+    <tr class="ul"><td class="op">+</td><td>2</td><td>85</td><td></td></tr>
+    <tr class="lk"><td></td><td>6</td><td>113</td><td class="nt">cm: 28 + 85 = <b>113 cm</b>; m: 4 + 2 = <b>6 m</b></td></tr>
+    <tr class="lk"><td></td><td class="sm">+ 1</td><td class="sm">− 100</td><td class="nt">113 cm lebih daripada 100. <b>100 cm = 1 m</b> (kumpul semula)</td></tr>
+    <tr class="lk dl"><td></td><td>7</td><td>13</td><td class="nt">Jawapan: <b>7 m 13 cm</b></td></tr>
+  </table>
+  <p class="note">Tiga ukuran? Tambah dua dahulu, kemudian tambah ukuran ketiga. cm hanya sampai 99!</p>
+</section>
+
+<section class="slide" data-title="Tolak panjang">
+  <p class="kick">6.1 Tolak panjang</p>
+  <h2>46 m 2 cm − 19 m 37 cm</h2>
+  <table class="kol">
+    <tr><th></th><th class="b">m</th><th class="k">cm</th><th></th></tr>
+    <tr><td></td><td>46</td><td>2</td><td></td></tr>
+    <tr class="ul"><td class="op sub">−</td><td>19</td><td>37</td><td></td></tr>
+    <tr class="lk"><td></td><td class="sm">45</td><td class="sm">102</td><td class="nt">2 cm tidak cukup. <b>Pinjam 1 m = 100 cm</b>: 100 + 2 = 102</td></tr>
+    <tr class="lk"><td></td><td></td><td>65</td><td class="nt">cm: 102 − 37 = <b>65</b></td></tr>
+    <tr class="lk dl"><td></td><td>26</td><td>65</td><td class="nt">m: 45 − 19 = <b>26</b>. Jawapan: <b>26 m 65 cm</b></td></tr>
+  </table>
+  <p class="lk" style="font-size:22px;margin-top:12px">Tolak berturut-turut: 50 m 40 cm − 12 m 25 cm − 8 m 30 cm → tolak dari <b>kiri ke kanan</b> = 38 m 15 cm − 8 m 30 cm = <b>29 m 85 cm</b></p>
+</section>
+
+<section class="slide" data-title="Darab dan bahagi panjang">
+  <p class="kick">6.1 Darab dan bahagi panjang</p>
+  <h2>Dengan nombor satu digit</h2>
+  <div class="grid g2" style="gap:28px;align-items:start">
+    <div>
+      <h3>3 × 87 cm</h3>
+      <div data-lazim="*" data-a="87" data-b="3" data-kecil="1" data-teks="0"></div>
+      <p class="lk" style="font-size:21px">261 cm = 200 cm + 61 cm = <b>2 m 61 cm</b></p>
+    </div>
+    <div>
+      <h3>5 m 68 cm ÷ 2</h3>
+      <ol class="steps">
+        <li class="lk"><span>m: 5 ÷ 2 = <b>2</b> baki <b>1 m</b></span></li>
+        <li class="lk"><span>Baki 1 m = 100 cm. 100 + 68 = <b>168 cm</b></span></li>
+        <li class="lk"><span>cm: 168 ÷ 2 = <b>84</b></span></li>
+        <li class="lk"><span>Jawapan: <b>2 m 84 cm</b></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Membaca penimbang">
+  <p class="kick">6.2 Jisim</p>
+  <h2>Membaca penimbang dail</h2>
+  <div class="row">
+    <div class="fig">
+      <svg viewBox="0 0 320 340" width="360" height="382" role="img" aria-label="Penimbang dail 5 kg menunjukkan 2 kg 300 g">
+        <text x="160" y="58" font-size="56" text-anchor="middle">🛍️</text>
+        <path d="M40 60 Q160 76 280 60 L270 72 Q160 86 50 72 Z" fill="#B8C2CC" stroke="#6B7785" stroke-width="2"/>
+        <rect x="150" y="76" width="20" height="20" fill="#9AA5B1"/>
+        <rect x="22" y="92" width="276" height="240" rx="40" fill="#E8384F"/>
+        <circle cx="160" cy="212" r="112" fill="#F2F4F7" stroke="#7A1020" stroke-width="4"/>
+        <g id="u6dial"></g>
+        <path d="M 160 136 A 76 76 0 0 1 204.7 273.5" fill="none" stroke="#2F80ED" stroke-width="12" opacity=".35"/>
+        <line x1="160" y1="230" x2="160" y2="110" stroke="#E8384F" stroke-width="5" stroke-linecap="round" transform="rotate(165.6 160 212)"/>
+        <circle cx="160" cy="212" r="9" fill="#E8384F"/>
+        <text x="160" y="322" font-size="13" fill="#fff" text-anchor="middle">setiap garis = 100 g</text>
+      </svg>
+    </div>
+    <div class="txt">
+      <ol class="steps">
+        <li class="lk"><span>Jarum melepasi <b>2 kg</b>.</span></li>
+        <li class="lk"><span>Kira garis kecil selepas 2 kg: 3 garis × 100 g = <b>300 g</b>.</span></li>
+        <li class="lk"><span>Jisim tepung = <b>2 kg 300 g</b></span></li>
+        <li class="lk"><span>= 2 000 g + 300 g = <b>2 300 g</b></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Tukar kg dan g">
+  <p class="kick">6.2 Tukar unit jisim</p>
+  <h2>kg ↔ g: awas sifar!</h2>
+  <div class="grid g2" style="gap:28px">
+    <div class="card violet">
+      <h3>kg → g (× 1 000)</h3>
+      <p class="lk">3 kg = 3 × 1 000 = <b>3 000 g</b></p>
+      <p class="lk">4 kg 560 g = 4 000 + 560 = <b>4 560 g</b></p>
+      <p class="lk">6 kg 75 g = 6 000 + 75 = <b>6 <span class="zero">0</span>75 g</b></p>
+    </div>
+    <div class="card soil">
+      <h3>g → kg (÷ 1 000)</h3>
+      <p class="lk">8 000 g = 8 000 ÷ 1 000 = <b>8 kg</b></p>
+      <p class="lk">2 345 g = <b>2 kg 345 g</b></p>
+      <p class="lk">8 090 g = <b>8 kg 90 g</b></p>
+      <p class="lk" style="font-size:20px">Petua: <b>3 digit terakhir</b> ialah g → 8 <b style="color:var(--soil)">090</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Tambah dan tolak jisim">
+  <p class="kick">6.2 Tambah dan tolak jisim</p>
+  <h2>Kumpul semula / pinjam 1 000 g</h2>
+  <div class="grid g2" style="gap:26px;align-items:start">
+    <div>
+      <h3>3 kg 162 g + 2 kg 968 g</h3>
+      <table class="kol s">
+        <tr><th></th><th class="b">kg</th><th class="k">g</th></tr>
+        <tr><td></td><td>3</td><td>162</td></tr>
+        <tr class="ul"><td class="op">+</td><td>2</td><td>968</td></tr>
+        <tr class="lk"><td></td><td>5</td><td>1 130</td></tr>
+        <tr class="lk dl"><td></td><td>6</td><td>130</td></tr>
+      </table>
+      <p class="lk" style="font-size:19px">1 130 g = 1 kg 130 g → <b>6 kg 130 g</b></p>
+    </div>
+    <div>
+      <h3>9 kg 235 g − 2 kg 486 g</h3>
+      <table class="kol s">
+        <tr><th></th><th class="b">kg</th><th class="k">g</th></tr>
+        <tr><td></td><td>9</td><td>235</td></tr>
+        <tr class="ul"><td class="op sub">−</td><td>2</td><td>486</td></tr>
+        <tr class="lk"><td></td><td class="sm">8</td><td class="sm">1 235</td></tr>
+        <tr class="lk dl"><td></td><td>6</td><td>749</td></tr>
+      </table>
+      <p class="lk" style="font-size:19px">Pinjam 1 kg = 1 000 g → <b>6 kg 749 g</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Darab dan bahagi jisim">
+  <p class="kick">6.2 Darab dan bahagi jisim</p>
+  <h2>Dengan nombor satu digit</h2>
+  <div class="grid g2" style="gap:28px;align-items:start">
+    <div>
+      <h3>6 × 530 g</h3>
+      <div data-lazim="*" data-a="530" data-b="6" data-kecil="1" data-teks="0"></div>
+      <p class="lk" style="font-size:21px">3 180 g = 3 000 g + 180 g = <b>3 kg 180 g</b></p>
+    </div>
+    <div>
+      <h3>8 kg 350 g ÷ 5</h3>
+      <ol class="steps">
+        <li class="lk"><span>kg: 8 ÷ 5 = <b>1</b> baki <b>3 kg</b></span></li>
+        <li class="lk"><span>Baki 3 kg = 3 000 g. 3 000 + 350 = <b>3 350 g</b></span></li>
+        <li class="lk"><span>g: 3 350 ÷ 5 = <b>670</b></span></li>
+        <li class="lk"><span>Jawapan: <b>1 kg 670 g</b></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Membaca jag penyukat">
+  <p class="kick">6.3 Isi padu cecair</p>
+  <h2>Membaca jag penyukat</h2>
+  <div class="row">
+    <div class="fig" style="gap:20px;align-items:flex-end">
+      <svg viewBox="0 0 70 120" width="110" height="188" role="img" aria-label="Botol 1 liter penuh">
+        <path d="M27 4 H43 V20 Q62 28 62 46 V110 Q62 116 56 116 H14 Q8 116 8 110 V46 Q8 28 27 20 Z" fill="#4FC3F7" stroke="#0B7C87" stroke-width="3"/>
+        <rect x="25" y="0" width="20" height="7" rx="2" fill="#0B7C87"/>
+        <text x="35" y="82" font-size="18" fill="#fff" text-anchor="middle">1 ℓ</text>
+      </svg>
+      <span style="font-size:48px;font-family:var(--display)">+</span>
+      <svg viewBox="0 0 250 400" width="200" height="320" role="img" aria-label="Jag penyukat berisi 250 mililiter">
+        <path d="M200 80 Q246 86 246 170 Q246 252 200 262" fill="none" stroke="#90A4AE" stroke-width="12"/>
+        <path d="M50 30 L50 372 Q50 388 66 388 L184 388 Q200 388 200 372 L200 30 Z" fill="#EEF6FA"/>
+        <path d="M50 285 L200 285 L200 372 Q200 388 184 388 L66 388 Q50 388 50 372 Z" fill="#4FC3F7" opacity=".85"/>
+        <g stroke="#1A2433" stroke-width="2.5"><path d="M50 330h34M50 300h34M50 270h34M50 240h34M50 210h34M50 180h34M50 150h34M50 120h34M50 90h34M50 60h34"/></g>
+        <g stroke="#1A2433" stroke-width="1.5"><path d="M50 345h20M50 315h20M50 285h20M50 255h20M50 225h20M50 195h20M50 165h20M50 135h20M50 105h20M50 75h20"/></g>
+        <g font-size="17" fill="#1A2433"><text x="90" y="335">100</text><text x="90" y="305">200</text><text x="90" y="275">300</text><text x="90" y="245">400</text><text x="90" y="215">500</text><text x="90" y="185">600</text><text x="90" y="155">700</text><text x="90" y="125">800</text><text x="90" y="95">900</text><text x="90" y="65">1 000</text></g>
+        <text x="160" y="50" font-size="17" fill="#1A2433">mℓ</text>
+        <path d="M50 30 L50 372 Q50 388 66 388 L184 388 Q200 388 200 372 L200 30 Z" fill="none" stroke="#546E7A" stroke-width="4"/>
+        <line x1="4" y1="285" x2="246" y2="285" stroke="#E8384F" stroke-width="3" stroke-dasharray="8 6"/>
+      </svg>
+    </div>
+    <div class="txt">
+      <ol class="steps">
+        <li class="lk"><span>Botol penuh = <b>1 ℓ</b> = 1 000 mℓ.</span></li>
+        <li class="lk"><span>Baca jag pada <b>aras mata</b>: paras air di antara 200 dan 300 → <b>250 mℓ</b>.</span></li>
+        <li class="lk"><span>Jumlah = <b>1 ℓ 250 mℓ</b> = 1 000 + 250 = <b>1 250 mℓ</b></span></li>
+        <li class="lk"><span>Ingat: 2 009 mℓ = 2 <span class="zero">00</span>9 → <b>2 ℓ 9 mℓ</b></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Tambah dan tolak isi padu">
+  <p class="kick">6.3 Tambah dan tolak isi padu cecair</p>
+  <h2>Sama seperti kg dan g: 1 000!</h2>
+  <div class="grid g2" style="gap:26px;align-items:start">
+    <div>
+      <h3>5 ℓ 860 mℓ + 3 ℓ 295 mℓ</h3>
+      <table class="kol s">
+        <tr><th></th><th class="b">ℓ</th><th class="k">mℓ</th></tr>
+        <tr><td></td><td>5</td><td>860</td></tr>
+        <tr class="ul"><td class="op">+</td><td>3</td><td>295</td></tr>
+        <tr class="lk"><td></td><td>8</td><td>1 155</td></tr>
+        <tr class="lk dl"><td></td><td>9</td><td>155</td></tr>
+      </table>
+      <p class="lk" style="font-size:19px">1 155 mℓ = 1 ℓ 155 mℓ → <b>9 ℓ 155 mℓ</b></p>
+    </div>
+    <div>
+      <h3>6 ℓ 50 mℓ − 2 ℓ 600 mℓ</h3>
+      <table class="kol s">
+        <tr><th></th><th class="b">ℓ</th><th class="k">mℓ</th></tr>
+        <tr><td></td><td>6</td><td>50</td></tr>
+        <tr class="ul"><td class="op sub">−</td><td>2</td><td>600</td></tr>
+        <tr class="lk"><td></td><td class="sm">5</td><td class="sm">1 050</td></tr>
+        <tr class="lk dl"><td></td><td>3</td><td>450</td></tr>
+      </table>
+      <p class="lk" style="font-size:19px">Pinjam 1 ℓ = 1 000 mℓ → <b>3 ℓ 450 mℓ</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Darab dan bahagi isi padu">
+  <p class="kick">6.3 Darab dan bahagi isi padu cecair</p>
+  <h2>Dengan nombor satu digit</h2>
+  <div class="grid g2" style="gap:28px;align-items:start">
+    <div>
+      <h3>2 × 3 ℓ 850 mℓ</h3>
+      <table class="kol s">
+        <tr><th></th><th class="b">ℓ</th><th class="k">mℓ</th></tr>
+        <tr><td></td><td>3</td><td>850</td></tr>
+        <tr class="ul"><td class="op mul">×</td><td></td><td>2</td></tr>
+        <tr class="lk"><td></td><td>6</td><td>1 700</td></tr>
+        <tr class="lk dl"><td></td><td>7</td><td>700</td></tr>
+      </table>
+      <p class="lk" style="font-size:19px">1 700 mℓ = 1 ℓ 700 mℓ → 6 + 1 = <b>7 ℓ 700 mℓ</b></p>
+    </div>
+    <div>
+      <h3>456 mℓ ÷ 8</h3>
+      <div data-lazim="/" data-a="456" data-b="8" data-kecil="1" data-teks="0"></div>
+      <p class="lk" style="font-size:21px">Jawapan: <b>57 mℓ</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Reka cerita">
+  <p class="kick">6.4 Mereka cerita</p>
+  <h2>Ayat matematik → cerita</h2>
+  <div class="eq" style="font-size:34px;justify-content:center">3 <span class="op mul">×</span> 1 ℓ 750 mℓ = 5 ℓ 250 mℓ</div>
+  <div class="row" style="margin-top:10px">
+    <div class="txt">
+      <ul>
+        <li class="lk">Nombor satu digit <b>3</b> → bilangan barang (3 botol).</li>
+        <li class="lk"><b>1 ℓ 750 mℓ</b> → isi padu setiap botol.</li>
+        <li class="lk">Cerita: <i>Setiap botol jus oren berisi 1 ℓ 750 mℓ. Ibu membeli 3 botol. Jumlah isi padu jus oren ialah <b>5 ℓ 250 mℓ</b>.</i></li>
+        <li class="lk">Cuba reka cerita sendiri: <b>86 kg + 135 kg = 221 kg</b> 🐟</li>
+      </ul>
+    </div>
+    <div class="fig" style="font-size:90px">🧃🧃🧃</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Selesaikan masalah">
+  <p class="kick">6.4 Penyelesaian masalah</p>
+  <h2>Tali Pak Ali</h2>
+  <p>Pak Ali ada seutas tali sepanjang <b>6 m</b>. Dia memotong <b>3 keping</b> tali, setiap satu <b>1 m 45 cm</b>. Berapakah baki tali itu?</p>
+  <ol class="steps">
+    <li class="lk"><span><b>Faham:</b> tali 6 m. Potong 3 × 1 m 45 cm. Cari baki.</span></li>
+    <li class="lk"><span><b>Rancang:</b> darab dahulu, kemudian tolak daripada 6 m.</span></li>
+    <li class="lk"><span><b>Kira:</b> 3 × 1 m 45 cm = 3 m 135 cm = <b>4 m 35 cm</b>. 6 m − 4 m 35 cm = <b>1 m 65 cm</b>.</span></li>
+    <li class="lk"><span><b>Semak:</b> 4 m 35 cm + 1 m 65 cm = 5 m 100 cm = 6 m ✓</span></li>
+  </ol>
+</section>
+
+<section class="slide" data-title="Main dan belajar">
+  <p class="kick">Main dan belajar · KBAT</p>
+  <h2>Lima tiang, berapa ruang?</h2>
+  <div class="row">
+    <div class="txt">
+      <p>Lima batang tiang dipacak dalam satu barisan dengan jarak yang sama. Jarak tiang pertama ke tiang kelima ialah <b>9 m 20 cm</b>. Berapakah jarak antara dua tiang bersebelahan?</p>
+      <p class="lk">🤔 Lukis! 5 tiang hanya ada <b>4 ruang</b>, bukan 5.</p>
+      <p class="lk">9 m 20 cm = 920 cm. 920 ÷ 4 = <b>230 cm</b> = <b>2 m 30 cm</b></p>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 440 160" width="440" height="160" role="img" aria-label="Lima tiang dengan empat ruang">
+        <line x1="20" y1="130" x2="420" y2="130" stroke="#21A35B" stroke-width="6"/>
+        <g fill="#A0522D"><rect x="22" y="40" width="16" height="90" rx="3"/><rect x="120" y="40" width="16" height="90" rx="3"/><rect x="218" y="40" width="16" height="90" rx="3"/><rect x="316" y="40" width="16" height="90" rx="3"/><rect x="404" y="40" width="16" height="90" rx="3"/></g>
+        <g fill="#2F80ED" font-size="22" text-anchor="middle"><text x="79" y="30">1</text><text x="177" y="30">2</text><text x="275" y="30">3</text><text x="368" y="30">4</text></g>
+        <text x="220" y="156" font-size="18" text-anchor="middle" fill="#888">9 m 20 cm</text>
+      </svg>
+    </div>
+  </div>
+  <p class="note">Cuba dalam makmal: tab <b>Kira Ukuran</b>, pilih ÷.</p>
+</section>
+
+<section class="slide" data-title="Kuiz pantas">
+  <p class="kick">Uji minda</p>
+  <h2>Klik soalan untuk melihat jawapan</h2>
+  <div class="grid g2" style="gap:12px">
+    <div class="qz">
+      <details><summary>7 m 5 cm = ? cm</summary><p>705 cm</p></details>
+      <details><summary>3 450 g = ? kg ? g</summary><p>3 kg 450 g</p></details>
+      <details><summary>5 ℓ = ? mℓ</summary><p>5 000 mℓ</p></details>
+      <details><summary>4 m 28 cm + 2 m 45 cm + 2 m 68 cm</summary><p>9 m 41 cm</p></details>
+    </div>
+    <div class="qz">
+      <details><summary>3 kg 450 g − 1 kg 875 g</summary><p>1 kg 575 g</p></details>
+      <details><summary>4 × 670 mℓ</summary><p>2 680 mℓ = 2 ℓ 680 mℓ</p></details>
+      <details><summary>364 cm ÷ 7</summary><p>52 cm</p></details>
+      <details><summary>21 ℓ 345 mℓ ÷ 5</summary><p>4 ℓ 269 mℓ</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Rumusan">
+  <p class="kick">Rumusan</p>
+  <h2>Apa yang kita tahu?</h2>
+  <div class="grid g2" style="gap:18px">
+    <div class="card water"><h3>📏 Panjang</h3><p><b>1 m = 100 cm</b>. Kumpul semula atau pinjam <b>100</b>.</p></div>
+    <div class="card violet"><h3>⚖️ Jisim</h3><p><b>1 kg = 1 000 g</b>. Kumpul semula atau pinjam <b>1 000</b>.</p></div>
+    <div class="card leaf"><h3>🥛 Isi padu cecair</h3><p><b>1 ℓ = 1 000 mℓ</b>. Baca jag pada aras mata.</p></div>
+    <div class="card soil"><h3>✖️➗ Darab &amp; bahagi</h3><p>Darab: tukar unit kecil yang berlebihan. Bahagi: tukar baki unit besar kepada unit kecil.</p></div>
+  </div>
+</section>
+
+<section class="slide title" data-title="Penutup">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Syabas!</p>
+      <div class="big">Jom berlatih<br><span>Panjang, Jisim &amp; Isi Padu</span></div>
+      <p style="font-size:24px">Baca pita ukur, penimbang dan jag; tukar unit dan kira dalam Makmal Matematik.</p>
+      <a class="cta" href="../index.html#unit6">Buka latihan &amp; makmal Unit 6</a>
+    </div>
+    <div class="fig" style="font-size:110px;line-height:1.1;text-align:center">⚖️<br>🥛📏</div>
+  </div>
+</section>
+
+</div></div>
+<nav class="bar" aria-label="Kawalan slaid">
+  <button class="b" id="prev" aria-label="Slaid sebelum">‹</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button class="b" id="next" aria-label="Slaid seterusnya">›</button>
+  <button class="b stp" id="step" title="Tunjuk langkah seterusnya dalam slaid ini (→)">👣 Langkah</button>
+  <span class="ttl" id="ttl"></span>
+  <span class="prog" aria-hidden="true"><i id="prog"></i></span>
+  <button class="b hide-s" id="theme" title="Tukar tema">Tema</button>
+  <button class="b hide-s" id="print" title="Cetak atau simpan sebagai PDF">Cetak</button>
+  <button class="b" id="fs" title="Skrin penuh (F)">⛶</button>
+  <a class="b hide-s" href="index.html" title="Senarai slaid semua unit">Semua unit</a>
+  <a class="b" href="../index.html" title="Kembali ke latihan dan makmal">Latihan</a>
+</nav>
+<script>
+/* Unit 6: lukis garis skala penimbang dail 5 kg (#u6dial) */
+(function(){
+  const g=document.getElementById('u6dial');if(!g)return;const NS='http://www.w3.org/2000/svg',cx=160,cy=212,R=106;let s='';
+  for(let i=0;i<50;i++){const a=i/50*2*Math.PI,big=i%10===0,mid=i%5===0,r2=R-(big?18:mid?12:7);
+    s+=`<line x1="${(cx+Math.sin(a)*R).toFixed(1)}" y1="${(cy-Math.cos(a)*R).toFixed(1)}" x2="${(cx+Math.sin(a)*r2).toFixed(1)}" y2="${(cy-Math.cos(a)*r2).toFixed(1)}" stroke="#1A2433" stroke-width="${big?3:mid?2:1}"/>`;
+    if(big)s+=`<text x="${(cx+Math.sin(a)*(R-36)).toFixed(1)}" y="${(cy-Math.cos(a)*(R-36)+6).toFixed(1)}" text-anchor="middle" font-size="17" fill="#1A2433">${i?i/10+' kg':'0'}</text>`;}
+  g.innerHTML=s;void NS;
+})();
+</script>
+<script src="../js/21-teras-makmal.js"></script>
+<script src="slaid.js"></script>
+</body>
+</html>

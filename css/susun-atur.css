@@ -1,0 +1,151 @@
+/* ================= SUSUN ATUR v2 (responsif, tab, kurang berulang) =================
+   - Header: jenama | pilih unit | markah | Modul · Slaid · Makmal · ⚙ Tetapan (A−/A+, tema, mula semula)
+   - Kuiz: satu baris alat (Soalan n/N · penapis dropdown · Info) + jalur nombor soalan bagi subtopik semasa
+           (▾ untuk senarai penuh), jadi kad soalan sentiasa kelihatan.
+   - Skrin ≤1000px: tab "Kuiz | Makmal" (satu panel pada satu masa, skrin penuh) dan bukan panel bertindan. */
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;gap:.6rem 1rem;flex-wrap:nowrap}
+.brand{flex:none}
+.unitpick{flex:1 1 240px;min-width:0;max-width:460px}
+.unitpick .chsel{width:100%;min-height:38px;font-family:var(--display);font-weight:600;font-size:.92rem;background:var(--surface-2);color:var(--ink);border:1px solid var(--line);text-overflow:ellipsis}
+.score{flex:none;margin-left:auto}
+.tools{flex:none;gap:.4rem}
+.tools .tbtn{min-height:38px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* menu tetapan */
+.more{position:relative}
+.more>summary{list-style:none;cursor:pointer;user-select:none}
+.more>summary::-webkit-details-marker{display:none}
+.more[open]>summary{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.more-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:50;min-width:250px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(10,20,40,.22);padding:.5rem;display:flex;flex-direction:column;gap:.15rem}
+.more-row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.35rem .45rem;border-radius:10px;font-size:.88rem}
+.more-row+.more-row{border-top:1px solid var(--line)}
+.more-grp{display:flex;gap:.3rem}
+.tbtn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+.tbtn.danger:hover{background:var(--bad);color:#fff;border-color:var(--bad)}
+
+/* tab paparan (hanya skrin sempit) */
+.viewtabs{display:none}
+
+/* ---------- kepala kuiz ---------- */
+.qhead{padding:.7rem 1rem .5rem;gap:.5rem}
+.qbar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.qpos{display:inline-flex;align-items:baseline;gap:.45rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:.38rem .85rem;min-height:38px;cursor:pointer;font-family:var(--display);box-shadow:var(--shadow-1);max-width:100%;min-width:0}
+.qpos:hover{border-color:var(--foil)}
+.qpos-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qpos b{font-size:1rem}
+.qpos small{color:var(--muted);font-weight:600;font-size:.8rem}
+.qpos-c{color:var(--muted);transition:transform .2s}
+.qpos[aria-expanded="true"]{border-color:var(--foil);background:var(--foil-soft)}
+.qpos[aria-expanded="true"] .qpos-c{transform:rotate(180deg)}
+.fsels{display:flex;gap:.4rem;flex:1 1 auto;justify-content:flex-end;min-width:0}
+.fsel{min-width:0}
+.fsel select{min-height:38px;max-width:100%;border:1px solid var(--line);border-radius:999px;padding:.3rem .7rem;background:var(--surface);color:var(--ink);font:inherit;font-size:.84rem;cursor:pointer;box-shadow:var(--shadow-1)}
+.fsel select:hover{border-color:var(--foil)}
+.fsel select.on{border-color:var(--foil);background:var(--foil-soft);font-weight:700}
+.info-btn{min-height:38px}
+.info-btn[aria-expanded="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+
+/* navigator: jalur ringkas (subtopik semasa) ↔ senarai penuh */
+.navgrid{padding:.4rem .55rem}
+.navgrid:not(.open){grid-template-columns:1fr}
+.navgrid:not(.open) .gl,
+.navgrid:not(.open) .navrow:not(:has(.cur)){display:none}
+.navgrid:not(.open) .navrow{grid-template-columns:repeat(auto-fill,minmax(34px,1fr))}
+.navgrid.open .navrow{grid-template-columns:repeat(auto-fill,minmax(30px,1fr))}
+.nc{min-height:30px;font-size:.8rem}
+
+.pbd{margin:0;padding:.55rem .8rem;font-size:.84rem;border:1px solid var(--line)}
+.pbd[hidden]{display:none}
+
+/* ---------- skrin sederhana / tablet / telefon: tab Kuiz | Makmal ---------- */
+@media (max-width:1000px){
+  .viewtabs{display:flex;gap:.3rem;padding:.4rem .6rem;background:var(--surface);border-bottom:1px solid var(--line);flex:none}
+  .viewtabs button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:999px;min-height:40px;font-family:var(--display);font-weight:700;font-size:.95rem;cursor:pointer}
+  .viewtabs button[aria-selected="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+  .vt-badge{font-size:.75rem;font-weight:600;padding:.05rem .45rem;border-radius:999px;background:color-mix(in srgb,var(--ok) 22%,transparent)}
+  .viewtabs button[aria-selected="true"] .vt-badge{background:color-mix(in srgb,var(--ok) 70%,transparent);color:#fff}
+  .work{grid-template-columns:1fr!important;grid-template-rows:minmax(0,1fr)!important}
+  .work .splitter{display:none!important}
+  .work[data-view="kuiz"] .sim{display:none!important}
+  .work[data-view="makmal"] .quiz{display:none!important}
+  .work.sim-off[data-view="makmal"] .sim{display:flex!important}
+  .work.sim-off .quiz{height:auto}
+  .wide-only{display:none!important}
+  .score .bar{display:none}
+}
+
+@media (max-width:700px){
+  .top{flex-wrap:wrap;gap:.45rem .5rem;padding:.45rem .6rem}
+  .brand{display:none}
+  .unitpick{flex:1 1 0;max-width:none}
+  .score{display:none}
+  .tools .tl{display:none}
+  .tools .tbtn{padding:.3rem .6rem;min-width:38px;justify-content:center}
+  .qhead{padding:.55rem .5rem .4rem}
+  .qpos{flex:1 1 100%;justify-content:space-between}
+  .fsels{flex:1 1 0;justify-content:stretch}
+  .fsel{flex:1 1 0}
+  .fsel select{width:100%;padding:.3rem .45rem;font-size:.8rem}
+  .info-btn .tl{display:none}
+  .more-pop{position:fixed;left:.6rem;right:.6rem;top:3.6rem;min-width:0}
+}
+
+/* telefon: dok jawapan lebih padat supaya petak soalan kelihatan */
+@media (max-width:700px){
+  .banklabel>span:first-child{display:none}
+  .banklabel{min-height:0}
+  .dock-bar{padding:.45rem .55rem .55rem}
+  .bank{max-height:26vh;gap:.35rem}
+  .qact{gap:.35rem;flex-wrap:wrap}
+  .qact .btn{min-height:38px;padding:.4rem .7rem;font-size:.86rem}
+  .qact .sp{display:none}
+  .qact #submitBtn{margin-left:0;flex:1 1 100%}
+}
+
+/* ---------- Modul: jawapan satu-satu (mod mengajar) ----------
+   .pdfv.one-ans : jawapan tersembunyi; hover kawasan soalan = kotak putus-putus bernombor, klik = tunjuk / sembunyi. */
+.ans-g{position:absolute;inset:0;pointer-events:none}
+.ans-hit{display:none}
+.pdfv.one-ans .ans{display:block}
+.pdfv.one-ans .ans-g{opacity:0;transform:translateY(4px);transition:opacity .28s ease,transform .28s ease}
+.pdfv.one-ans .ans-g.on{opacity:1;transform:none}
+.pdfv.one-ans .ans-hit{display:block;position:absolute;pointer-events:auto;margin:0;padding:0;background:transparent;border:2px dashed transparent;border-radius:10px;cursor:pointer;transition:background .15s,border-color .15s}
+.pdfv.one-ans .ans-hit:hover,.pdfv.one-ans .ans-hit:focus-visible{border-color:#C8102E;background:rgba(200,16,46,.07);outline:none}
+.pdfv.one-ans .ans-hit.on{background:transparent}
+.pdfv.one-ans .ans-hit.on:not(:hover){border-color:transparent}
+.ans-no{position:absolute;left:0;top:0;transform:translate(.3em,.3em);min-width:1.6em;height:1.6em;padding:0 .3em;border-radius:999px;display:grid;place-items:center;background:#C8102E;color:#fff;font:700 calc(var(--pw,800px)*.0135)/1 var(--display,system-ui);box-shadow:0 2px 6px rgba(0,0,0,.25);opacity:0;transition:opacity .15s,transform .15s}
+.pdfv.one-ans .ans-hit:hover .ans-no{opacity:1;transform:translate(.3em,.3em) scale(1.1)}
+.pdfv.one-ans .ans-hit:focus-visible .ans-no{opacity:1}
+.pdfv.one-ans .ans-hit.on .ans-no{background:#1E8E3E}
+#pdfOne[aria-pressed="true"]{background:#1E8E3E;border-color:#1E8E3E;color:#fff}
+.pdfv-ctl .one-only{display:none}
+.pdfv.one-ans .pdfv-ctl .one-only{display:inline-flex}
+@media (max-width:640px){.pdfv-ctl{flex-wrap:wrap!important;row-gap:.3rem}}
+
+/* ---------- dropdown aktiviti Makmal (di sebelah pilihan unit; ganti baris tab aktiviti) ---------- */
+.scenepick{flex:1 1 200px;max-width:300px}
+.scenepick .chsel{color:var(--pv-ratus,#2E7BE6)}
+@media (max-width:1000px){.scenepick{flex-basis:160px}}
+@media (max-width:700px){.scenepick{order:5;flex:1 1 100%;max-width:none}}
+@media (max-width:1500px){.score .bar{display:none}.unitpick{flex-basis:280px}}
+/* makmal skrin penuh */
+#sim:fullscreen{width:100vw;height:100vh;display:flex;flex-direction:column;background:var(--paper,#fffdf6)}
+#sim:fullscreen .mk-stage{flex:1}
+@media (max-width:700px){#fsBtn{display:none}}
+
+/* ---------- susun atur 3 pilihan (skrin lebar): Soalan · Kedua-dua · Makmal ---------- */
+.laysel{display:inline-flex;gap:0;border-radius:999px;box-shadow:var(--shadow-1)}
+.laysel .tbtn{border-radius:0;margin:0;box-shadow:none}
+.laysel .tbtn:first-child{border-radius:999px 0 0 999px}
+.laysel .tbtn:last-child{border-radius:0 999px 999px 0}
+.laysel .tbtn+.tbtn{margin-left:-1px}
+.laysel .tbtn[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink);position:relative;z-index:1}
+@media (min-width:1001px){
+  .work.quiz-off{display:block}
+  .work.quiz-off .quiz,.work.quiz-off .splitter{display:none}
+  .work.quiz-off .sim{height:100%}
+}
+@media (max-width:1500px){.laysel .tl{display:none}}
