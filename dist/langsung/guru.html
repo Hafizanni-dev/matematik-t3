@@ -502,6 +502,193 @@ html.murid .top{flex-wrap:wrap}
 @media (max-width:700px){.g-sess{grid-template-columns:1fr;justify-items:center;text-align:center}.g-row select{min-width:0;width:100%}.g-row label{flex:1 1 100%}}
 a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:.35rem}
 
+/* rentak guru: panel soalan semasa (halaman guru) */
+.g-lead{border:2px solid #2E7BE6}
+.ld-head{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin-bottom:.6rem}
+.ld-head h2{margin:0}.ld-head h2 small{color:var(--muted);font-weight:500}
+.ld-tmr{font-family:var(--display);font-weight:700;font-size:1.4rem;padding:.1rem .7rem;border-radius:999px;background:#EAF2FF;color:#1C4FA0;font-variant-numeric:tabular-nums}
+.ld-tmr.low{background:#FFE3E3;color:#C8102E}
+.ld-cnt{font-size:.95rem}
+.ld-q{font-size:1.05rem}
+.ld-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.5rem;list-style:none;padding:0;margin:.4rem 0}
+.ld-opts li,.ld-padan li{border:2px solid var(--line);border-radius:12px;padding:.5rem .8rem;background:var(--surface);font-weight:700;text-align:center}
+.ld-opts li svg{max-width:100%;height:auto}
+.ld-padan{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}.ld-padan ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+.ld-ayat{font-size:1.15rem;line-height:2;font-weight:600}
+.ld-blank{display:inline-block;min-width:3.5rem;border-bottom:3px solid #2E7BE6;text-align:center;color:#2E7BE6}
+.ld-ans{margin-top:.8rem}
+.g-lead.big{position:fixed;inset:0;z-index:60;overflow:auto;border-radius:0;padding:1.5rem 2.5rem;font-size:1.35rem}
+.g-lead.big .ld-q{font-size:1.5rem}.g-lead.big .kl-text{font-size:1.9rem}.g-lead.big .ld-tmr{font-size:2.4rem}
+.g-lead.big .kl-vis svg{max-height:45vh;width:auto}
+.ld-opts li.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.g-lead.big .ld-head h2{font-size:2rem}.g-lead.big .ld-cnt{font-size:1.35rem}.g-lead.big .ld-ayat{font-size:1.7rem}
+
+</style>
+<style>
+/* ================= KUIZLAH: halaman murid (soalan pilih / isi / padan / garis) ================= */
+html,body{height:auto;overflow:auto}
+body.kl{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%}
+.kl-app{max-width:820px;margin:0 auto;padding:0 .7rem 3rem}
+.kl-top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;padding:.6rem .2rem;background:var(--bg);border-bottom:1px solid var(--line)}
+.kl-top .lv-unit{flex:1 1 220px}
+.kl-score{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.kl-score b{color:var(--ok);font-size:1.05rem}
+@media (max-width:700px){.kl-top .lv-unit{flex:1 1 100%;order:-1}}
+
+/* jalur nombor soalan */
+.kl-dots{display:flex;gap:.35rem;overflow-x:auto;padding:.6rem .1rem;scrollbar-width:thin}
+.kl-d{flex:none;width:2.3rem;height:2.3rem;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:.85rem;cursor:pointer}
+.kl-d.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.kl-d.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.kl-d.cur{outline:3px solid #2E7BE6;outline-offset:2px}
+.kl-d.fin{border-color:var(--foil)}
+
+/* kad soalan */
+.kl-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1rem 1rem 1.1rem;box-shadow:var(--shadow-1)}
+.kl-qhead{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.kl-num{font-family:var(--display);font-weight:700;font-size:1rem}
+.kl-num small{color:var(--muted);font-weight:500}
+.kl-tag{font-size:.75rem;font-weight:700;border-radius:999px;padding:.15rem .6rem;background:var(--surface-2);border:1px solid var(--line)}
+.kl-tag.t-pilih{background:#E5EEFF;border-color:#9DBCF2;color:#1C4FA0}
+.kl-tag.t-isi{background:#E3F5E8;border-color:#8FD0A5;color:#14602A}
+.kl-tag.t-padan{background:#F1E9FF;border-color:#C4AAF2;color:#5A34A8}
+.kl-tag.t-garis{background:#FFF1D6;border-color:#EBC57A;color:#7A4D00}
+.kl-text{font-size:1.12rem;font-weight:700;margin:.2rem 0 .7rem}
+.kl-text p{margin:.3rem 0}
+.kl-vis{display:flex;justify-content:center;flex-wrap:wrap;gap:.8rem;margin:.4rem 0 .9rem;padding:.6rem;border-radius:14px;background:var(--surface-2);overflow-x:auto}
+.kl-hint{font-size:.85rem;color:var(--muted);margin:.1rem 0 .5rem}
+
+/* pilih */
+.kl-opts{display:flex;flex-direction:column;gap:.5rem}
+.kl-opts.grid{display:grid;grid-template-columns:1fr 1fr}
+.kl-opts.pic{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.kl-opt{display:flex;align-items:center;gap:.7rem;text-align:left;font:inherit;font-size:1.05rem;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:.65rem .8rem;min-height:52px;cursor:pointer}
+.kl-opts.pic .kl-opt{flex-direction:column;justify-content:center;text-align:center}
+.kl-opt:hover:not(:disabled){border-color:#2E7BE6}
+.kl-L{flex:none;display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--surface-2);border:1.5px solid var(--line);font-weight:700;font-size:.9rem}
+.kl-opt.on{border-color:#2E7BE6;background:#EAF2FF}
+.kl-opt.on .kl-L{background:#2E7BE6;border-color:#2E7BE6;color:#fff}
+.kl-opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.kl-opt.ok .kl-L{background:var(--ok);border-color:var(--ok);color:#fff}
+.kl-opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.kl-opt.bad .kl-L{background:var(--bad);border-color:var(--bad);color:#fff}
+.kl-opt:disabled{cursor:default;opacity:1}
+.kl-ot svg.klv{width:100%;height:auto}
+
+/* isi */
+.kl-isi{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;font-size:1.2rem;font-weight:700}
+.kl-isi.ayat{display:block;line-height:2.5;font-weight:500;font-size:1.1rem}
+.kl-in{font:inherit;font-weight:700;font-size:1.25rem;width:calc(var(--w,6ch) + 1.6rem);max-width:100%;text-align:center;padding:.35rem .5rem;border:2px solid #2E7BE6;border-radius:10px;background:#F5F9FF;color:var(--ink)}
+.kl-isi.ayat .kl-in{font-size:1.1rem;padding:.15rem .4rem}
+.kl-in:focus{outline:3px solid #9DBCF2}
+.kl-in.ok{border-color:var(--ok);background:var(--ok-soft)}
+.kl-in.bad{border-color:var(--bad);background:var(--bad-soft);text-decoration:line-through}
+
+/* padan */
+.kl-padan{position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(2.2rem,14vw,7rem);row-gap:0}
+.kl-col{display:flex;flex-direction:column;gap:.55rem;justify-content:space-around;position:relative;z-index:1}
+.kl-pi{position:relative;font:inherit;font-size:1rem;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:.55rem .7rem;min-height:50px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center;gap:.4rem}
+.kl-pi .kl-dot{position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--surface);border:2.5px solid var(--muted)}
+.kl-pi.L .kl-dot{right:-9px}
+.kl-pi.R .kl-dot{left:-9px}
+.kl-pi.sel{border-color:#2E7BE6;box-shadow:0 0 0 3px #9DBCF2}
+.kl-pi:disabled{cursor:default}
+.kl-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.kl-lines line{stroke-width:4;stroke-linecap:round}
+.kl-padan{--p0:#2E7BE6;--p1:#E8563A;--p2:#1FA37A;--p3:#8C5BE8;--p4:#D99A00;--p5:#E36AA4}
+.pc0{--pc:var(--p0)}.pc1{--pc:var(--p1)}.pc2{--pc:var(--p2)}.pc3{--pc:var(--p3)}.pc4{--pc:var(--p4)}.pc5{--pc:var(--p5)}
+.kl-pi[class*=" pc"]{border-color:var(--pc)}
+.kl-pi[class*=" pc"] .kl-dot{background:var(--pc);border-color:var(--pc)}
+.kl-lines line.pc0{stroke:var(--p0)}.kl-lines line.pc1{stroke:var(--p1)}.kl-lines line.pc2{stroke:var(--p2)}.kl-lines line.pc3{stroke:var(--p3)}.kl-lines line.pc4{stroke:var(--p4)}.kl-lines line.pc5{stroke:var(--p5)}
+.kl-lines line.ok{stroke:var(--ok)}.kl-lines line.bad{stroke:var(--bad);stroke-dasharray:7 6}
+.kl-pi.L.ok{border-color:var(--ok);background:var(--ok-soft)}.kl-pi.L.bad{border-color:var(--bad);background:var(--bad-soft)}
+@media (max-width:420px){.kl-pi{font-size:.92rem;padding:.5rem .45rem}}
+
+/* garis */
+.kl-garis{font-size:1.15rem;line-height:2.3}
+.kl-garis.senarai{display:flex;flex-wrap:wrap;gap:.5rem .6rem;line-height:1.4}
+.kl-gw{font:inherit;color:var(--ink);background:none;border:none;padding:.1rem .25rem;border-radius:6px;cursor:pointer;text-decoration:none;border-bottom:3px solid transparent}
+.kl-garis.senarai .kl-gw{border:2px solid var(--line);background:var(--surface);padding:.4rem .75rem;border-radius:10px;border-bottom-width:2px}
+.kl-garis.ayat .kl-gw{background:var(--surface-2)}
+.kl-gw:hover:not(:disabled){background:#EAF2FF}
+.kl-gw.on{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:5px;text-decoration-color:#2E7BE6;background:#EAF2FF}
+.kl-garis.senarai .kl-gw.on{border-color:#2E7BE6}
+.kl-gw.ok{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:5px;text-decoration-color:var(--ok);background:var(--ok-soft)!important;border-color:var(--ok)!important}
+.kl-gw.bad{text-decoration:underline wavy;text-decoration-color:var(--bad);text-underline-offset:5px;background:var(--bad-soft)!important;border-color:var(--bad)!important}
+.kl-gw.miss{outline:2px dashed var(--ok);outline-offset:1px}
+.kl-gw:disabled{cursor:default}
+.kl-kur{white-space:normal}
+.kl-sl{color:var(--muted)}
+
+/* maklum balas */
+.kl-fb:empty{display:none}
+.kl-res{margin-top:1rem;border-radius:14px;padding:.8rem 1rem;border:2px solid}
+.kl-res.ok{background:var(--ok-soft);border-color:var(--ok)}
+.kl-res.bad{background:var(--bad-soft);border-color:var(--bad)}
+.kl-res>b{font-size:1.15rem;font-family:var(--display)}
+.kl-res.ok>b{color:var(--ok)}.kl-res.bad>b{color:var(--bad)}
+.kl-ans{margin-top:.35rem;line-height:1.8}
+.kl-key{color:var(--ok);text-decoration-color:var(--ok);text-decoration-thickness:3px}
+.kl-ex{margin-top:.4rem;font-size:.95rem;color:var(--ink)}
+.kl-act{display:flex;justify-content:flex-end;margin-top:1rem}
+.kl-check,.kl-next{min-height:52px;font-size:1.08rem;padding:.6rem 1.4rem;border-radius:14px}
+@media (max-width:560px){.kl-act .btn{width:100%}}
+
+/* keputusan */
+.kl-hasil{text-align:center}
+.kl-hasil h2{font-family:var(--display);margin:.3rem 0}
+.kl-list{list-style:none;padding:0;margin:1rem 0 .5rem;text-align:left;display:flex;flex-direction:column;gap:.35rem}
+.kl-list button{width:100%;text-align:left;font:inherit;font-size:.92rem;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:.45rem .7rem;cursor:pointer;display:flex;gap:.5rem}
+.kl-list li.ok span{color:var(--ok);font-weight:700}.kl-list li.bad span{color:var(--bad);font-weight:700}
+.kl-empty{text-align:center}
+
+/* pratonton guru */
+.kl-prev{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin:.6rem 0 0;padding:.5rem .8rem;border-radius:12px;background:#FFF4CC;border:1px solid #E0A100;color:#6B4E00;font-size:.88rem}
+.kl-prev select{font:inherit;border-radius:8px;border:1px solid #E0A100;padding:.2rem .4rem;max-width:100%}
+
+/* ---------- gambar rajah KLV ---------- */
+svg.klv{width:100%;height:auto;color:var(--ink);font-family:var(--body)}
+.klv-wang{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center}
+.klv-not{display:inline-grid;place-items:center;width:92px;height:46px;border-radius:6px;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 70%,#fff));border:2px solid color-mix(in srgb,var(--c) 70%,#000);color:#fff;font-size:.95rem;box-shadow:inset 0 0 0 4px rgba(255,255,255,.25)}
+.klv-syl{display:inline-grid;place-items:center;width:var(--d);height:var(--d);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8,transparent 55%),var(--c);border:2px solid color-mix(in srgb,var(--c) 65%,#000);font-size:.62rem;font-weight:700;color:#2b2207;text-align:center;line-height:1}
+.klv-blok{display:flex;gap:.8rem;align-items:flex-end;flex-wrap:wrap;justify-content:center}
+.klv-bg{display:flex;gap:3px;align-items:flex-end;flex-wrap:wrap;max-width:220px}
+.klv-b{display:inline-block;background:#7EC3F2;border:1.5px solid #1C4FA0}
+.klv-b.ri{width:38px;height:38px;background:repeating-linear-gradient(0deg,#7EC3F2 0 3.6px,#1C4FA0 3.6px 4.4px),#7EC3F2;box-shadow:4px -4px 0 #4E9AD6}
+.klv-b.ra{width:36px;height:36px;background:repeating-linear-gradient(0deg,transparent 0 3.2px,#1C4FA0 3.2px 3.9px),repeating-linear-gradient(90deg,#F2B705 0 3.2px,#1C4FA0 3.2px 3.9px)}
+.klv-b.pu{width:6px;height:36px;background:repeating-linear-gradient(0deg,#1FA37A 0 3.2px,#14602A 3.2px 3.9px)}
+.klv-b.sa{width:7px;height:7px;background:#E8563A}
+.klv-tab{overflow-x:auto;max-width:100%}
+.klv-cap{margin:.2rem 0;text-align:center;font-size:.9rem}
+.klv-jadual,.klv-pikto,.klv-kal{border-collapse:collapse;margin:0 auto;background:var(--surface);font-size:.95rem}
+.klv-jadual th,.klv-jadual td,.klv-pikto th,.klv-pikto td,.klv-kal th,.klv-kal td{border:1.5px solid var(--ink);padding:.3rem .6rem;text-align:center}
+.klv-jadual th,.klv-pikto th,.klv-kal th{background:var(--surface-2)}
+.klv-pikto td{text-align:left;font-size:1.3rem;letter-spacing:.1em;white-space:nowrap}
+.klv-pikto .sep{display:inline-block;width:.6em;overflow:hidden;vertical-align:bottom}
+.klv-kal th,.klv-kal td{padding:.15rem .3rem!important;font-size:.85rem}
+.klv-kal td{min-width:1.7em}
+.klv-kal td.on{background:#FFE08A;font-weight:700;border-radius:0}
+.klv-pai{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;justify-content:center}
+.klv-pai svg{max-width:170px}
+.klv-leg{display:flex;flex-direction:column;gap:.2rem;font-size:.9rem}
+.klv-leg i{display:inline-block;width:.9em;height:.9em;border-radius:3px;margin-right:.4em;vertical-align:-.1em}
+.klv-emoji{font-size:1.7rem;line-height:1.35;text-align:center;letter-spacing:.08em}
+
+/* pemasa setiap soalan + rentak guru */
+.kl-tmr{position:relative;display:inline-flex;align-items:center;gap:.3rem;margin-left:auto;margin-right:.4rem;min-width:4.6rem;justify-content:center;font-family:var(--display);font-weight:700;font-size:1rem;padding:.15rem .6rem;border-radius:999px;border:2px solid #2E7BE6;color:#1C4FA0;overflow:hidden;background:#F5F9FF}
+.kl-tmr::before{content:'⏱';position:relative;z-index:1}
+.kl-tmr b{position:relative;z-index:1;font-variant-numeric:tabular-nums}
+.kl-tmr i{position:absolute;left:0;top:0;bottom:0;background:#D6E6FF;width:100%;transition:width .25s linear}
+.kl-tmr.low{border-color:var(--bad);color:var(--bad);animation:klPulse 1s infinite}
+.kl-tmr.low i{background:#FFD9D9}
+@keyframes klPulse{50%{transform:scale(1.06)}}
+.kl-res.sent{background:#EAF2FF;border-color:#2E7BE6}.kl-res.sent>b{color:#1C4FA0}
+.kl-wait{text-align:center;padding:2rem 1rem}
+.kl-wait h2{font-family:var(--display);margin:.5rem 0}
+.kl-waitnext{margin:.2rem 0 0;color:var(--muted);font-weight:700;text-align:center}
+.kl-dots.kunci .kl-d{cursor:default}
+.kl-d.sent{background:#2E7BE6;border-color:#2E7BE6;color:#fff}
+
 </style>
 <style>html,body{height:auto!important;overflow:auto!important}</style>
 </head>
@@ -519,10 +706,12 @@ a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:cent
     <div class="g-row">
       <label>Unit<select id="gUnit"></select></label>
       <label>Soalan<select id="gSub"></select></label>
+      <label>Rentak<select id="gPace"><option value="murid">Rentak murid (murid bergerak sendiri)</option><option value="guru">Rentak guru (guru memimpin soalan)</option></select></label>
+      <label>Masa setiap soalan<select id="gTmr"><option value="60">1 minit</option><option value="30">30 saat</option><option value="90">1 minit 30 saat</option><option value="120">2 minit</option><option value="0">Tiada had masa</option></select></label>
       <a class="btn" id="gPrev" target="_blank" rel="noopener" title="Lihat dan cuba soalan seperti murid (jawapan tidak dihantar)">👁 Pratonton soalan</a>
       <button class="btn primary" id="gStart">▶ Mula sesi</button>
     </div>
-    <p class="g-note">Murid mengimbas kod QR (atau buka pautan dan taip kod bilik), tulis nama, kemudian menjawab soalan kuiz baharu (aneka pilihan, isi jawapan, padankan dan gariskan), berbeza daripada latihan drag &amp; drop. Setiap soalan dijawab sekali sahaja. Anda boleh memantau kemajuan dan menamatkan kuiz pada bila-bila masa.</p>
+    <p class="g-note">Murid mengimbas kod QR (atau buka pautan dan taip kod bilik), tulis nama, kemudian menjawab soalan kuiz baharu (aneka pilihan, isi jawapan, padankan dan gariskan), berbeza daripada latihan drag &amp; drop. Setiap soalan dijawab sekali sahaja. <b>Rentak murid:</b> murid menjawab mengikut kelajuan sendiri. <b>Rentak guru:</b> anda memaparkan soalan satu demi satu dan semua murid menjawab soalan yang sama serentak. Kedua-dua rentak ada had masa bagi setiap soalan (lalai 1 minit). Anda boleh memantau kemajuan dan menamatkan kuiz pada bila-bila masa.</p>
     <p class="g-warn" id="gDemo" hidden><b>Mod demo:</b> Firebase belum ditetapkan, jadi murid hanya boleh disambung dalam <b>pelayar yang sama</b> (buka pautan murid dalam tab lain untuk mencuba). Untuk kegunaan kelas sebenar, isi <b>js/firebase-config.js</b>.</p>
     <div id="gRoomsBox" hidden><p class="g-note">Sesi terdahulu pada peranti ini:</p><div class="g-rooms" id="gRooms"></div></div>
   </section>
@@ -548,6 +737,8 @@ a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:cent
       </div>
     </div>
   </section>
+  <!-- rentak guru: soalan semasa -->
+  <section class="g-card g-lead" id="gLead" hidden></section>
   <section class="g-card" id="gMon" hidden>
     <h2>2. Pantau murid</h2>
     <div class="g-stats">
@@ -1147,6 +1338,7 @@ window.__LIVE_URL = 'https://hafizanni-dev.github.io/matematik-t3/dist/langsung/
      set(path, v) / update(path, obj) / remove(path) → Promise
      on(path, cb)       → langgan perubahan (cb(nilai)); pulangkan fungsi untuk berhenti
      ts()               → cap masa (serverTimestamp dalam Firebase)
+     now()              → masa sekarang mengikut jam pelayan (ms)
      presence(path)     → tanda 'on':true semasa bersambung (Firebase: onDisconnect → false)
    Mod demo (tiada konfigurasi): data disimpan dalam localStorage; tab lain dalam pelayar yang sama
    menerima perubahan melalui acara 'storage'. */
@@ -1174,7 +1366,7 @@ function demo(){
       Object.keys(obj).forEach(kk=>{if(obj[kk]===null)delete o[k][kk];else o[k][kk]=clean(obj[kk]);});});return Promise.resolve();},
     remove:p=>{write(p,(o,k)=>delete o[k]);return Promise.resolve();},
     on(p,cb){const s={p,cb,last:undefined};subs.add(s);const v=clean(dig(load(),split(p)));s.last=JSON.stringify(v);setTimeout(()=>cb(v??null),0);return ()=>subs.delete(s);},
-    ts:()=>Date.now(),presence(p){return this.update(p,{on:true});}};
+    ts:()=>Date.now(),now:()=>Date.now(),presence(p){return this.update(p,{on:true});}};
 }
 
 /* ---------- Firebase ---------- */
@@ -1182,12 +1374,13 @@ async function firebase(){
   const [A,AU,D]=await Promise.all([import(FB+'firebase-app.js'),import(FB+'firebase-auth.js'),import(FB+'firebase-database.js')]);
   const app=A.initializeApp(CFG),auth=AU.getAuth(app);
   if(!auth.currentUser)await AU.signInAnonymously(auth);
-  const db=D.getDatabase(app),r=p=>D.ref(db,p);
+  const db=D.getDatabase(app),r=p=>D.ref(db,p);let off=0;
+  D.onValue(r('.info/serverTimeOffset'),s=>{off=s.val()||0;});   /* jam pelayan untuk pemasa rentak guru */
   return {mode:'firebase',uid:auth.currentUser.uid,
     get:p=>D.get(r(p)).then(s=>s.exists()?s.val():null),
     set:(p,v)=>D.set(r(p),v),update:(p,o)=>D.update(r(p),o),remove:p=>D.remove(r(p)),
     on:(p,cb)=>D.onValue(r(p),s=>cb(s.exists()?s.val():null),e=>console.warn('LIVE.on',p,e.message)),
-    ts:()=>D.serverTimestamp(),
+    ts:()=>D.serverTimestamp(),now:()=>Date.now()+off,
     presence(p){const ref=r(p+'/on');D.onDisconnect(ref).set(false);return D.set(ref,true);}};
 }
 
@@ -1195,7 +1388,7 @@ const api={};
 window.LIVE={
   ready(){if(!ready)ready=(CFG&&CFG.databaseURL?firebase():Promise.resolve(demo())).then(b=>{Object.assign(api,b);return b;});return ready;},
   get:p=>api.get(p),set:(p,v)=>api.set(p,v),update:(p,o)=>api.update(p,o),remove:p=>api.remove(p),
-  on:(p,cb)=>api.on(p,cb),ts:()=>api.ts(),presence:p=>api.presence(p),
+  on:(p,cb)=>api.on(p,cb),ts:()=>api.ts(),now:()=>api.now?api.now():Date.now(),presence:p=>api.presence(p),
   get mode(){return api.mode||(CFG&&CFG.databaseURL?'firebase':'demo');},
   get uid(){return api.uid;}
 };
@@ -1279,8 +1472,10 @@ window.KodQR={matriks,svg};
 <script>window.__MURID_REL='index.html';</script>
 <script>
 /* ================= KUIZLAH: HALAMAN GURU =================
-   Cipta bilik → rooms/{kod}/meta {owner, unit, sub, title, n, state:'open'|'ended', created}
-   Pantau rooms/{kod}/players secara langsung; Hentikan / Buka semula / Padam bilik / Keluarkan murid / CSV. */
+   Cipta bilik → rooms/{kod}/meta {owner, unit, sub, title, n, state:'open'|'ended', created,
+                                   pace:'murid'|'guru', tmr (saat setiap soalan, 0 = tiada), q (soalan semasa, rentak guru; -1 = belum mula), qAt, rev}
+   Pantau rooms/{kod}/players secara langsung; Hentikan / Buka semula / Padam bilik / Keluarkan murid / CSV.
+   Rentak guru: panel #gLead memaparkan soalan semasa, kira detik, bilangan murid yang sudah menjawab, dan butang Mula / Tunjuk jawapan / Seterusnya. */
 (function(){
 const $=id=>document.getElementById(id);
 const TITLES={1:'Nombor hingga 10 000',2:'Tambah, Tolak, Darab dan Bahagi',3:'Pecahan, Perpuluhan dan Peratus',4:'Wang',5:'Masa dan Waktu',
@@ -1298,8 +1493,13 @@ uSel.innerHTML=units.map(u=>`<option value="${u}">Unit ${u}: ${TITLES[u]||''}</o
 function fillSub(){const D=DATA[+uSel.value];if(!D)return;const c=s=>D.Q.filter(q=>s==='all'||q.s===s).length;
   sSel.innerHTML=`<option value="all">Semua soalan (${D.Q.length})</option>`+D.SUBS.map(([v,l])=>c(v)?`<option value="${v}">${esc(l)} (${c(v)})</option>`:'').join('')+
     (c('UASA')?`<option value="UASA">Gaya UASA (${c('UASA')})</option>`:'');}
-function prevLink(){$('gPrev').href=new URL(window.__MURID_REL||'index.html',location.href).href+'?pratonton='+uSel.value+'&sub='+encodeURIComponent(sSel.value);}
+function prevLink(){$('gPrev').href=new URL(window.__MURID_REL||'index.html',location.href).href+'?pratonton='+uSel.value+'&sub='+encodeURIComponent(sSel.value)+'&masa='+$('gTmr').value;}
+const LSP='mt3-langsung-guru-rentak';
+try{const p=JSON.parse(localStorage.getItem(LSP)||'{}');if(p.pace)$('gPace').value=p.pace;if(p.tmr!=null)$('gTmr').value=String(p.tmr);}catch(e){}
+$('gPace').onchange=$('gTmr').onchange=()=>{localStorage.setItem(LSP,JSON.stringify({pace:$('gPace').value,tmr:+$('gTmr').value}));prevLink();};
 uSel.onchange=()=>{fillSub();prevLink();};sSel.onchange=prevLink;fillSub();prevLink();
+const fmtT=s=>s>=60?Math.floor(s/60)+' minit'+(s%60?' '+s%60+' saat':''):s+' saat';
+const paceLabel=m=>(m.pace==='guru'?'Rentak guru':'Rentak murid')+' · '+((m.tmr??60)?'⏱ '+fmtT(m.tmr??60)+' setiap soalan':'tiada had masa');
 const subLabel=(u,s)=>s==='all'?'Semua soalan':s==='UASA'?'Gaya UASA':((DATA[u]&&DATA[u].SUBS.find(x=>x[0]===s))||[s,s])[1];
 
 /* ---------- senarai bilik terdahulu ---------- */
@@ -1322,7 +1522,8 @@ $('gStart').onclick=async()=>{
     let code;for(let i=0;i<8;i++){const c=String(10000+Math.floor(Math.random()*90000));if(!(await LIVE.get('rooms/'+c+'/meta'))){code=c;break;}}
     if(!code)throw new Error('Tidak dapat mencipta kod bilik. Cuba lagi.');
     const n=D.Q.filter(q=>sub==='all'||q.s===sub).length;
-    await LIVE.set('rooms/'+code+'/meta',{owner:LIVE.uid,unit:u,sub,title:'Unit '+u+': '+TITLES[u],n,state:'open',created:LIVE.ts()});
+    const pace=$('gPace').value==='guru'?'guru':'murid',tmr=+$('gTmr').value||0;
+    await LIVE.set('rooms/'+code+'/meta',{owner:LIVE.uid,unit:u,sub,title:'Unit '+u+': '+TITLES[u],n,state:'open',created:LIVE.ts(),pace,tmr,q:-1,qAt:0,rev:false});
     saveRooms([{code,unit:u,sub,created:Date.now()}].concat(rooms().filter(r=>r.code!==code)));
     location.hash='bilik='+code;
   }catch(e){alert('Gagal mencipta sesi: '+(e.message||e));}
@@ -1333,7 +1534,7 @@ $('gNew').onclick=()=>{location.hash='';};
 /* ---------- pantau bilik ---------- */
 function open(code){
   unsub.forEach(f=>{try{f();}catch(e){}});unsub=[];room=code;meta=null;players={};
-  $('gSetup').hidden=!!code;$('gLive').hidden=$('gMon').hidden=!code;$('gNew').hidden=!code;$('gProj').hidden=true;
+  $('gSetup').hidden=!!code;$('gLive').hidden=$('gMon').hidden=!code;$('gLead').hidden=true;leadKey='';$('gNew').hidden=!code;$('gProj').hidden=true;
   if(!code){drawRooms();return;}
   $('gCode').textContent=code;const url=muridUrl(code);$('gLink').textContent=url;
   document.querySelectorAll('.g-warn.lnk').forEach(e=>e.remove());
@@ -1344,8 +1545,9 @@ function open(code){
     unsub.push(LIVE.on('rooms/'+code+'/meta',m=>{
       if(!m){alert('Bilik '+code+' tidak wujud lagi.');saveRooms(rooms().filter(r=>r.code!==code));location.hash='';return;}
       meta=m;const mine=m.owner===LIVE.uid;
-      $('gTitle').textContent=m.title+' · '+subLabel(m.unit,m.sub)+' · '+m.n+' soalan'+(mine?'':' (bilik ini dicipta pada peranti lain: hanya boleh dipantau)');
+      $('gTitle').textContent=m.title+' · '+subLabel(m.unit,m.sub)+' · '+m.n+' soalan · '+paceLabel(m)+(mine?'':' (bilik ini dicipta pada peranti lain: hanya boleh dipantau)');
       const ended=m.state==='ended';$('gState').textContent=ended?'Ditamatkan':'Dibuka';$('gState').className='g-state '+(ended?'ended':'open');
+      $('gLead').hidden=m.pace!=='guru';
       $('gStop').hidden=ended||!mine;$('gReopen').hidden=!ended||!mine;$('gDel').hidden=!mine;draw();}));
     unsub.push(LIVE.on('rooms/'+code+'/players',p=>{players=p||{};draw();}));
   });
@@ -1353,7 +1555,7 @@ function open(code){
 function list(){return Object.entries(players).map(([pid,p])=>Object.assign({pid},p));}
 const rel=t=>{if(typeof t!=='number')return '';const s=Math.max(0,(Date.now()-t)/1000);return s<60?'baru tadi':s<3600?Math.floor(s/60)+' min lalu':Math.floor(s/3600)+' jam lalu';};
 function draw(){
-  if(!meta)return;const L=list(),N=meta.n||0;
+  if(!meta)return;lead();const L=list(),N=meta.n||0;
   const fin=L.filter(p=>p.fin).length,on=L.filter(p=>p.on!==false).length;
   $('sJoin').textContent=L.length;$('sOn').textContent=on;$('sFin').textContent=fin+(L.length?' / '+L.length:'');
   $('sAvg').textContent=L.length&&N?Math.round(L.reduce((a,p)=>a+(p.n||0),0)/L.length/N*100)+'%':'–';
@@ -1378,6 +1580,55 @@ function draw(){
 $('gTable').onclick=e=>{const s=e.target.closest('[data-s]');if(s){sortBy=s.dataset.s;draw();return;}
   const k=e.target.closest('[data-kick]');if(k){const p=players[k.dataset.kick];if(p&&confirm('Keluarkan '+p.name+' daripada bilik ini? Kemajuannya akan dipadam.'))LIVE.remove('rooms/'+room+'/players/'+k.dataset.kick);}};
 setInterval(()=>{if(room)draw();},20000);
+
+/* ---------- rentak guru: panel soalan semasa ---------- */
+let leadKey='';
+const roomQ=()=>{const D=meta&&DATA[meta.unit];return D?D.Q.filter(q=>meta.sub==='all'||q.s===meta.sub):[];};
+const keyArr=q=>Array.isArray(q.a)?q.a:[q.a];
+const hash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h;};
+const mix=(arr,seed)=>arr.map((v,i)=>[hash(seed+'|'+i+'|'+v),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);   /* susunan tetap, tidak mendedahkan jawapan */
+function qView(q,qi,rev){let b='';
+  if(q.t==='pilih'){const k=keyArr(q).map(i=>q.o[i]);b=`<ul class="ld-opts">${mix(q.o,qi).map(o=>`<li${rev&&k.includes(o)?' class="ok"':''}>${o}</li>`).join('')}</ul>`;}
+  if(q.t==='isi')b=`<div class="ld-ayat">${q.text?q.text.replace(/\{\d+\}/g,'<span class="ld-blank">?</span>'):(q.pre||'')+' <span class="ld-blank">?</span> '+(q.suf||'')}</div>`;
+  if(q.t==='padan'){const R=mix(q.p.map(p=>p[1]).concat(q.x||[]),qi);b=`<div class="ld-padan"><ul>${q.p.map(p=>`<li>${p[0]}</li>`).join('')}</ul><ul>${R.map(r=>`<li>${r}</li>`).join('')}</ul></div>`;}
+  if(q.t==='garis')b=`<div class="ld-ayat">${q.text?q.text.replace(/\{([^}]+)\}/g,(_,g)=>'( '+g.split('|').map(s=>s.replace(/^\*/,'')).join(' / ')+' )'):q.w.join(' · ')}</div>`;
+  return `<div class="kl-text">${q.q}</div>${q.v?`<div class="kl-vis">${q.v}</div>`:''}${b}`;}
+function ansView(q){
+  if(q.t==='pilih')return keyArr(q).map(i=>q.o[i]).join(' ; ');
+  if(q.t==='isi'){const k=keyArr(q).map(x=>String(x).split('|')[0]);let i=0;return q.text?q.text.replace(/\{\d+\}/g,()=>`<b>${esc(k[i++])}</b>`):`${esc(q.pre||'')} <b>${esc(k[0])}</b> ${esc(q.suf||'')}`;}
+  if(q.t==='padan')return q.p.map(([l,r])=>`${l} → <b>${r}</b>`).join('<br>');
+  if(q.t==='garis')return q.text?q.text.replace(/\{([^}]+)\}/g,(_,g)=>`<u><b>${g.split('|').find(s=>s.startsWith('*')).slice(1)}</b></u>`):q.a.map(i=>`<u><b>${q.w[i]}</b></u>`).join(', ');
+  return '';}
+const leadQ=()=>typeof meta.q==='number'?meta.q:-1;
+const leadLeft=()=>{const t=meta.tmr??60;if(!t||!meta.qAt)return null;return Math.max(0,meta.qAt+t*1000-LIVE.now());};
+const leadRev=()=>!!meta.rev||leadLeft()===0;
+function lead(){
+  const box=$('gLead');if(!meta||meta.pace!=='guru'||box.hidden)return;
+  const Qs=roomQ(),N=Qs.length,qi=leadQ(),ended=meta.state==='ended',rev=qi>=0&&leadRev(),mine=meta.owner===LIVE.uid;
+  const key=[qi,rev,ended,N,mine].join('|');
+  if(key!==leadKey){leadKey=key;
+    let btn='';
+    if(mine&&!ended){if(qi<0)btn=`<button class="btn primary" data-l="go">▶ Mula soalan 1</button>`;
+      else if(!rev)btn=`<button class="btn" data-l="rev">⏭ Tamatkan masa &amp; tunjuk jawapan</button>`;
+      else btn=qi<N-1?`<button class="btn primary" data-l="next">Soalan ${qi+2} ▶</button>`:`<button class="btn stop" data-l="end">🏁 Tamat kuiz</button>`;}
+    const q=Qs[qi];
+    box.innerHTML=`<div class="ld-head"><h2>${ended?'Kuiz tamat':qi<0?'Rentak guru: sedia untuk bermula':`Soalan ${qi+1} <small>/ ${N}</small>`}</h2>
+        <span class="ld-tmr" id="ldTmr"></span><span class="ld-cnt" id="ldCnt"></span>
+        <span style="flex:1"></span>${btn}<button class="tbtn" data-l="big" title="Paparan besar untuk projektor">${box.classList.contains('big')?'✕ Kecilkan':'⛶ Besarkan'}</button></div>
+      ${qi<0?`<p class="g-note">Tunggu murid masuk, kemudian tekan <b>▶ Mula soalan 1</b>. Semua murid akan melihat soalan yang sama${(meta.tmr??60)?' dan mempunyai '+fmtT(meta.tmr??60)+' untuk menjawab':''}.</p>`:
+        q?`<div class="ld-q">${qView(q,qi,rev)}</div>${rev?`<div class="kl-res ok ld-ans"><b>Jawapan betul:</b><div>${ansView(q)}</div>${q.ex?`<div class="kl-ex">${q.ex}</div>`:''}</div>`:''}`:''}`;}
+  const L=list(),c=$('ldCnt'),t=$('ldTmr');
+  if(c&&qi>=0){const ans=L.filter(p=>{const d=(p.d||'')[qi];return d==='1'||d==='x';}).length,ok=L.filter(p=>(p.d||'')[qi]==='1').length;
+    c.innerHTML=`✍ <b>${ans}</b> / ${L.length} murid menjawab`+(rev&&ans?` · ✓ <b>${ok}</b> betul (${Math.round(ok/ans*100)}%)`:'');}
+  if(t){const left=qi>=0&&!ended&&!meta.rev?leadLeft():null;t.hidden=left==null;if(left!=null){const s=Math.ceil(left/1000);t.textContent='⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');t.classList.toggle('low',s<=10);}}
+}
+$('gLead').onclick=e=>{const b=e.target.closest('[data-l]');if(!b||!room)return;const a=b.dataset.l,M='rooms/'+room+'/meta',qi=leadQ();
+  if(a==='big'){$('gLead').classList.toggle('big');b.textContent=$('gLead').classList.contains('big')?'✕ Kecilkan':'⛶ Besarkan';return;}
+  if(a==='go')LIVE.update(M,{q:0,qAt:LIVE.ts(),rev:false});
+  if(a==='rev')LIVE.update(M,{rev:true});
+  if(a==='next')LIVE.update(M,{q:qi+1,qAt:LIVE.ts(),rev:false});
+  if(a==='end'&&confirm('Tamatkan kuiz sekarang? Markah akan dipaparkan kepada murid.'))setState('ended');};
+setInterval(()=>{if(room&&meta&&meta.pace==='guru')lead();},250);
 
 /* ---------- kawalan ---------- */
 function setState(s){if(!room)return;LIVE.update('rooms/'+room+'/meta',{state:s,[s==='ended'?'ended':'reopened']:LIVE.ts()});}

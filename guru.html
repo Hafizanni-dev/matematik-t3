@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/langsung.css">
+<link rel="stylesheet" href="css/kuiz-langsung.css">
 <style>html,body{height:auto!important;overflow:auto!important}</style>
 </head>
 <body class="guru">
@@ -25,10 +26,12 @@
     <div class="g-row">
       <label>Unit<select id="gUnit"></select></label>
       <label>Soalan<select id="gSub"></select></label>
+      <label>Rentak<select id="gPace"><option value="murid">Rentak murid (murid bergerak sendiri)</option><option value="guru">Rentak guru (guru memimpin soalan)</option></select></label>
+      <label>Masa setiap soalan<select id="gTmr"><option value="60">1 minit</option><option value="30">30 saat</option><option value="90">1 minit 30 saat</option><option value="120">2 minit</option><option value="0">Tiada had masa</option></select></label>
       <a class="btn" id="gPrev" target="_blank" rel="noopener" title="Lihat dan cuba soalan seperti murid (jawapan tidak dihantar)">👁 Pratonton soalan</a>
       <button class="btn primary" id="gStart">▶ Mula sesi</button>
     </div>
-    <p class="g-note">Murid mengimbas kod QR (atau buka pautan dan taip kod bilik), tulis nama, kemudian menjawab soalan kuiz baharu (aneka pilihan, isi jawapan, padankan dan gariskan), berbeza daripada latihan drag &amp; drop. Setiap soalan dijawab sekali sahaja. Anda boleh memantau kemajuan dan menamatkan kuiz pada bila-bila masa.</p>
+    <p class="g-note">Murid mengimbas kod QR (atau buka pautan dan taip kod bilik), tulis nama, kemudian menjawab soalan kuiz baharu (aneka pilihan, isi jawapan, padankan dan gariskan), berbeza daripada latihan drag &amp; drop. Setiap soalan dijawab sekali sahaja. <b>Rentak murid:</b> murid menjawab mengikut kelajuan sendiri. <b>Rentak guru:</b> anda memaparkan soalan satu demi satu dan semua murid menjawab soalan yang sama serentak. Kedua-dua rentak ada had masa bagi setiap soalan (lalai 1 minit). Anda boleh memantau kemajuan dan menamatkan kuiz pada bila-bila masa.</p>
     <p class="g-warn" id="gDemo" hidden><b>Mod demo:</b> Firebase belum ditetapkan, jadi murid hanya boleh disambung dalam <b>pelayar yang sama</b> (buka pautan murid dalam tab lain untuk mencuba). Untuk kegunaan kelas sebenar, isi <b>js/firebase-config.js</b>.</p>
     <div id="gRoomsBox" hidden><p class="g-note">Sesi terdahulu pada peranti ini:</p><div class="g-rooms" id="gRooms"></div></div>
   </section>
@@ -54,6 +57,8 @@
       </div>
     </div>
   </section>
+  <!-- rentak guru: soalan semasa -->
+  <section class="g-card g-lead" id="gLead" hidden></section>
   <section class="g-card" id="gMon" hidden>
     <h2>2. Pantau murid</h2>
     <div class="g-stats">

@@ -22,8 +22,10 @@ Soalan Kuizlah **berbeza daripada latihan drag & drop**: ia soalan baharu berdas
 Selepas mengubah apa-apa: bina semula `powershell -ExecutionPolicy Bypass -File _alat\bina-dist.ps1`, uji `powershell -ExecutionPolicy Bypass -File _alat\uji-kl.ps1 -Unit N`, kemudian commit dan push ke GitHub (GitHub Pages dikemas kini dalam ±1 minit).
 
 ## Di dalam kelas
-1. Buka halaman guru → pilih **Unit** dan **Soalan** (semua atau satu subtopik). **👁 Pratonton soalan** untuk mencuba soalan dahulu (jawapan tidak dihantar).
+1. Buka halaman guru → pilih **Unit**, **Soalan** (semua atau satu subtopik), **Rentak** dan **Masa setiap soalan** (lalai 1 minit). **👁 Pratonton soalan** untuk mencuba soalan dahulu (jawapan tidak dihantar).
 2. **▶ Mula sesi** → **⛶ Paparan projektor** → murid imbas QR (atau taip pautan + kod 5 digit) → tulis nama.
+2a. **Rentak murid:** murid menjawab mengikut kelajuan sendiri; pemasa bagi setiap soalan bermula apabila murid membuka soalan itu. Jika masa tamat, jawapan yang sudah lengkap dihantar secara automatik; jika belum, soalan dikira salah.
+2b. **Rentak guru:** murid menunggu sehingga anda menekan **▶ Mula soalan 1**. Semua murid melihat soalan yang sama serentak dan pemasa berjalan. Panel "Soalan semasa" menunjukkan kira detik dan bilangan murid yang sudah menjawab. Jawapan betul dipaparkan (kepada murid dan di skrin guru) apabila masa tamat atau anda menekan **⏭ Tamatkan masa & tunjuk jawapan**. Tekan **Soalan N ▶** untuk soalan seterusnya, dan **🏁 Tamat kuiz** selepas soalan terakhir. **⛶ Besarkan** memaparkan soalan dalam skrin penuh untuk projektor.
 3. Pantau jadual: betul / dijawab / status / petak setiap soalan (hijau betul, merah salah, kelabu belum). Baris bawah = % kelas yang betul bagi setiap soalan, jadi soalan yang sukar mudah dikenal pasti.
 4. **⏹ Hentikan kuiz** bila-bila masa (atau tanda *Tamatkan secara automatik apabila semua murid selesai*). Kuiz murid dikunci dan markah dipaparkan. **▶ Buka semula** jika perlu.
 5. **⬇ CSV** untuk rekod PBD (dibuka dalam Excel). **🗑 Padam bilik** selepas selesai.

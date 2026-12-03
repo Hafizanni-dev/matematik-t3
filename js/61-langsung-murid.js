@@ -16,6 +16,7 @@ if(sess){
   history.replaceState(null,'',location.pathname+location.search+'#unit'+sess.unit);
   window.__KEYPFX='mt3-langsung-'+sess.code+'-'+sess.pid+'-';
   window.__LIVE_SUB=sess.sub||'all';
+  window.__LIVE_PACE=sess.pace||'murid';window.__LIVE_TMR=sess.tmr??60;   /* rentak guru / murid + had masa setiap soalan */
 }
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function overlay(html,cls){let o=document.getElementById('lvOverlay');if(!o){o=document.createElement('div');o.id='lvOverlay';document.body.appendChild(o);}
@@ -50,7 +51,7 @@ function joinScreen(msg){
       const pid=same?old.pid:LIVE.uid+'_'+Math.random().toString(36).slice(2,8);
       if(!same||!(await LIVE.get('rooms/'+c+'/players/'+pid)))
         await LIVE.set('rooms/'+c+'/players/'+pid,{name:nm,joined:LIVE.ts(),t:LIVE.ts(),n:0,a:0,tot:meta.n||0,cur:0,att:0,subs:0,fin:false,d:'',on:true});
-      const s={code:c,name:nm,pid,unit:meta.unit,sub:meta.sub||'all'};
+      const s={code:c,name:nm,pid,unit:meta.unit,sub:meta.sub||'all',pace:meta.pace||'murid',tmr:meta.tmr??60};
       localStorage.setItem(LS,JSON.stringify(s));localStorage.setItem(LS+'-lama',JSON.stringify(s));
       goto('#unit'+meta.unit);
     }catch(ex){err.textContent=ex.message||String(ex);go.disabled=false;go.textContent='Masuk kuiz ▶';}
@@ -85,6 +86,9 @@ function start(){
     LIVE.on(me,v=>{if(v){seen=true;return;}if(seen){localStorage.removeItem(LS);lock('Anda telah dikeluarkan daripada bilik ini oleh guru.',true);}});
     LIVE.on(base+'/meta',m=>{
       if(!m){localStorage.removeItem(LS);lock('Bilik ini telah ditutup oleh guru.',true);return;}
+      const pace=m.pace||'murid',tmr=m.tmr??60;
+      if(pace!==(sess.pace||'murid')||tmr!==(sess.tmr??60)){Object.assign(sess,{pace,tmr});localStorage.setItem(LS,JSON.stringify(sess));location.reload();return;}
+      if(pace==='guru'&&window.QUIZ.setGuru)window.QUIZ.setGuru(m);
       if(m.state==='ended')lock('Guru telah menamatkan kuiz.');else if(locked){locked=false;closeOverlay();}
     });
   }).catch(e=>{overlay(`<h2>Tidak dapat bersambung</h2><p>${esc(e.message||e)}</p><p>Semak sambungan internet, kemudian muat semula halaman.</p>

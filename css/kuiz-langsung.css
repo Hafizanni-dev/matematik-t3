@@ -146,3 +146,18 @@ svg.klv{width:100%;height:auto;color:var(--ink);font-family:var(--body)}
 .klv-leg{display:flex;flex-direction:column;gap:.2rem;font-size:.9rem}
 .klv-leg i{display:inline-block;width:.9em;height:.9em;border-radius:3px;margin-right:.4em;vertical-align:-.1em}
 .klv-emoji{font-size:1.7rem;line-height:1.35;text-align:center;letter-spacing:.08em}
+
+/* pemasa setiap soalan + rentak guru */
+.kl-tmr{position:relative;display:inline-flex;align-items:center;gap:.3rem;margin-left:auto;margin-right:.4rem;min-width:4.6rem;justify-content:center;font-family:var(--display);font-weight:700;font-size:1rem;padding:.15rem .6rem;border-radius:999px;border:2px solid #2E7BE6;color:#1C4FA0;overflow:hidden;background:#F5F9FF}
+.kl-tmr::before{content:'⏱';position:relative;z-index:1}
+.kl-tmr b{position:relative;z-index:1;font-variant-numeric:tabular-nums}
+.kl-tmr i{position:absolute;left:0;top:0;bottom:0;background:#D6E6FF;width:100%;transition:width .25s linear}
+.kl-tmr.low{border-color:var(--bad);color:var(--bad);animation:klPulse 1s infinite}
+.kl-tmr.low i{background:#FFD9D9}
+@keyframes klPulse{50%{transform:scale(1.06)}}
+.kl-res.sent{background:#EAF2FF;border-color:#2E7BE6}.kl-res.sent>b{color:#1C4FA0}
+.kl-wait{text-align:center;padding:2rem 1rem}
+.kl-wait h2{font-family:var(--display);margin:.5rem 0}
+.kl-waitnext{margin:.2rem 0 0;color:var(--muted);font-weight:700;text-align:center}
+.kl-dots.kunci .kl-d{cursor:default}
+.kl-d.sent{background:#2E7BE6;border-color:#2E7BE6;color:#fff}

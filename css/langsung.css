@@ -102,3 +102,24 @@ html.murid .top{flex-wrap:wrap}
 .g-proj .pj-n{font-size:clamp(1rem,2vw,1.6rem);margin-top:1rem}
 @media (max-width:700px){.g-sess{grid-template-columns:1fr;justify-items:center;text-align:center}.g-row select{min-width:0;width:100%}.g-row label{flex:1 1 100%}}
 a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:.35rem}
+
+/* rentak guru: panel soalan semasa (halaman guru) */
+.g-lead{border:2px solid #2E7BE6}
+.ld-head{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin-bottom:.6rem}
+.ld-head h2{margin:0}.ld-head h2 small{color:var(--muted);font-weight:500}
+.ld-tmr{font-family:var(--display);font-weight:700;font-size:1.4rem;padding:.1rem .7rem;border-radius:999px;background:#EAF2FF;color:#1C4FA0;font-variant-numeric:tabular-nums}
+.ld-tmr.low{background:#FFE3E3;color:#C8102E}
+.ld-cnt{font-size:.95rem}
+.ld-q{font-size:1.05rem}
+.ld-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.5rem;list-style:none;padding:0;margin:.4rem 0}
+.ld-opts li,.ld-padan li{border:2px solid var(--line);border-radius:12px;padding:.5rem .8rem;background:var(--surface);font-weight:700;text-align:center}
+.ld-opts li svg{max-width:100%;height:auto}
+.ld-padan{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}.ld-padan ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+.ld-ayat{font-size:1.15rem;line-height:2;font-weight:600}
+.ld-blank{display:inline-block;min-width:3.5rem;border-bottom:3px solid #2E7BE6;text-align:center;color:#2E7BE6}
+.ld-ans{margin-top:.8rem}
+.g-lead.big{position:fixed;inset:0;z-index:60;overflow:auto;border-radius:0;padding:1.5rem 2.5rem;font-size:1.35rem}
+.g-lead.big .ld-q{font-size:1.5rem}.g-lead.big .kl-text{font-size:1.9rem}.g-lead.big .ld-tmr{font-size:2.4rem}
+.g-lead.big .kl-vis svg{max-height:45vh;width:auto}
+.ld-opts li.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.g-lead.big .ld-head h2{font-size:2rem}.g-lead.big .ld-cnt{font-size:1.35rem}.g-lead.big .ld-ayat{font-size:1.7rem}
