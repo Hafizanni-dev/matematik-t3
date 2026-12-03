@@ -25,9 +25,10 @@
     <div class="g-row">
       <label>Unit<select id="gUnit"></select></label>
       <label>Soalan<select id="gSub"></select></label>
+      <a class="btn" id="gPrev" target="_blank" rel="noopener" title="Lihat dan cuba soalan seperti murid (jawapan tidak dihantar)">👁 Pratonton soalan</a>
       <button class="btn primary" id="gStart">▶ Mula sesi</button>
     </div>
-    <p class="g-note">Murid mengimbas kod QR (atau buka pautan dan taip kod bilik), tulis nama, kemudian menjawab kuiz drag &amp; drop. Anda boleh memantau kemajuan dan menamatkan kuiz pada bila-bila masa.</p>
+    <p class="g-note">Murid mengimbas kod QR (atau buka pautan dan taip kod bilik), tulis nama, kemudian menjawab soalan kuiz baharu (aneka pilihan, isi jawapan, padankan dan gariskan), berbeza daripada latihan drag &amp; drop. Setiap soalan dijawab sekali sahaja. Anda boleh memantau kemajuan dan menamatkan kuiz pada bila-bila masa.</p>
     <p class="g-warn" id="gDemo" hidden><b>Mod demo:</b> Firebase belum ditetapkan, jadi murid hanya boleh disambung dalam <b>pelayar yang sama</b> (buka pautan murid dalam tab lain untuk mencuba). Untuk kegunaan kelas sebenar, isi <b>js/firebase-config.js</b>.</p>
     <div id="gRoomsBox" hidden><p class="g-note">Sesi terdahulu pada peranti ini:</p><div class="g-rooms" id="gRooms"></div></div>
   </section>
@@ -63,24 +64,25 @@
     </div>
     <div class="g-all" id="gAll" hidden>✅ Semua murid telah selesai. <button class="btn stop" id="gStop2">⏹ Hentikan kuiz sekarang</button></div>
     <div class="g-tablewrap" style="margin-top:.8rem"><table class="g-table" id="gTable"></table></div>
-    <p class="g-note">Petak soalan: <span class="g-heat" style="display:inline-flex"><i class="k1"></i></span> betul · <span class="g-heat" style="display:inline-flex"><i class="kx"></i></span> sudah dicuba, belum betul · <span class="g-heat" style="display:inline-flex"><i></i></span> belum dijawab. Baris bawah = peratus murid yang betul bagi setiap soalan.</p>
+    <p class="g-note">Petak soalan: <span class="g-heat" style="display:inline-flex"><i class="k1"></i></span> betul · <span class="g-heat" style="display:inline-flex"><i class="kx"></i></span> salah · <span class="g-heat" style="display:inline-flex"><i></i></span> belum dijawab. Baris bawah = peratus murid yang betul bagi setiap soalan.</p>
   </section>
 </main>
 <div class="g-proj" id="gProj" hidden></div>
 
-<script src="js/01-data-soalan-unit1.js"></script>
-<script src="js/02-data-soalan-unit2.js"></script>
-<script src="js/03-data-soalan-unit3.js"></script>
-<script src="js/04-data-soalan-unit4.js"></script>
-<script src="js/05-data-soalan-unit5.js"></script>
-<script src="js/06-data-soalan-unit6.js"></script>
-<script src="js/07-data-soalan-unit7.js"></script>
-<script src="js/08-data-soalan-unit8.js"></script>
-<script src="js/09-data-soalan-unit9.js"></script>
+<script src="js/64-kl-visual.js"></script>
+<script src="js/71-kuiz-langsung-unit1.js"></script>
+<script src="js/72-kuiz-langsung-unit2.js"></script>
+<script src="js/73-kuiz-langsung-unit3.js"></script>
+<script src="js/74-kuiz-langsung-unit4.js"></script>
+<script src="js/75-kuiz-langsung-unit5.js"></script>
+<script src="js/76-kuiz-langsung-unit6.js"></script>
+<script src="js/77-kuiz-langsung-unit7.js"></script>
+<script src="js/78-kuiz-langsung-unit8.js"></script>
+<script src="js/79-kuiz-langsung-unit9.js"></script>
 <script src="js/firebase-config.js"></script>
 <script src="js/60-langsung.js"></script>
 <script src="js/62-kod-qr.js"></script>
-<script>window.__MURID_REL='dist/langsung/index.html';</script>
+<script>window.__MURID_REL='langsung.html';</script>
 <script src="js/63-langsung-guru.js"></script>
 </body>
 </html>

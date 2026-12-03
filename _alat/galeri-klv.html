@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ms" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galeri gambar rajah KLV (Kuiz Langsung)</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/kuiz-langsung.css">
+<style>.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1rem;padding:1rem}.g>div{background:#fff;border:1px solid #ccd;border-radius:12px;padding:.6rem}.g code{display:block;font-size:.72rem;margin-bottom:.4rem;color:#555;word-break:break-all}</style>
+</head>
+<body class="kl">
+<h1 style="padding:0 1rem">Galeri KLV: contoh setiap fungsi</h1>
+<div class="g" id="g"></div>
+<script src="../js/64-kl-visual.js"></script>
+<script>
+const E=[
+"KLV.jam(3,30)","KLV.jam(10,45)","KLV.pecahan(3,4,'bulat')","KLV.pecahan(2,5,'segi')","KLV.wang({50:1,10:2,1:1,0.5:2,0.2:1,0.1:1,0.05:1})",
+"KLV.garisNombor(3200,3260,10,{tanda:{3200:'',3220:'?',3260:''},semua:false})","KLV.garisNombor(0,1,0.1,{tanda:{0.3:'•'}})","KLV.blok(3,2,4,6)",
+"KLV.poligon(5,{simetri:true})","KLV.poligon(6)","KLV.poligon(7)","KLV.poligon(8,{simetri:2})","KLV.bentuk2d('segi empat tepat',{simetri:true})","KLV.bentuk2d('segi tiga')",
+"KLV.pepejal('kubus')","KLV.pepejal('kuboid')","KLV.pepejal('prisma segi tiga')","KLV.pepejal('prisma pentagon')","KLV.pepejal('prisma heksagon')","KLV.pepejal('silinder')","KLV.pepejal('kon')","KLV.pepejal('piramid')","KLV.pepejal('piramid segi tiga')","KLV.pepejal('sfera')","KLV.pepejal('hemisfera')",
+"KLV.petak(5,4,{'🏠 Rumah':[1,2],'🏫 Sekolah':[4,3],'🌳 Taman':[3,0]})","KLV.palang([['Isn',12],['Sel',8],['Rab',15],['Kha',6]],{langkah:3,tajuk:'Buku dibaca',paksi:'Bilangan buku'})",
+"KLV.piktograf([['Ali',4],['Bala',2.5],['Chong',3]],{simbol:'🍎',wakil:2,benda:'biji epal',tajuk:'Epal dikutip'})","KLV.pai([['Merah',2],['Biru',1],['Hijau',1]],{tajuk:'Warna kegemaran'})",
+"KLV.jadual([['Kelas','Murid'],['3 Arif',32],['3 Bestari',28]])","KLV.dail(750,1000,{unit:'g',langkah:100})","KLV.dail(2.5,5,{unit:'kg',langkah:0.5})","KLV.silinder(350,500,{unit:'ml',langkah:50})","KLV.pembaris(7.5,{maks:10,objek:'✏️'})",
+"KLV.kalendar(5,2026,{tanda:[15]})","KLV.gambar('🍎',12,{baris:6})"];
+document.getElementById('g').innerHTML=E.map(e=>{let h;try{h=eval(e);}catch(x){h='<b style=color:red>'+x.message+'</b>';}return `<div><code>${e.replace(/</g,'&lt;')}</code><div class="kl-vis" style="margin:0">${h}</div></div>`;}).join('');
+</script>
+</body>
+</html>

@@ -101,3 +101,4 @@ html.murid .top{flex-wrap:wrap}
 .g-proj .pj-l{font-size:clamp(.9rem,1.6vw,1.4rem);opacity:.9;word-break:break-all;max-width:40vw}
 .g-proj .pj-n{font-size:clamp(1rem,2vw,1.6rem);margin-top:1rem}
 @media (max-width:700px){.g-sess{grid-template-columns:1fr;justify-items:center;text-align:center}.g-row select{min-width:0;width:100%}.g-row label{flex:1 1 100%}}
+a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:.35rem}

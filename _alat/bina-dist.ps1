@@ -38,13 +38,11 @@ Get-ChildItem (Join-Path $root 'slaid') -Filter 'unit*.html' | ForEach-Object {
 }
 # ---- Kuiz Langsung: dist\langsung\index.html (murid: kuiz sahaja, TANPA modul / jawapan / makmal / slaid) + guru.html ----
 New-Item -ItemType Directory -Force (Join-Path $root 'dist\langsung') | Out-Null
-$m = [regex]::Replace($src, '<script src="js/(2[1-9]|30|36|37|4\d|50)-[^"]+\.js"></script>\r?\n?', '')
-$m = $m.Replace('<script src="js/20-pemuat-unit.js"></script>', "<script src=`"js/firebase-config.js`"></script>`n<script src=`"js/60-langsung.js`"></script>`n<script src=`"js/61-langsung-murid.js`"></script>`n<script src=`"js/20-pemuat-unit.js`"></script>")
-$m = $m.Replace('<link rel="stylesheet" href="css/susun-atur.css">', "<link rel=`"stylesheet`" href=`"css/susun-atur.css`">`n<link rel=`"stylesheet`" href=`"css/langsung.css`">")
-$m = $m.Replace('<html lang="ms">', '<html lang="ms" class="murid">').Replace('<title>Drag & Drop – Matematik Tahun 3 (Unit 1–9)</title>', '<title>Kuiz Langsung – Matematik Tahun 3</title>')
-if ($m -match 'pdf/halaman|41-jawapan|36-paparan|37-lapisan') { throw 'Binaan murid masih merujuk modul/jawapan' }
+# halaman murid = langsung.html: soalan Kuiz Langsung BAHARU (pilih / isi / padan / garis), bukan latihan drag & drop
+$m = Read-Src 'langsung.html'
+if ($m -match 'pdf/halaman|jawapan-unit|36-paparan|37-lapisan|data-soalan') { throw 'Binaan murid masih merujuk modul/jawapan/latihan' }
 [IO.File]::WriteAllText((Join-Path $root 'dist\langsung\index.html'), (Inline $m '.'), $enc)
-$g = (Read-Src 'guru.html').Replace("window.__MURID_REL='dist/langsung/index.html';", "window.__MURID_REL='index.html';")
+$g = (Read-Src 'guru.html').Replace("window.__MURID_REL='langsung.html';", "window.__MURID_REL='index.html';")
 [IO.File]::WriteAllText((Join-Path $root 'dist\langsung\guru.html'), (Inline $g '.'), $enc)
 $kb = [math]::Round((Get-Item (Join-Path $root 'dist\matematik-t3.html')).Length / 1KB)
 Write-Output "Siap: dist\matematik-t3.html ($kb KB), $n fail dalam unit\, $s slaid dalam dist\, Kuiz Langsung dalam dist\langsung\ (index.html murid + guru.html)"

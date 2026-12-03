@@ -8,6 +8,7 @@
 (function(){
 const LS='mt3-langsung-sesi';
 document.documentElement.classList.add('murid');
+if(new URLSearchParams(location.search).has('pratonton'))return;   /* pratonton guru: tiada bilik, tiada penghantaran */
 let sess=null;try{sess=JSON.parse(localStorage.getItem(LS)||'null');}catch(e){}
 const qs=new URLSearchParams(location.search),kParam=(qs.get('k')||'').replace(/\D/g,'').slice(0,6);
 if(sess&&kParam&&kParam!==sess.code)sess=null;            /* kod lain dalam pautan → masuk bilik baharu */
@@ -63,8 +64,8 @@ function start(){
   const top=document.querySelector('.top'),chip=document.createElement('div');chip.className='lv-chip';
   chip.innerHTML=`<span>📡 Bilik <b>${esc(sess.code)}</b></span><span class="lv-me">👤 ${esc(sess.name)}</span><button class="tbtn" id="lvOut" title="Keluar dari bilik ini">Keluar</button>`;
   top.insertBefore(chip,top.querySelector('.score'));
-  const unitLab=document.createElement('div');unitLab.className='lv-unit';unitLab.textContent=document.title.replace(/^.*Unit/,'Unit');
-  top.insertBefore(unitLab,chip);
+  let unitLab=top.querySelector('.lv-unit');if(!unitLab){unitLab=document.createElement('div');unitLab.className='lv-unit';top.insertBefore(unitLab,chip);}
+  unitLab.textContent=document.title.replace(/^.*Unit/,'Unit');
   chip.querySelector('#lvOut').onclick=()=>{
     overlay(`<h2>Keluar dari kuiz?</h2><p>Jawapan anda disimpan. Anda boleh masuk semula dengan kod dan nama yang sama.</p>
       <div class="lv-act"><button class="btn" id="lvNo">Batal</button><button class="btn primary" id="lvYes">Keluar</button></div>`);
@@ -73,7 +74,8 @@ function start(){
   let locked=false,last='';
   function snapshot(){const S=window.QUIZ.state(),N=Q.length;let n=0,a=0,att=0,d='';
     for(let i=0;i<N;i++){const ok=!!S.done[i],tr=ok||(S.att[i]||0)>0;if(ok)n++;if(tr)a++;att+=S.att[i]||0;d+=ok?'1':tr?'x':'0';}
-    return {name:sess.name,n,a,tot:N,cur:S.cur+1,att,subs:S.subs||0,fin:n===N,d};}
+    /* Kuiz Langsung: satu percubaan setiap soalan → selesai apabila semua soalan dijawab */
+    return {name:sess.name,n,a,tot:N,cur:S.cur+1,att,subs:S.subs||0,fin:N>0&&(S.res?a===N:n===N),d};}
   let tm=0;function report(force){if(locked)return;clearTimeout(tm);tm=setTimeout(()=>{const s=snapshot(),j=JSON.stringify(s);
     if(!force&&j===last)return;last=j;s.t=LIVE.ts();LIVE.update(me,s).catch(e=>console.warn(e));},force?0:500);}
   document.addEventListener('kuiz:progress',()=>report());
