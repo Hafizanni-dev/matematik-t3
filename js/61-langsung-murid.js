@@ -45,6 +45,7 @@ function joinScreen(msg){
       await LIVE.ready();
       const meta=await LIVE.get('rooms/'+c+'/meta');
       if(!meta)throw new Error('Kod bilik '+c+' tidak dijumpai. Semak semula kod.');
+      if(meta.subj&&meta.subj!=='mt3')throw new Error('Kod bilik '+c+' bukan untuk kuiz Matematik Tahun 3. Semak semula kod.');
       if(meta.state==='ended')throw new Error('Kuiz ini telah ditamatkan oleh guru.');
       /* nama yang sama pada peranti yang sama → sambung semula sebagai murid yang sama */
       const same=old&&old.code===c&&old.name.toLowerCase()===nm.toLowerCase()&&old.pid.startsWith(LIVE.uid);
