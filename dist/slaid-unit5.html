@@ -1174,6 +1174,8 @@ K=window.__MK={root,stage,ctl:sceneCtl,reduce,
      <div data-pv="4826" [data-nilai="0"]></div>          jadual nilai tempat
      <div data-garis='{"min":0,"max":100,"tick":10,"label":10,"hops":[[20,50,"+30"]],"marks":[[20,"20"]]}'></div>
                                                          garis nombor; lompatan dimainkan apabila slaid dibuka
+     <div data-sempoa="+" data-a="243" data-b="521"></div>  kira dengan sempoa langkah demi langkah (perlu ../js/31-sempoa.js)
+     <div data-sempoa-n="2487" data-tiang="4" [data-digit="0"]></div>  sempoa pegun menunjukkan satu nombor
      <div data-kumpulan="3,4,🍎,1"></div>                3 kumpulan × 4 objek, baki 1
      <div data-objek="7,🍎"></div>                       7 objek
      <span data-perkataan="4826"></span>                 nombor dalam perkataan
@@ -1196,9 +1198,10 @@ slides.forEach((s,si)=>{
   s.querySelectorAll('[data-garis]').forEach(e=>{let o={};try{o=JSON.parse(e.dataset.garis);}catch(x){console.error('data-garis',x);}
     const nl=K.numberLine(o);e.replaceChildren(nl);e._play=()=>{nl.clear();(o.marks||[]).forEach(m=>nl.mark(m[0],m[1],m[2]));
       K.run(async()=>{for(const h of (o.hops||[])){await nl.hop(h[0],h[1],h[2],h[3]);await K.wait(150);}});};});
-  s.querySelectorAll('[data-lazim],.lk').forEach(e=>{
+  const Z=window.__SEMPOA;if(Z)s.querySelectorAll('[data-sempoa-n]').forEach(e=>{const n=+e.dataset.tiang||4,z=Z.lukis({n,kosong:e.dataset.digit==='0'?()=>true:null});z.set(String(+e.dataset.sempoaN).split('').reverse().map(Number));e.replaceChildren(z.el);});
+  s.querySelectorAll('[data-lazim],[data-sempoa],.lk').forEach(e=>{
     if(e.classList.contains('lk')){Q[si].push({kind:'lk',e});return;}
-    const d=e.dataset,lz=K.lazim({op:d.lazim,a:+d.a,b:+d.b,dp:+d.dp||0,pre:d.pre||'',head:d.head!=='0'});
+    const d=e.dataset,lz=d.sempoa?Z.kira({op:d.sempoa,a:+d.a,b:+d.b}):K.lazim({op:d.lazim,a:+d.a,b:+d.b,dp:+d.dp||0,pre:d.pre||'',head:d.head!=='0'});
     if(d.kecil)lz.el.classList.add('sm');
     const wrap=document.createElement('div');wrap.className='kira';wrap.append(lz.el);
     if(d.teks!=='0'){const sb=K.stepsBox(lz,'Tekan <b>→</b> atau <b>Langkah</b> untuk jalan kira.');wrap.append(sb);}

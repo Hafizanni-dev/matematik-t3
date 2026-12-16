@@ -31,7 +31,7 @@ for ($u = 1; $u -le 9; $u++) {
   [IO.File]::WriteAllText((Join-Path $root "unit\drag-drop-unit$u.html"), (Fix-Paths (Inline $h '.')), $enc); $n++
 }
 $s = 0
-Get-ChildItem (Join-Path $root 'slaid') -Filter 'unit*.html' | ForEach-Object {
+Get-ChildItem (Join-Path $root 'slaid') -Filter '*.html' | Where-Object { $_.Name -match '^(unit\d|sempoa)' } | ForEach-Object {
   $h = Inline ([IO.File]::ReadAllText($_.FullName, $enc)) 'slaid'
   $h = $h.Replace('href="index.html"', 'href="../slaid/index.html"')
   [IO.File]::WriteAllText((Join-Path $root ('dist\slaid-' + $_.Name)), $h, $enc); $s++
