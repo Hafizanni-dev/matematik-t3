@@ -82,7 +82,7 @@ function open(code){
 function list(){return Object.entries(players).map(([pid,p])=>Object.assign({pid},p));}
 const rel=t=>{if(typeof t!=='number')return '';const s=Math.max(0,(Date.now()-t)/1000);return s<60?'baru tadi':s<3600?Math.floor(s/60)+' min lalu':Math.floor(s/3600)+' jam lalu';};
 function draw(){
-  if(!meta)return;lead();const L=list(),N=meta.n||0;
+  if(!meta)return;lead();if(window.KLAnalisis)KLAnalisis.draw(meta,players,roomQ(),room);const L=list(),N=meta.n||0;
   $('gTop5').hidden=!L.length||!!$('ldTop5');if(L.length)$('gTop5').innerHTML=top5Html();
   const fin=L.filter(p=>p.fin).length,on=L.filter(p=>p.on!==false).length;
   $('sJoin').textContent=L.length;$('sOn').textContent=on;$('sFin').textContent=fin+(L.length?' / '+L.length:'');
@@ -99,7 +99,7 @@ function draw(){
   $('gTable').innerHTML=`<thead><tr><th>#</th><th class="sort" data-s="nama">Nama${arrow('nama')}</th><th class="sort" data-s="skor">Betul${arrow('skor')}</th><th>Dijawab</th><th>Status</th><th>Soalan 1–${N}</th><th class="sort" data-s="masa">Aktiviti${arrow('masa')}</th><th></th></tr></thead><tbody>`+
     L.map((p,i)=>{const n=p.n||0,d=(p.d||'').padEnd(N,'0');
       const st=p.fin?'<span class="g-st fin">Selesai ✓</span>':p.on===false?'<span class="g-st off">Terputus</span>':`<span class="g-st go">Menjawab S${p.cur||1}</span>`;
-      return `<tr class="${p.on===false&&!p.fin?'off':''}"><td>${i+1}</td><td class="nm" title="${esc(p.name)}">${esc(p.name)}</td>
+      return `<tr class="${p.on===false&&!p.fin?'off':''}"><td>${i+1}</td><td class="nm" data-pid="${esc(p.pid)}" title="Lihat jawapan ${esc(p.name)}">${esc(p.name)}</td>
         <td><span class="g-bar"><i style="width:${N?n/N*100:0}%"></i></span><b>${n}</b> / ${N}</td><td>${p.a||0}</td><td>${st}</td>
         <td><span class="g-heat">${[...d.slice(0,N)].map((c,k)=>`<i class="${c==='1'?'k1':c==='x'?'kx':''}${!p.fin&&p.cur===k+1?' cur':''}" title="Soalan ${k+1}"></i>`).join('')}</span></td>
         <td>${rel(p.t)}</td><td>${meta.owner===LIVE.uid?`<button class="g-x" data-kick="${esc(p.pid)}" title="Keluarkan ${esc(p.name)}">✕</button>`:''}</td></tr>`;}).join('')+

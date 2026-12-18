@@ -4,7 +4,8 @@
             supaya pemuat + enjin kuiz memuat soalan yang betul. Jika belum, papar skrin "Masuk kuiz".
    Fasa 2 (DOMContentLoaded): hantar kemajuan ke rooms/{kod}/players/{pid}; dengar rooms/{kod}/meta – jika guru
             menamatkan kuiz, kuiz dikunci dan markah dipaparkan.
-   Data murid: {name, n (betul), tot, a (dijawab), cur, att, subs, fin, d ('1' betul · 'x' dicuba · '0' belum, setiap soalan), t, joined, on} */
+   Data murid: {name, n (betul), tot, a (dijawab), cur, att, subs, fin, d ('1' betul · 'x' dicuba · '0' belum, setiap soalan),
+               r (JSON jawapan sebenar + saat setiap soalan, untuk analisis guru), t, joined, on} */
 (function(){
 const LS='mt3-langsung-sesi';
 document.documentElement.classList.add('murid');
@@ -77,7 +78,7 @@ function start(){
   function snapshot(){const S=window.QUIZ.state(),N=Q.length;let n=0,a=0,att=0,d='';
     for(let i=0;i<N;i++){const ok=!!S.done[i],tr=ok||(S.att[i]||0)>0;if(ok)n++;if(tr)a++;att+=S.att[i]||0;d+=ok?'1':tr?'x':'0';}
     /* Kuizlah: satu percubaan setiap soalan → selesai apabila semua soalan dijawab */
-    return {name:sess.name,n,a,tot:N,cur:S.cur+1,att,subs:S.subs||0,ms:S.ms||0,fin:N>0&&(S.res?a===N:n===N),d};}
+    return {name:sess.name,n,a,tot:N,cur:S.cur+1,att,subs:S.subs||0,ms:S.ms||0,fin:N>0&&(S.res?a===N:n===N),d,r:JSON.stringify(S.resp||[])};}
   let tm=0;function report(force){if(locked)return;clearTimeout(tm);tm=setTimeout(()=>{const s=snapshot(),j=JSON.stringify(s);
     if(!force&&j===last)return;last=j;s.t=LIVE.ts();LIVE.update(me,s).catch(e=>console.warn(e));},force?0:500);}
   document.addEventListener('kuiz:progress',()=>report());

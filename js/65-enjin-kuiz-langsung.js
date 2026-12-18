@@ -47,7 +47,13 @@ const expired=qi=>{const d=deadline(qi);return d!=null&&clockNow()>=d;};
 const revealed=qi=>PACE==='murid'||(qi===G.q?(G.rev||expired(qi)):true);
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 
-window.QUIZ={state:()=>({res:S.res.slice(),done:S.res.map(r=>r===1),att:S.res.map(r=>r==null?0:1),cur:S.cur,subs:S.res.filter(r=>r!=null).length,ms:Object.values(S.tm).reduce((a,b)=>a+b,0)}),render:()=>render(),
+/* jawapan murid dalam bentuk kanonik (bebas daripada kocokan) untuk analisis guru:
+   pilih/garis = indeks asal; isi = teks; padan = indeks dalam [kanan pasangan…, pengganggu x…] */
+function canon(qi){const q=Q[qi],a=S.ans[qi];if(a==null)return null;
+  if(q.t!=='padan')return a;const R=rightList(q),all=q.p.map(p=>p[1]).concat(q.x||[]);
+  return a.map(j=>j==null?null:all.findIndex(x=>normT(x)===normT(R[j])));}
+window.QUIZ={state:()=>({res:S.res.slice(),done:S.res.map(r=>r===1),att:S.res.map(r=>r==null?0:1),cur:S.cur,subs:S.res.filter(r=>r!=null).length,ms:Object.values(S.tm).reduce((a,b)=>a+b,0),
+    resp:S.res.map((r,i)=>r==null?null:[canon(i),Math.round((S.tm[i]||0)/1000),S.to[i]?1:0])}),render:()=>render(),
   pace:PACE,tmr:TMR,
   setGuru(m){const q=typeof m.q==='number'?m.q:-1,ch=!gReady||q!==G.q||!!m.rev!==G.rev||(m.qAt||0)!==G.qAt;
     G={q,qAt:typeof m.qAt==='number'?m.qAt:0,rev:!!m.rev};gReady=true;if(!ch)return;
