@@ -447,6 +447,18 @@ html.murid .top{flex-wrap:wrap}
 .g-row label{display:flex;flex-direction:column;gap:.25rem;font-size:.85rem;font-weight:700}
 .g-row select{font:inherit;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);padding:.3rem .6rem;min-width:240px}
 .g-note{font-size:.85rem;color:var(--muted);margin:.5rem 0 0}
+/* pilih soalan: kotak semak subtopik (satu baris penuh) */
+.g-subs{flex:1 1 100%;border:0;margin:0;padding:0;min-width:0}
+.g-subs legend{font-size:.85rem;font-weight:700;padding:0;margin-bottom:.35rem}
+.g-subs-list{display:flex;flex-wrap:wrap;gap:.5rem}
+.g-row label.g-chk{flex-direction:row;align-items:center;gap:.5rem;font-weight:600;font-size:.9rem;min-height:40px;padding:.35rem .75rem;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);cursor:pointer;user-select:none;transition:border-color .15s,background-color .15s}
+.g-chk input{width:18px;height:18px;margin:0;accent-color:#2E7BE6;cursor:pointer;flex:none}
+.g-chk small{font-size:.78rem;font-weight:700;color:var(--muted);background:var(--surface,#fff);border:1px solid var(--line);border-radius:999px;padding:.05rem .5rem;font-variant-numeric:tabular-nums}
+.g-chk:has(input:checked){border-color:#2E7BE6;background:color-mix(in srgb,#2E7BE6 10%,var(--surface-2))}
+.g-chk:has(input:focus-visible){outline:2px solid #2E7BE6;outline-offset:2px}
+.g-chk-all{font-weight:700!important}
+a.btn.off{opacity:.45;pointer-events:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .g-warn{font-size:.85rem;background:#FFF4CC;color:#6B4E00;border:1px solid #E0A100;border-radius:12px;padding:.6rem .8rem;margin:0}
 .g-rooms{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
 .g-sess{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center}
@@ -499,7 +511,7 @@ html.murid .top{flex-wrap:wrap}
 .g-proj .pj-c{font-family:var(--display);font-size:clamp(3rem,11vw,9rem);font-weight:700;letter-spacing:.12em;line-height:1}
 .g-proj .pj-l{font-size:clamp(.9rem,1.6vw,1.4rem);opacity:.9;word-break:break-all;max-width:40vw}
 .g-proj .pj-n{font-size:clamp(1rem,2vw,1.6rem);margin-top:1rem}
-@media (max-width:700px){.g-sess{grid-template-columns:1fr;justify-items:center;text-align:center}.g-row select{min-width:0;width:100%}.g-row label{flex:1 1 100%}}
+@media (max-width:700px){.g-sess{grid-template-columns:1fr;justify-items:center;text-align:center}.g-row select{min-width:0;width:100%}.g-row label{flex:1 1 100%}.g-row label.g-chk{flex:1 1 auto}}
 a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:.35rem}
 
 /* rentak guru: panel soalan semasa (halaman guru) */
@@ -610,6 +622,18 @@ a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:cent
   .an-rank,.an-t{display:none}.an-sn{grid-area:sn}.an-txt{grid-area:txt}.an-pct{grid-area:pct}
   .an-cols{grid-template-columns:1fr}
 }
+
+/* anti-meniru (halaman murid semasa kuiz) */
+html.kl-lindung body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.kl-lindung input,html.kl-lindung textarea{-webkit-user-select:text;user-select:text}
+html.kl-lindung img,html.kl-lindung svg{-webkit-user-drag:none;pointer-events:auto}
+@media print{html.kl-lindung body{display:none!important}}
+html.kl-cetak body{visibility:hidden}
+.lv-overlay.warn{background:color-mix(in srgb,#C8102E 30%,rgba(11,17,28,.82))}
+.g-st.tab{background:#FFF1D6;color:#8A4B00;font-weight:700}
+.g-row label.g-kocok{align-self:flex-end}
+.g-row label.g-chk.dis{opacity:.5;cursor:not-allowed}
+.g-row label[hidden]{display:none!important}
 
 </style>
 <style>
@@ -776,6 +800,7 @@ svg.klv{width:100%;height:auto;color:var(--ink);font-family:var(--body)}
 .kl-waitnext{margin:.2rem 0 0;color:var(--muted);font-weight:700;text-align:center}
 .kl-dots.kunci .kl-d{cursor:default}
 .kl-d.sent{background:#2E7BE6;border-color:#2E7BE6;color:#fff}
+.kl-amaran{color:var(--bad,#C8102E)}
 
 </style>
 </head>
@@ -788,6 +813,13 @@ svg.klv{width:100%;height:auto;color:var(--ink);font-family:var(--body)}
   <nav class="kl-dots" id="klDots" aria-label="Nombor soalan"></nav>
   <main class="kl-main" id="klMain"></main>
 </div>
+<script>
+/* ================= KUIZLAH: TETAPAN SUBJEK (Matematik Tahun 3) =================
+   Dimuatkan PERTAMA dalam langsung.html dan guru.html. kod = pengenal subjek dalam meta bilik Firebase
+   (murid hanya boleh masuk bilik dengan kod subjek yang sama). lab = label bahagian ("Unit"). */
+window.__KL_SUBJEK={kod:'mt3',nama:'Matematik Tahun 3',lab:'Unit',titles:{1:'Nombor hingga 10 000',2:'Tambah, Tolak, Darab dan Bahagi',3:'Pecahan, Perpuluhan dan Peratus',4:'Wang',5:'Masa dan Waktu',6:'Panjang, Jisim dan Isi Padu Cecair',7:'Bentuk',8:'Kedudukan',9:'Data'}};
+
+</script>
 <script>
 /* ================= KUIZLAH: TETAPAN FIREBASE =================
    Tampal konfigurasi projek Firebase anda di bawah (Firebase console → Project settings → Your apps → Web app → Config).
@@ -889,10 +921,18 @@ window.LIVE={
             supaya pemuat + enjin kuiz memuat soalan yang betul. Jika belum, papar skrin "Masuk kuiz".
    Fasa 2 (DOMContentLoaded): hantar kemajuan ke rooms/{kod}/players/{pid}; dengar rooms/{kod}/meta – jika guru
             menamatkan kuiz, kuiz dikunci dan markah dipaparkan.
+   Anti-meniru: klik kanan / salin / potong / tampal / pilih teks / seret / cetak dihalang semasa kuiz. Halaman web tidak boleh
+            menghalang murid membuka tab lain, jadi setiap kali murid keluar dari tab kuiz ia dikira (tab = kali, tabMs = jumlah ms
+            di luar), murid diberi amaran, dan guru melihatnya dalam jadual pemantauan.
+            Tindakan (meta.tabAct, pilihan guru): 0 = amaran sahaja · 1 = soalan semasa dibatalkan (dikira salah) ·
+            2 = dibatalkan + murid DISEKAT selepas meta.tabMax (3) kali keluar: soalan belum dijawab dikira salah, sekatan kekal
+                walaupun dimuat semula, dan murid tidak boleh masuk semula ke bilik itu dari peranti yang sama (walaupun dengan nama lain):
+                localStorage mt3-langsung-sekat-{kod} + rekod pemain {kunci:true} bagi uid peranti ini.
+            meta.kocok = susunan soalan dikocok bagi setiap murid (rentak murid).
    Data murid: {name, n (betul), tot, a (dijawab), cur, att, subs, fin, d ('1' betul · 'x' dicuba · '0' belum, setiap soalan),
                r (JSON jawapan sebenar + saat setiap soalan, untuk analisis guru), t, joined, on} */
 (function(){
-const LS='mt3-langsung-sesi';
+const LS='mt3-langsung-sesi',BAN='mt3-langsung-sekat-';const SJ=window.__KL_SUBJEK;
 document.documentElement.classList.add('murid');
 if(new URLSearchParams(location.search).has('pratonton'))return;   /* pratonton guru: tiada bilik, tiada penghantaran */
 let sess=null;try{sess=JSON.parse(localStorage.getItem(LS)||'null');}catch(e){}
@@ -903,6 +943,8 @@ if(sess){
   window.__KEYPFX='mt3-langsung-'+sess.code+'-'+sess.pid+'-';
   window.__LIVE_SUB=sess.sub||'all';
   window.__LIVE_PACE=sess.pace||'murid';window.__LIVE_TMR=sess.tmr??60;   /* rentak guru / murid + had masa setiap soalan */
+  window.__LIVE_TJUM=sess.tjum||0;window.__LIVE_MOD=sess.mod||1;           /* kira detik keseluruhan (saat) + modul soalan */
+  window.__LIVE_TAB={act:sess.tabAct||0,max:sess.tabMax||0};window.__LIVE_KOCOK=!!sess.kocok;   /* anti-meniru */
 }
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function overlay(html,cls){let o=document.getElementById('lvOverlay');if(!o){o=document.createElement('div');o.id='lvOverlay';document.body.appendChild(o);}
@@ -913,7 +955,7 @@ function closeOverlay(){const o=document.getElementById('lvOverlay');if(o)o.hidd
 /* ---------- skrin masuk ---------- */
 function joinScreen(msg){
   let old=null;try{old=JSON.parse(localStorage.getItem(LS+'-lama')||'null');}catch(e){}
-  const o=overlay(`<div class="lv-logo">📡</div><h1>Kuizlah</h1><p class="lv-sub">Matematik Tahun 3</p>
+  const o=overlay(`<div class="lv-logo">📡</div><h1>Kuizlah</h1><p class="lv-sub">${esc(SJ.nama)}</p>
     <form id="lvJoin" autocomplete="off">
       <label>Kod bilik<input id="lvCode" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="cth. 48213" value="${esc(kParam)}" required></label>
       <label>Nama anda<input id="lvName" maxlength="30" placeholder="cth. Aiman" value="${esc(old&&old.name||'')}" required></label>
@@ -931,14 +973,18 @@ function joinScreen(msg){
       await LIVE.ready();
       const meta=await LIVE.get('rooms/'+c+'/meta');
       if(!meta)throw new Error('Kod bilik '+c+' tidak dijumpai. Semak semula kod.');
-      if(meta.subj&&meta.subj!=='mt3')throw new Error('Kod bilik '+c+' bukan untuk kuiz Matematik Tahun 3. Semak semula kod.');
+      if((meta.subj||'mt3')!==SJ.kod)throw new Error('Kod bilik '+c+' bukan untuk kuiz '+SJ.nama+'. Semak semula kod.');
       if(meta.state==='ended')throw new Error('Kuiz ini telah ditamatkan oleh guru.');
+      /* disekat (keluar tab melebihi had) → tidak boleh masuk semula dengan nama apa pun dari peranti ini */
+      let ban=!!localStorage.getItem(BAN+c);
+      if(!ban){const pl=await LIVE.get('rooms/'+c+'/players')||{};ban=Object.entries(pl).some(([k,v])=>k.startsWith(LIVE.uid+'_')&&v&&v.kunci);}
+      if(ban){localStorage.setItem(BAN+c,'1');throw new Error('Anda telah disekat daripada kuiz ini kerana keluar dari halaman kuiz 3 kali. Hubungi guru anda.');}
       /* nama yang sama pada peranti yang sama → sambung semula sebagai murid yang sama */
       const same=old&&old.code===c&&old.name.toLowerCase()===nm.toLowerCase()&&old.pid.startsWith(LIVE.uid);
       const pid=same?old.pid:LIVE.uid+'_'+Math.random().toString(36).slice(2,8);
       if(!same||!(await LIVE.get('rooms/'+c+'/players/'+pid)))
         await LIVE.set('rooms/'+c+'/players/'+pid,{name:nm,joined:LIVE.ts(),t:LIVE.ts(),n:0,a:0,tot:meta.n||0,cur:0,att:0,subs:0,fin:false,d:'',on:true});
-      const s={code:c,name:nm,pid,unit:meta.unit,sub:meta.sub||'all',pace:meta.pace||'murid',tmr:meta.tmr??60};
+      const s={code:c,name:nm,pid,unit:meta.unit,sub:meta.sub||'all',pace:meta.pace||'murid',tmr:meta.tmr??60,tjum:meta.tjum||0,mod:meta.mod||1,tabAct:meta.tabAct||0,tabMax:meta.tabMax||0,kocok:!!meta.kocok};
       localStorage.setItem(LS,JSON.stringify(s));localStorage.setItem(LS+'-lama',JSON.stringify(s));
       goto('#unit'+meta.unit);
     }catch(ex){err.textContent=ex.message||String(ex);go.disabled=false;go.textContent='Masuk kuiz ▶';}
@@ -953,17 +999,54 @@ function start(){
   chip.innerHTML=`<span>📡 Bilik <b>${esc(sess.code)}</b></span><span class="lv-me">👤 ${esc(sess.name)}</span><button class="tbtn" id="lvOut" title="Keluar dari bilik ini">Keluar</button>`;
   top.insertBefore(chip,top.querySelector('.score'));
   let unitLab=top.querySelector('.lv-unit');if(!unitLab){unitLab=document.createElement('div');unitLab.className='lv-unit';top.insertBefore(unitLab,chip);}
-  unitLab.textContent=document.title.replace(/^.*Unit/,'Unit');
+  unitLab.textContent=document.title.replace(/^.*?Unit/,'Unit');
   chip.querySelector('#lvOut').onclick=()=>{
     overlay(`<h2>Keluar dari kuiz?</h2><p>Jawapan anda disimpan. Anda boleh masuk semula dengan kod dan nama yang sama.</p>
       <div class="lv-act"><button class="btn" id="lvNo">Batal</button><button class="btn primary" id="lvYes">Keluar</button></div>`);
     document.getElementById('lvNo').onclick=closeOverlay;
     document.getElementById('lvYes').onclick=()=>{localStorage.removeItem(LS);goto('');};};
   let locked=false,last='';
+  /* ---------- anti-meniru ---------- */
+  const TK=LS+'-tab-'+sess.code+'-'+sess.pid;let TB={n:0,ms:0,out:0};try{Object.assign(TB,JSON.parse(localStorage.getItem(TK)||'{}'));}catch(e){}
+  const saveTB=()=>localStorage.setItem(TK,JSON.stringify(TB));
+  const active=()=>!locked&&!document.querySelector('.kl-wait')&&!(window.QUIZ&&snapshot().fin);   /* lobi / menunggu guru: tidak dikira */
+  /* halaman dimuat semula dalam masa < 4 s selepas "keluar" = muat semula, bukan keluar tab */
+  const ACT=sess.tabAct||0,MAX=sess.tabMax||0;
+  /* tindakan selepas murid kembali: batalkan soalan semasa / sekat murid. Pulangkan teks untuk amaran. */
+  function hukum(){let t='';
+    if(ACT>=1&&window.QUIZ&&QUIZ.batal){const k=QUIZ.batal();if(k)t=`<p><b>Soalan ${k} dibatalkan</b> dan dikira salah.</p>`;}
+    if(ACT>=2&&MAX&&TB.n>=MAX){TB.kunci=1;saveTB();localStorage.setItem(BAN+sess.code,'1');if(window.QUIZ&&QUIZ.kunci)QUIZ.kunci();report(true);
+      lock(`Anda telah disekat daripada menjawab kuiz ini kerana keluar dari halaman kuiz ${TB.n} kali. Soalan yang belum dijawab dikira salah.`,false,true);return null;}
+    if(ACT>=2&&MAX)t+=`<p class="lv-sub">Baki peluang: <b>${MAX-TB.n} kali lagi</b> sebelum anda <b>disekat</b> daripada kuiz ini.</p>`;
+    return t;}
+  let pend=0;   /* keluar yang dikesan semasa halaman dimuat semula: hukum selepas kuiz sedia */
+  if(TB.out){const gap=Date.now()-TB.out;TB.out=0;if(gap>4000){TB.n++;TB.ms+=gap;pend=1;}saveTB();}
+  function goOut(){if(TB.out||!active())return;TB.out=Date.now();saveTB();}
+  function comeBack(){if(!TB.out||document.hidden||!document.hasFocus())return;const gap=Date.now()-TB.out;TB.out=0;
+    if(gap<800){saveTB();return;}   /* terlalu singkat (cth. papan kekunci telefon) */
+    TB.n++;TB.ms+=gap;saveTB();const extra=hukum();report(true);if(extra===null)return;
+    if(!locked)overlay(`<div class="lv-logo">⚠️</div><h2>Anda keluar dari kuiz</h2>
+      <p>Anda telah meninggalkan halaman kuiz <b>${TB.n} kali</b>. Guru dapat melihat perkara ini.</p>${extra}
+      <p class="lv-sub">Jangan buka tab, aplikasi atau tetingkap lain semasa menjawab.</p>
+      <div class="lv-act"><button class="btn primary" id="lvBack">Teruskan menjawab</button></div>`,'warn');
+    const b=document.getElementById('lvBack');if(b){b.onclick=closeOverlay;b.focus();}}
+  document.addEventListener('visibilitychange',()=>document.hidden?goOut():comeBack());
+  window.addEventListener('blur',()=>setTimeout(()=>{if(!document.hasFocus())goOut();},300));
+  window.addEventListener('focus',comeBack);
+  document.documentElement.classList.add('kl-lindung');
+  const typing=t=>t&&t.closest&&t.closest('input,textarea,[contenteditable="true"]');
+  const stop=e=>{e.preventDefault();e.stopPropagation();return false;};
+  ['contextmenu','copy','cut','paste','dragstart','drop'].forEach(ev=>document.addEventListener(ev,stop,true));
+  document.addEventListener('selectstart',e=>{if(!typing(e.target))stop(e);},true);
+  document.addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey;
+    if(k==='f12'||(c&&['c','x','v','a','p','s','u'].includes(k)&&!(typing(e.target)&&k==='a'))||(c&&e.shiftKey&&['i','j','c'].includes(k)))stop(e);},true);
+  window.addEventListener('beforeprint',()=>document.documentElement.classList.add('kl-cetak'));
+  window.addEventListener('afterprint',()=>document.documentElement.classList.remove('kl-cetak'));
   function snapshot(){const S=window.QUIZ.state(),N=Q.length;let n=0,a=0,att=0,d='';
     for(let i=0;i<N;i++){const ok=!!S.done[i],tr=ok||(S.att[i]||0)>0;if(ok)n++;if(tr)a++;att+=S.att[i]||0;d+=ok?'1':tr?'x':'0';}
     /* Kuizlah: satu percubaan setiap soalan → selesai apabila semua soalan dijawab */
-    return {name:sess.name,n,a,tot:N,cur:S.cur+1,att,subs:S.subs||0,ms:S.ms||0,fin:N>0&&(S.res?a===N:n===N),d,r:JSON.stringify(S.resp||[])};}
+    /* r: jawapan sebenar setiap soalan untuk analisis guru, JSON [[jawapan kanonik, saat, masa tamat?],…] (null = belum) */
+    return {name:sess.name,n,a,tot:N,cur:S.cur+1,att,subs:S.subs||0,ms:S.ms||0,fin:N>0&&(S.res?a===N:n===N),d,r:JSON.stringify(S.resp||[]),tab:TB.n,tabMs:TB.ms,bt:S.bt||0,kunci:!!(S.kunci||TB.kunci)};}
   let tm=0;function report(force){if(locked)return;clearTimeout(tm);tm=setTimeout(()=>{const s=snapshot(),j=JSON.stringify(s);
     if(!force&&j===last)return;last=j;s.t=LIVE.ts();LIVE.update(me,s).catch(e=>console.warn(e));},force?0:500);}
   document.addEventListener('kuiz:progress',()=>report());
@@ -973,16 +1056,22 @@ function start(){
     LIVE.on(me,v=>{if(v){seen=true;return;}if(seen){localStorage.removeItem(LS);lock('Anda telah dikeluarkan daripada bilik ini oleh guru.',true);}});
     LIVE.on(base+'/meta',m=>{
       if(!m){localStorage.removeItem(LS);lock('Bilik ini telah ditutup oleh guru.',true);return;}
-      const pace=m.pace||'murid',tmr=m.tmr??60;
-      if(pace!==(sess.pace||'murid')||tmr!==(sess.tmr??60)){Object.assign(sess,{pace,tmr});localStorage.setItem(LS,JSON.stringify(sess));location.reload();return;}
+      const pace=m.pace||'murid',tmr=m.tmr??60,tjum=m.tjum||0;
+      const tabAct=m.tabAct||0,tabMax=m.tabMax||0,kocok=!!m.kocok;
+      if(pace!==(sess.pace||'murid')||tmr!==(sess.tmr??60)||tjum!==(sess.tjum||0)||tabAct!==(sess.tabAct||0)||tabMax!==(sess.tabMax||0)||kocok!==!!sess.kocok){Object.assign(sess,{pace,tmr,tjum,tabAct,tabMax,kocok});localStorage.setItem(LS,JSON.stringify(sess));location.reload();return;}
       if(pace==='guru'&&window.QUIZ.setGuru)window.QUIZ.setGuru(m);
-      if(m.state==='ended')lock('Guru telah menamatkan kuiz.');else if(locked){locked=false;closeOverlay();}
+      if(pace==='murid'&&window.QUIZ.setGo)window.QUIZ.setGo(m.go!==0,m.go);   /* go:0 = guru belum tekan Mula; tiada go (bilik lama) = terus mula */
+      if(TB.kunci){if(!locked)lock(`Anda telah disekat daripada menjawab kuiz ini kerana keluar dari halaman kuiz ${TB.n} kali.`,false,true);}
+      else if(m.state==='ended')lock('Guru telah menamatkan kuiz.');else if(locked){locked=false;closeOverlay();}
+      if(pend&&!TB.kunci){pend=0;setTimeout(()=>{const extra=hukum();report(true);if(extra===null||locked)return;
+        overlay(`<div class="lv-logo">⚠️</div><h2>Anda keluar dari kuiz</h2><p>Anda telah meninggalkan halaman kuiz <b>${TB.n} kali</b>. Guru dapat melihat perkara ini.</p>${extra}
+          <div class="lv-act"><button class="btn primary" id="lvBack">Teruskan menjawab</button></div>`,'warn');const b=document.getElementById('lvBack');if(b)b.onclick=closeOverlay;},400);}
     });
   }).catch(e=>{overlay(`<h2>Tidak dapat bersambung</h2><p>${esc(e.message||e)}</p><p>Semak sambungan internet, kemudian muat semula halaman.</p>
     <div class="lv-act"><button class="btn primary" onclick="location.reload()">Cuba lagi</button></div>`);});
-  function lock(why,gone){const s=snapshot();locked=true;
+  function lock(why,gone,kunci){const s=snapshot();locked=true;
     if(!gone)LIVE.update(me,Object.assign(s,{t:LIVE.ts()})).catch(()=>{});
-    overlay(`<div class="lv-logo">${s.fin?'🏆':'🏁'}</div><h2>Kuiz tamat</h2><p>${esc(why)}</p>
+    overlay(`<div class="lv-logo">${kunci?'⛔':s.fin?'🏆':'🏁'}</div><h2>${kunci?'Anda disekat':'Kuiz tamat'}</h2><p>${esc(why)}</p>
       <div class="lv-big">${s.n}<small> / ${s.tot}</small></div><p class="lv-sub">soalan betul · ${esc(sess.name)}</p>
       <div class="lv-act"><button class="btn primary" id="lvDone">Selesai</button></div>`,'end');
     document.getElementById('lvDone').onclick=()=>{localStorage.removeItem(LS);goto('');};}
@@ -1556,32 +1645,52 @@ Q:[
    Rentak (window.__LIVE_PACE, daripada meta bilik):
      'murid' : murid bergerak sendiri; setiap soalan ada had masa window.__LIVE_TMR saat (0 = tiada), dikira dari kali pertama soalan dibuka.
      'guru'  : guru memimpin; QUIZ.setGuru({q, qAt, rev}) daripada meta → murid hanya melihat soalan q; masa dikira dari qAt (jam pelayan);
-               jawapan betul dipaparkan apabila masa tamat atau guru menekan "Tunjuk jawapan" (rev). Pratonton: ?masa=60. */
+               jawapan betul dipaparkan apabila masa tamat atau guru menekan "Tunjuk jawapan" (rev). Pratonton: ?masa=60.
+   Kocok susunan soalan (window.__LIVE_KOCOK / ?kocok=1, rentak murid sahaja): hanya SUSUNAN PAPARAN berubah (ORD, berbiji S.seed);
+     indeks soalan (S.res[i], d, analisis guru) kekal ikut susunan asal.
+   Anti-meniru (61-langsung-murid.js): QUIZ.batal() = soalan semasa yang terbuka dikira salah (S.bt[i]=1);
+     QUIZ.kunci() = semua soalan belum dijawab dikira salah dan kuiz dikunci (S.kunci). window.__LIVE_TAB = {act, max} untuk notis. */
 (function(){
 const P=new URLSearchParams(location.search);
 const PREVIEW=P.get('pratonton');
 const unit=+(PREVIEW||(location.hash.match(/unit(\d+)/)||[])[1]||0);
 const sub=window.__LIVE_SUB||P.get('sub')||'all';
-const TITLES={1:'Nombor hingga 10 000',2:'Tambah, Tolak, Darab dan Bahagi',3:'Pecahan, Perpuluhan dan Peratus',4:'Wang',5:'Masa dan Waktu',6:'Panjang, Jisim dan Isi Padu Cecair',7:'Bentuk',8:'Kedudukan',9:'Data'};
+/* Modul (set soalan) 1–5: medan q.m (tiada = Modul 1); bilik: meta.mod, pratonton: ?modul=N */
+const mod=Math.max(1,Math.round(+(window.__LIVE_MOD||P.get('modul')||1))||1);
+const SJ=window.__KL_SUBJEK||{lab:'Unit',titles:{}},TITLES=SJ.titles,LAB=SJ.lab;
 const D=(window.__KL||{})[unit];
-const Q=D?D.Q.filter(q=>sub==='all'||q.s===sub):[];
+const SUBSET=sub==='all'?null:String(sub).split(',');   /* sub boleh jadi beberapa subtopik: '2.1,2.3' */
+const Q=D?D.Q.filter(q=>(q.m||1)===mod&&(!SUBSET||SUBSET.includes(q.s))):[];
 window.Q=Q;const N=Q.length;
-if(unit)document.title='Kuizlah – Unit '+unit+': '+(TITLES[unit]||'');
+if(unit)document.title='Kuizlah – '+LAB+' '+unit+': '+(TITLES[unit]||'');
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- simpanan ---------- */
-const KEY=(window.__KEYPFX||'mt3-kl-pratonton-')+'kl-'+unit+'-'+sub;
+const KEY=(window.__KEYPFX||'mt3-kl-pratonton-')+'kl-'+unit+(mod>1?'-m'+mod:'')+'-'+sub;
 const store=PREVIEW?sessionStorage:localStorage;
 let S=null;try{S=JSON.parse(store.getItem(KEY)||'null');}catch(e){}
 if(!S||!Array.isArray(S.res)||S.res.length!==N)S={res:Array(N).fill(null),ans:Array(N).fill(null),cur:0,seed:Math.floor(Math.random()*1e9)};
-if(!S.t0)S.t0={};if(!S.to)S.to={};if(!S.tm)S.tm={};   /* tm: masa diambil (ms) bagi setiap soalan, untuk 5 terbaik */   /* t0: masa soalan mula dibuka (rentak murid) · to: soalan yang tamat masa */
+if(!S.t0)S.t0={};if(!S.to)S.to={};if(!S.tm)S.tm={};if(!S.bt)S.bt={};if(!S.kx)S.kx={};   /* kx: soalan belum dijawab semasa kuiz dikunci */   /* bt: soalan dibatalkan kerana keluar tab */   /* tm: masa diambil (ms) bagi setiap soalan, untuk 5 terbaik */   /* t0: masa soalan mula dibuka (rentak murid) · to: soalan yang tamat masa */
 const save=()=>{try{store.setItem(KEY,JSON.stringify(S));}catch(e){}document.dispatchEvent(new Event('kuiz:progress'));};
 
 /* ---------- rentak dan pemasa ---------- */
 const PACE=PREVIEW?'murid':(window.__LIVE_PACE==='guru'?'guru':'murid');
-const TMR=Math.max(0,+(PREVIEW?(P.get('masa')??60):(window.__LIVE_TMR??60))||0);
+const KOCOK=PACE==='murid'&&(PREVIEW?P.get('kocok')==='1':!!window.__LIVE_KOCOK);
+const TAB=window.__LIVE_TAB||{act:0,max:0};
+/* TJUM: kira detik keseluruhan kuiz (saat, rentak murid sahaja; bermula apabila guru tekan Mula kuiz = meta.go, sama bagi semua murid).
+   Jika TJUM aktif, tiada had masa setiap soalan (TMR = 0). Pratonton: ?jum=1800 */
+const TJUM=PACE==='guru'?0:Math.max(0,+(PREVIEW?(P.get('jum')??0):(window.__LIVE_TJUM??0))||0);
+const TMR=TJUM?0:Math.max(0,+(PREVIEW?(P.get('masa')??60):(window.__LIVE_TMR??60))||0);
 let G={q:-1,qAt:0,rev:false},gReady=false;
+let GO=PREVIEW?true:null;   /* rentak murid: true selepas guru tekan "Mula kuiz" (meta.go), null = belum tahu */
+let GOAT=0;                 /* cap masa pelayan meta.go (untuk TJUM) */
+const fmtT=s=>s>=60?Math.floor(s/60)+' minit'+(s%60?' '+s%60+' saat':''):s+' saat';
+const tabDesc=()=>TAB.act?'<br><b class="kl-amaran">⚠ Jangan keluar dari halaman kuiz.</b> Soalan yang sedang dijawab akan dibatalkan dan dikira salah'+(TAB.act>=2&&TAB.max?', dan anda akan <b>disekat</b> daripada kuiz ini selepas <b>'+TAB.max+' kali</b> keluar.':'.'):'';
+const masaDesc=()=>tabDesc()+(TJUM?' Kuiz ini ada masa keseluruhan <b>'+fmtT(TJUM)+'</b> (kira detik bermula apabila guru menekan Mula).':TMR?' Setiap soalan ada masa <b>'+fmtT(TMR)+'</b>.':'');
+function endAt(){if(!TJUM)return null;const st=GOAT>0?GOAT:S.st0;return st?st+TJUM*1000:null;}
+const clockAll=()=>GOAT>0?now():Date.now();
+const allOver=()=>{const e=endAt();return e!=null&&clockAll()>=e;};
 const now=()=>window.LIVE&&LIVE.now?LIVE.now():Date.now();
 function deadline(qi){if(!TMR)return null;
   if(PACE==='guru')return qi===G.q&&G.qAt?G.qAt+TMR*1000:null;
@@ -1598,8 +1707,16 @@ function canon(qi){const q=Q[qi],a=S.ans[qi];if(a==null)return null;
   if(q.t!=='padan')return a;const R=rightList(q),all=q.p.map(p=>p[1]).concat(q.x||[]);
   return a.map(j=>j==null?null:all.findIndex(x=>normT(x)===normT(R[j])));}
 window.QUIZ={state:()=>({res:S.res.slice(),done:S.res.map(r=>r===1),att:S.res.map(r=>r==null?0:1),cur:S.cur,subs:S.res.filter(r=>r!=null).length,ms:Object.values(S.tm).reduce((a,b)=>a+b,0),
-    resp:S.res.map((r,i)=>r==null?null:[canon(i),Math.round((S.tm[i]||0)/1000),S.to[i]?1:0])}),render:()=>render(),
-  pace:PACE,tmr:TMR,
+    resp:S.res.map((r,i)=>r==null?null:[canon(i),Math.round((S.tm[i]||0)/1000),S.to[i]?1:0,S.bt[i]?1:S.kx[i]?2:0]),bt:Object.keys(S.bt).length,kunci:!!S.kunci}),render:()=>render(),
+  /* soalan semasa sedang terbuka dan belum dijawab → dikira salah. Pulangkan nombor paparan soalan, atau null jika tiada yang dibatalkan. */
+  batal(){if(PREVIEW||!N||S.view==='hasil')return null;const qi=S.cur;if(qi<0||qi>=N||S.res[qi]!=null)return null;
+    if(PACE==='guru'&&(!gReady||qi!==G.q))return null;if(PACE==='murid'&&(GO!==true||!S.t0[qi]))return null;
+    S.ans[qi]=defaultAns(Q[qi]);S.res[qi]=0;S.bt[qi]=1;S.tm[qi]=TMR?Math.min(took(qi),TMR*1000):took(qi);if(draft&&draft.qi===qi)draft=null;sel=null;save();
+    const y=window.scrollY;render();window.scrollTo(0,y);return pos(qi)+1;},
+  kunci(){if(PREVIEW)return;for(let qi=0;qi<N;qi++){if(S.res[qi]!=null)continue;S.ans[qi]=defaultAns(Q[qi]);S.res[qi]=0;S.kx[qi]=1;S.tm[qi]=0;}
+    draft=null;sel=null;S.kunci=1;if(PACE==='murid')S.view='hasil';save();render();},
+  pace:PACE,tmr:TMR,tjum:TJUM,mod,
+  setGo(v,at){if(typeof at==='number'&&at>0)GOAT=at;v=!!v;if(GO===v)return;GO=v;render();scrollTop();},
   setGuru(m){const q=typeof m.q==='number'?m.q:-1,ch=!gReady||q!==G.q||!!m.rev!==G.rev||(m.qAt||0)!==G.qAt;
     G={q,qAt:typeof m.qAt==='number'?m.qAt:0,rev:!!m.rev};gReady=true;if(!ch)return;
     const moved=q!==S.cur;if(q>=0&&q<N){if(moved){draft=null;sel=null;}S.cur=q;S.view='';}render();if(moved)scrollTop();}};
@@ -1608,6 +1725,11 @@ window.QUIZ={state:()=>({res:S.res.slice(),done:S.res.map(r=>r===1),att:S.res.ma
 function rng(seed){let t=seed>>>0;return()=>{t+=0x6D2B79F5;let r=Math.imul(t^t>>>15,1|t);r^=r+Math.imul(r^r>>>7,61|r);return((r^r>>>14)>>>0)/4294967296;};}
 function perm(n,seed){const a=[...Array(n).keys()],r=rng(seed);for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
   if(n>1&&a.every((v,i)=>v===i))a.push(a.shift());return a;}
+
+/* susunan paparan soalan: ORD[k] = indeks soalan di kedudukan k; pos(qi) = kedudukan (0-based) */
+const ORD=KOCOK?perm(N,S.seed+99991):[...Array(N).keys()];
+const pos=qi=>ORD.indexOf(qi);
+if(N&&S.res.every(r=>r==null)&&!S.started){S.cur=ORD[0];S.started=1;}
 
 /* ---------- semak jawapan isi ---------- */
 function toNum(s){s=String(s).toLowerCase().replace(/[\s   ]/g,'').replace(/^rm/,'').replace(/−/g,'-');
@@ -1652,12 +1774,16 @@ let draft=null;   /* jawapan sementara bagi soalan semasa (sebelum Semak) */
 let sel=null;     /* padan: item yang sedang dipilih {side,i} */
 const main=()=>$('#klMain');
 function render(){
-  if(!D||!N){main().innerHTML=`<div class="kl-card kl-empty"><h2>Tiada soalan</h2><p>${unit?'Soalan Kuizlah bagi Unit '+unit+(sub!=='all'?' ('+esc(sub)+')':'')+' belum disediakan.':'Pautan tidak lengkap.'}</p></div>`;return;}
+  if(!D||!N){main().innerHTML=`<div class="kl-card kl-empty"><h2>Tiada soalan</h2><p>${unit?'Soalan Kuizlah bagi '+LAB+' '+unit+(sub!=='all'?' ('+esc(sub)+')':'')+' belum disediakan.':'Pautan tidak lengkap.'}</p></div>`;return;}
   drawDots();updateScore();
   if(PACE==='guru'&&(!gReady||G.q<0||G.q>=N)){shown=null;
     main().innerHTML=`<article class="kl-card kl-wait"><div class="lv-logo">⏳</div><h2>${gReady?'Tunggu guru memulakan soalan…':'Menyambung…'}</h2>
-      <p class="lv-sub">Guru akan memaparkan soalan satu demi satu.${TMR?' Setiap soalan ada masa <b>'+(TMR>=60?Math.floor(TMR/60)+' minit'+(TMR%60?' '+TMR%60+' saat':''):TMR+' saat')+'</b>.':''}</p></article>`;return;}
-  if(S.cur>=N||S.cur<0)S.cur=0;
+      <p class="lv-sub">Guru akan memaparkan soalan satu demi satu.${masaDesc()}</p></article>`;return;}
+  if(PACE==='murid'&&GO!==true){shown=null;
+    main().innerHTML=`<article class="kl-card kl-wait"><div class="lv-logo">⏳</div><h2>${GO===false?'Tunggu guru memulakan kuiz…':'Menyambung…'}</h2>
+      <p class="lv-sub">Anda sudah masuk. Soalan akan dibuka apabila guru menekan <b>Mula</b>.${masaDesc()}</p></article>`;return;}
+  if(S.cur>=N||S.cur<0)S.cur=ORD[0];
+  if(PACE==='murid'&&TJUM){if(!GOAT&&!S.st0){S.st0=Date.now();save();}if(allOver()&&S.res.some(r=>r==null))return finishAll();}
   if(PACE==='murid'&&S.res.every(r=>r!=null)&&S.view==='hasil'){shown=null;return drawResult();}
   const qi=S.cur,q=Q[qi];
   if(S.res[qi]==null&&(expired(qi)||(PACE==='guru'&&G.rev&&qi===G.q))){timeout(qi);return;}
@@ -1669,11 +1795,11 @@ function render(){
   const act=!locked?`<button class="btn primary kl-check" id="klCheck" ${complete(q,ans)?'':'disabled'}>${PACE==='guru'?'Hantar jawapan':'Semak jawapan'}</button>`
     :PACE==='guru'?(mark?'<p class="kl-waitnext">Tunggu guru memaparkan soalan seterusnya…</p>':''):nextBtn(qi);
   main().innerHTML=nb(`<article class="kl-card kl-q" data-t="${q.t}">
-    <div class="kl-qhead"><span class="kl-num">Soalan ${qi+1} <small>/ ${N}</small></span>${deadline(qi)!=null&&!locked?`<span class="kl-tmr" id="klTmr"><i></i><b></b></span>`:''}<span class="kl-tag t-${q.t}">${tag}</span></div>
+    <div class="kl-qhead"><span class="kl-num">Soalan ${pos(qi)+1} <small>/ ${N}</small></span>${TJUM&&endAt()!=null?`<span class="kl-tmr jum" id="klTmr" title="Baki masa kuiz"><i></i><b></b></span>`:deadline(qi)!=null&&!locked?`<span class="kl-tmr" id="klTmr"><i></i><b></b></span>`:''}<span class="kl-tag t-${q.t}">${tag}</span></div>
     <div class="kl-text">${q.q}</div>
     ${q.v?`<div class="kl-vis">${q.v}</div>`:''}
     <div class="kl-body">${body(q,qi,ans,locked,mark)}</div>
-    <div class="kl-fb" id="klFb">${mark?feedback(q,qi):locked?`<div class="kl-res sent"><b>✓ Jawapan dihantar</b><div class="kl-ex">Tunggu masa tamat. Jawapan betul akan dipaparkan selepas itu.</div></div>`:''}</div>
+    <div class="kl-fb" id="klFb">${mark?feedback(q,qi):locked&&S.bt[qi]?`<div class="kl-res bad"><b>🚫 Soalan dibatalkan</b><div class="kl-ex">Anda keluar dari halaman kuiz semasa soalan ini dibuka, jadi soalan ini dikira salah.</div></div>`:locked?`<div class="kl-res sent"><b>✓ Jawapan dihantar</b><div class="kl-ex">Tunggu masa tamat. Jawapan betul akan dipaparkan selepas itu.</div></div>`:''}</div>
     <div class="kl-act">${act}</div>
   </article>`);
   shown={qi,locked,mark};tick();
@@ -1710,9 +1836,10 @@ function body(q,qi,ans,locked,mark){
       if(mark){if(q.a.includes(i))c+=on?' ok':' miss';else if(on)c+=' bad';}
       return `<button class="kl-gw${c}" data-w="${i}" ${locked?'disabled':''}>${w}</button>`;}).join(q.ayat?' ':'')+'</div>';}
   return '<p>Jenis soalan tidak dikenali.</p>';}
-function feedback(q,qi){const ok=S.res[qi]===1,to=S.to[qi]?(complete(q,S.ans[qi])?'⏰ Masa tamat: jawapan anda dihantar secara automatik. ':'⏰ Masa tamat. '):'';
+function feedback(q,qi){if(S.bt[qi])return `<div class="kl-res bad"><b>🚫 Soalan dibatalkan: anda keluar dari halaman kuiz</b><div class="kl-ans">Jawapan betul: ${answerText(q)}</div>${q.ex?`<div class="kl-ex">${q.ex}</div>`:''}</div>`;
+  const ok=S.res[qi]===1,to=S.to[qi]?(complete(q,S.ans[qi])?'⏰ Masa tamat: jawapan anda dihantar secara automatik. ':'⏰ Masa tamat. '):'';
   return `<div class="kl-res ${ok?'ok':'bad'}"><b>${to}${ok?'✓ Betul!':to&&!complete(q,S.ans[qi])?'':'✗ Belum tepat'}</b>${ok?'':`<div class="kl-ans">Jawapan betul: ${answerText(q)}</div>`}${q.ex?`<div class="kl-ex">${q.ex}</div>`:''}</div>`;}
-function nextUnanswered(from){for(let k=1;k<=N;k++){const i=(from+k)%N;if(S.res[i]==null)return i;}return -1;}
+function nextUnanswered(from){const p=pos(from);for(let k=1;k<=N;k++){const i=ORD[(p+k)%N];if(S.res[i]==null)return i;}return -1;}
 function nextBtn(qi){const nx=nextUnanswered(qi);return nx<0?`<button class="btn primary kl-next" data-go="hasil">Lihat keputusan 🏁</button>`:`<button class="btn primary kl-next" data-go="${nx}">Seterusnya ▶</button>`;}
 
 /* ---------- interaksi ---------- */
@@ -1748,13 +1875,22 @@ addEventListener('resize',()=>{const q=Q[S.cur];if(q&&q.t==='padan'&&S.view!=='h
 function timeout(qi){if(S.res[qi]!=null)return;const q=Q[qi],a=draft&&draft.qi===qi?draft.ans:defaultAns(q);
   S.ans[qi]=JSON.parse(JSON.stringify(a));S.res[qi]=complete(q,a)&&correct(q,a)?1:0;S.to[qi]=1;S.tm[qi]=TMR*1000||took(qi);if(draft&&draft.qi===qi)draft=null;save();
   if(qi===S.cur&&S.view!=='hasil'){const y=window.scrollY;render();window.scrollTo(0,y);}}
+/* kira detik keseluruhan tamat: soalan yang belum dihantar → jawapan semasa yang lengkap dinilai, selebihnya salah; papar keputusan */
+function finishAll(){if(S.over&&S.res.every(r=>r!=null))return;
+  for(let qi=0;qi<N;qi++){if(S.res[qi]!=null)continue;const q=Q[qi],a=draft&&draft.qi===qi?draft.ans:defaultAns(q);
+    S.ans[qi]=JSON.parse(JSON.stringify(a));S.res[qi]=complete(q,a)&&correct(q,a)?1:0;S.to[qi]=1;S.tm[qi]=S.t0[qi]?Math.max(0,Date.now()-S.t0[qi]):0;}
+  draft=null;S.over=1;S.view='hasil';save();render();scrollTop();}
 let shown=null;
 function tick(){
+  if(PACE==='murid'&&TJUM&&GO===true){if(allOver()&&S.res.some(r=>r==null))return finishAll();}
   if(PACE==='murid'&&TMR)for(const k in S.t0){const i=+k;if(S.res[i]==null&&i!==S.cur&&expired(i))timeout(i);}   /* soalan yang ditinggalkan */
   if(!shown)return;const qi=shown.qi;
   if(!shown.locked&&S.res[qi]==null&&(expired(qi)||(PACE==='guru'&&G.rev&&qi===G.q)))return timeout(qi);
   if(shown.locked&&!shown.mark&&revealed(qi)){const y=window.scrollY;render();window.scrollTo(0,y);return;}
-  const el=$('#klTmr'),d=deadline(qi);if(!el||d==null)return;
+  const el=$('#klTmr');if(!el)return;
+  if(TJUM){const e=endAt();if(e==null)return;const left=Math.max(0,e-clockAll()),s=Math.ceil(left/1000);
+    el.querySelector('b').textContent=fmt(s);el.querySelector('i').style.width=(left/(TJUM*10))+'%';el.classList.toggle('low',s<=60);return;}
+  const d=deadline(qi);if(d==null)return;
   const left=Math.max(0,d-clockNow()),s=Math.ceil(left/1000);
   el.querySelector('b').textContent=fmt(s);el.querySelector('i').style.width=(left/(TMR*10))+'%';
   el.classList.toggle('low',s<=10);}
@@ -1767,17 +1903,17 @@ const scrollTop=()=>window.scrollTo({top:0,behavior:'smooth'});
 /* ---------- jalur nombor soalan / markah / keputusan ---------- */
 function drawDots(){const nav=$('#klDots');if(!nav)return;
   const st=i=>S.res[i]==null?'':!revealed(i)?'sent':S.res[i]===1?'ok':'bad';
-  nav.innerHTML=Q.map((_,i)=>`<button class="kl-d ${st(i)}${i===S.cur&&S.view!=='hasil'?' cur':''}" data-i="${i}" aria-label="Soalan ${i+1}">${i+1}</button>`).join('')+
+  nav.innerHTML=ORD.map((i,k)=>`<button class="kl-d ${st(i)}${i===S.cur&&S.view!=='hasil'?' cur':''}" data-i="${i}" aria-label="Soalan ${k+1}">${k+1}</button>`).join('')+
     (PACE==='murid'&&S.res.every(r=>r!=null)?`<button class="kl-d fin${S.view==='hasil'?' cur':''}" data-h="1" aria-label="Keputusan">🏁</button>`:'');
   if(PACE==='guru'){nav.classList.add('kunci');nav.onclick=null;const c=nav.querySelector('.cur');if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest',inline:'center'});return;}
   nav.onclick=e=>{const b=e.target.closest('.kl-d');if(!b)return;if(b.dataset.h){S.view='hasil';}else{S.cur=+b.dataset.i;S.view='';}save();render();scrollTop();};
   const c=nav.querySelector('.cur');if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest',inline:'center'});}
 function updateScore(){const n=S.res.filter((r,i)=>r===1&&revealed(i)).length,a=S.res.filter(r=>r!=null).length,el=$('#klScore');if(el)el.innerHTML=`<b>${n}</b> betul · ${a}/${N} dijawab`;}
 function drawResult(){const n=S.res.filter(r=>r===1).length,p=Math.round(n/N*100);const star=p>=90?'⭐⭐⭐':p>=70?'⭐⭐':p>=40?'⭐':'';
-  main().innerHTML=`<article class="kl-card kl-hasil"><div class="lv-logo">${p>=70?'🏆':'🏁'}</div><h2>Tahniah, anda telah menjawab semua soalan!</h2>
+  main().innerHTML=`<article class="kl-card kl-hasil"><div class="lv-logo">${S.kunci?'⛔':S.over?'⏰':p>=70?'🏆':'🏁'}</div><h2>${S.kunci?'Anda disekat daripada kuiz ini kerana keluar dari halaman kuiz 3 kali.':S.over?'Masa tamat! Jawapan anda telah dihantar.':'Tahniah, anda telah menjawab semua soalan!'}</h2>
     <div class="lv-big">${n}<small> / ${N}</small></div><p class="lv-sub">soalan betul (${p}%) ${star}</p>
     <p>${p>=90?'Cemerlang!':p>=70?'Bagus! Teruskan usaha.':p>=40?'Baik. Semak semula soalan yang salah.':'Jangan putus asa. Minta bantuan guru dan cuba lagi.'}</p>
-    <ol class="kl-list">${Q.map((q,i)=>`<li class="${S.res[i]?'ok':'bad'}"><button data-i="${i}"><span>${S.res[i]?'✓':'✗'}</span> ${q.q.replace(/<[^>]+>/g,'').slice(0,70)}${q.q.replace(/<[^>]+>/g,'').length>70?'…':''}</button></li>`).join('')}</ol>
+    <ol class="kl-list">${ORD.map(i=>[Q[i],i]).map(([q,i])=>`<li class="${S.res[i]?'ok':'bad'}"><button data-i="${i}"><span>${S.bt[i]?'🚫':S.kx[i]?'⛔':S.res[i]?'✓':'✗'}</span> ${q.q.replace(/<[^>]+>/g,'').slice(0,70)}${q.q.replace(/<[^>]+>/g,'').length>70?'…':''}</button></li>`).join('')}</ol>
     <p class="lv-sub">Tekan soalan untuk melihat semula jawapan. Tunggu arahan guru.</p></article>`;
   main().querySelectorAll('.kl-list [data-i]').forEach(b=>b.onclick=()=>{S.cur=+b.dataset.i;S.view='';save();render();scrollTop();});}
 
@@ -1795,7 +1931,7 @@ function wrongAnswer(q){const k=keyAnswer(q);
 function validate(){const err=[],T=['pilih','isi','padan','garis'],subs=new Set((D&&D.SUBS||[]).map(s=>s[0])),cnt={};
   if(!D)return ['__KL['+unit+'] tiada'];
   D.Q.forEach((q,i)=>{const e=m=>err.push('S'+(i+1)+' ['+q.t+']: '+m);cnt[q.t]=(cnt[q.t]||0)+1;
-    if(!T.includes(q.t))return e('jenis tidak sah');if(!subs.has(q.s))e('subtopik "'+q.s+'" tiada dalam SUBS');if(!q.q)e('tiada q');if(!q.ex)e('tiada ex (penerangan)');
+    if(!T.includes(q.t))return e('jenis tidak sah');if(!subs.has(q.s))e('subtopik "'+q.s+'" tiada dalam SUBS');if(!q.q)e('tiada q');if(!q.ex)e('tiada ex (penerangan)');if(q.m!=null&&!(Number.isInteger(q.m)&&q.m>=1&&q.m<=5))e('m (modul) mesti 1–5');
     if(q.t==='pilih'){if(!Array.isArray(q.o)||q.o.length<2)e('o mesti ≥2 pilihan');else{keyArr(q).forEach(a=>{if(!(a>=0&&a<q.o.length))e('a luar julat');});
       const t=q.o.map(normT);if(new Set(t).size!==t.length)e('pilihan berulang');}}
     if(q.t==='isi'){const k=keyArr(q);if(!k.length||k.some(x=>String(x).trim()===''))e('a kosong');
@@ -1805,24 +1941,28 @@ function validate(){const err=[],T=['pilih','isi','padan','garis'],subs=new Set(
     if(q.t==='garis'){if(q.text){const G=garisGroups(q.text);if(!G.length)e('text tiada {…}');G.forEach((g,k)=>{const n=g.filter(o=>o.ok).length;if(n!==1)e('kumpulan '+(k+1)+' mesti ada tepat satu *');if(g.length<2)e('kumpulan '+(k+1)+' perlu ≥2 pilihan');});}
       else if(!Array.isArray(q.w)||!Array.isArray(q.a)||!q.a.length)e('perlukan text ATAU w + a');else{q.a.forEach(a=>{if(!(a>=0&&a<q.w.length))e('a luar julat');});if(q.a.length===q.w.length)e('semua item betul: tiada pengganggu');}}
   });
-  return {err,cnt,n:D.Q.length};}
+  const mods={};D.Q.forEach(q=>{const k='M'+(q.m||1);mods[k]=mods[k]||{};mods[k][q.s]=(mods[k][q.s]||0)+1;});
+  return {err,cnt,n:D.Q.length,modul:mod,nModul:N,mods};}
 window.QUIZ.__uji={Q,validate,keyAnswer,wrongAnswer,correct,goto:i=>{S.cur=i;S.view='';draft=null;sel=null;render();},
   isi:(i,ans)=>{S.cur=i;S.view='';draft={qi:i,ans:JSON.parse(JSON.stringify(ans))};render();},semak:()=>{const b=$('#klCheck');if(b&&!b.disabled)b.click();return S.res[S.cur];},
-  reset:()=>{S.res=Array(N).fill(null);S.ans=Array(N).fill(null);S.t0={};S.to={};S.tm={};S.view='';draft=null;sel=null;save();}};
+  ord:()=>ORD.slice(),reset:()=>{S.res=Array(N).fill(null);S.ans=Array(N).fill(null);S.t0={};S.to={};S.tm={};S.bt={};S.kx={};S.kunci=0;S.view='';S.st0=0;S.over=0;draft=null;sel=null;save();}};
 
 /* ---------- pratonton guru ---------- */
 function previewBar(){const bar=document.createElement('div');bar.className='kl-prev';
-  const subs=D?D.SUBS.filter(([v])=>D.Q.some(q=>q.s===v)):[];
+  const MQ=D?D.Q.filter(q=>(q.m||1)===mod):[],mods=D?[...new Set(D.Q.map(q=>q.m||1))].sort((a,b)=>a-b):[];
+  const subs=D?D.SUBS.filter(([v])=>MQ.some(q=>q.s===v)):[];
   bar.innerHTML=`<b>👁 Pratonton guru</b><span>Jawapan tidak dihantar.</span>
-    <select id="klPSub" aria-label="Subtopik"><option value="all">Semua soalan (${D?D.Q.length:0})</option>${subs.map(([v,l])=>`<option value="${v}"${v===sub?' selected':''}>${esc(l)} (${D.Q.filter(q=>q.s===v).length})</option>`).join('')}</select>
+    ${mods.length>1?`<select id="klPMod" aria-label="Modul">${mods.map(m=>`<option value="${m}"${m===mod?' selected':''}>Modul ${m}</option>`).join('')}</select>`:''}
+    <select id="klPSub" aria-label="Subtopik"><option value="all">Semua soalan (${MQ.length})</option>${SUBSET&&SUBSET.length>1?`<option value="${esc(sub)}" selected>Subtopik ${esc(SUBSET.join(', '))} (${N})</option>`:''}${subs.map(([v,l])=>`<option value="${v}"${v===sub?' selected':''}>${esc(l)} (${MQ.filter(q=>q.s===v).length})</option>`).join('')}</select>
     <button class="tbtn" id="klPReset">↺ Mula semula</button>`;
   document.querySelector('.kl-app').prepend(bar);
   bar.querySelector('#klPSub').onchange=e=>{P.set('sub',e.target.value);location.search=P.toString();};
+  const pm=bar.querySelector('#klPMod');if(pm)pm.onchange=e=>{P.set('modul',e.target.value);P.set('sub','all');location.search=P.toString();};
   bar.querySelector('#klPReset').onclick=()=>{store.removeItem(KEY);location.reload();};}
 
 document.addEventListener('DOMContentLoaded',()=>{
   if(PREVIEW){document.documentElement.classList.add('pratonton');previewBar();}
-  const lu=document.querySelector('.kl-unit');if(lu&&unit)lu.textContent='Unit '+unit+': '+(TITLES[unit]||'');
+  const lu=document.querySelector('.kl-unit');if(lu&&unit)lu.textContent=LAB+' '+unit+': '+(TITLES[unit]||'');
   render();
 });
 })();

@@ -24,14 +24,45 @@
   <section class="g-card" id="gSetup">
     <h2>1. Sediakan kuiz</h2>
     <div class="g-row">
-      <label>Unit<select id="gUnit"></select></label>
-      <label>Soalan<select id="gSub"></select></label>
-      <label>Rentak<select id="gPace"><option value="murid">Rentak murid (murid bergerak sendiri)</option><option value="guru">Rentak guru (guru memimpin soalan)</option></select></label>
-      <label>Masa setiap soalan<select id="gTmr"><option value="60">1 minit</option><option value="30">30 saat</option><option value="90">1 minit 30 saat</option><option value="120">2 minit</option><option value="0">Tiada had masa</option></select></label>
-      <a class="btn" id="gPrev" target="_blank" rel="noopener" title="Lihat dan cuba soalan seperti murid (jawapan tidak dihantar)">👁 Pratonton soalan</a>
-      <button class="btn primary" id="gStart">▶ Mula sesi</button>
-    </div>
-    <p class="g-note">Murid mengimbas kod QR (atau buka pautan dan taip kod bilik), tulis nama, kemudian menjawab soalan kuiz baharu (aneka pilihan, isi jawapan, padankan dan gariskan), berbeza daripada latihan drag &amp; drop. Setiap soalan dijawab sekali sahaja. <b>Rentak murid:</b> murid menjawab mengikut kelajuan sendiri. <b>Rentak guru:</b> anda memaparkan soalan satu demi satu dan semua murid menjawab soalan yang sama serentak. Kedua-dua rentak ada had masa bagi setiap soalan (lalai 1 minit). Anda boleh memantau kemajuan dan menamatkan kuiz pada bila-bila masa.</p>
+        <label>Unit<select id="gUnit"></select></label>
+        <label id="gModBox">Modul<select id="gMod"></select></label>
+        <fieldset class="g-subs" id="gSub"><legend>Soalan</legend><div class="g-subs-list" id="gSubList"></div></fieldset>
+        <label>Rentak<select id="gPace">
+            <option value="murid">Rentak murid (murid bergerak sendiri)</option>
+            <option value="guru">Rentak guru (guru memimpin soalan)</option>
+          </select></label>
+        <label>Pemasa<select id="gTmr">
+            <optgroup label="Masa tetap setiap soalan">
+              <option value="q30">30 saat setiap soalan</option>
+              <option value="q45">45 saat setiap soalan</option>
+              <option value="q50">50 saat setiap soalan</option>
+              <option value="q60" selected>1 minit setiap soalan</option>
+              <option value="q90">1 minit 30 saat setiap soalan</option>
+              <option value="q120">2 minit setiap soalan</option>
+              <option value="q180">3 minit setiap soalan</option>
+            </optgroup>
+            <optgroup label="Kira detik keseluruhan kuiz (rentak murid)">
+              <option value="j600">10 minit (keseluruhan)</option>
+              <option value="j900">15 minit (keseluruhan)</option>
+              <option value="j1200">20 minit (keseluruhan)</option>
+              <option value="j1800">30 minit (keseluruhan)</option>
+              <option value="j2400">40 minit (keseluruhan)</option>
+              <option value="j2700">45 minit (keseluruhan)</option>
+              <option value="j3600">1 jam (keseluruhan)</option>
+              <option value="j5400">1 jam 30 minit (keseluruhan)</option>
+            </optgroup>
+            <option value="0">Tiada had masa</option>
+          </select></label>
+        <label>Jika murid keluar tab<select id="gTab">
+            <option value="0">Amaran sahaja</option>
+            <option value="1">Batalkan soalan semasa</option>
+            <option value="2:3" selected>Batalkan soalan + sekat murid selepas 3 kali</option>
+          </select></label>
+        <label class="g-chk g-kocok" title="Setiap murid mendapat susunan soalan yang berbeza (rentak murid sahaja)"><input type="checkbox" id="gKocok" checked><span>Kocok susunan soalan</span></label>
+        <a class="btn" id="gPrev" target="_blank" rel="noopener"
+          title="Lihat dan cuba soalan seperti murid (jawapan tidak dihantar)">👁 Pratonton soalan</a>
+        <button class="btn primary" id="gStart">▶ Mula sesi</button>
+      </div>
     <p class="g-warn" id="gDemo" hidden><b>Mod demo:</b> Firebase belum ditetapkan, jadi murid hanya boleh disambung dalam <b>pelayar yang sama</b> (buka pautan murid dalam tab lain untuk mencuba). Untuk kegunaan kelas sebenar, isi <b>js/firebase-config.js</b>.</p>
     <div id="gRoomsBox" hidden><p class="g-note">Sesi terdahulu pada peranti ini:</p><div class="g-rooms" id="gRooms"></div></div>
   </section>
@@ -75,6 +106,7 @@
 </main>
 <div class="g-proj" id="gProj" hidden></div>
 
+<script src="js/59-kl-subjek.js"></script>
 <script src="js/64-kl-visual.js"></script>
 <script src="js/71-kuiz-langsung-unit1.js"></script>
 <script src="js/72-kuiz-langsung-unit2.js"></script>

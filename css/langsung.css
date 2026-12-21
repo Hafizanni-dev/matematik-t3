@@ -48,6 +48,18 @@ html.murid .top{flex-wrap:wrap}
 .g-row label{display:flex;flex-direction:column;gap:.25rem;font-size:.85rem;font-weight:700}
 .g-row select{font:inherit;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);padding:.3rem .6rem;min-width:240px}
 .g-note{font-size:.85rem;color:var(--muted);margin:.5rem 0 0}
+/* pilih soalan: kotak semak subtopik (satu baris penuh) */
+.g-subs{flex:1 1 100%;border:0;margin:0;padding:0;min-width:0}
+.g-subs legend{font-size:.85rem;font-weight:700;padding:0;margin-bottom:.35rem}
+.g-subs-list{display:flex;flex-wrap:wrap;gap:.5rem}
+.g-row label.g-chk{flex-direction:row;align-items:center;gap:.5rem;font-weight:600;font-size:.9rem;min-height:40px;padding:.35rem .75rem;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);cursor:pointer;user-select:none;transition:border-color .15s,background-color .15s}
+.g-chk input{width:18px;height:18px;margin:0;accent-color:#2E7BE6;cursor:pointer;flex:none}
+.g-chk small{font-size:.78rem;font-weight:700;color:var(--muted);background:var(--surface,#fff);border:1px solid var(--line);border-radius:999px;padding:.05rem .5rem;font-variant-numeric:tabular-nums}
+.g-chk:has(input:checked){border-color:#2E7BE6;background:color-mix(in srgb,#2E7BE6 10%,var(--surface-2))}
+.g-chk:has(input:focus-visible){outline:2px solid #2E7BE6;outline-offset:2px}
+.g-chk-all{font-weight:700!important}
+a.btn.off{opacity:.45;pointer-events:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .g-warn{font-size:.85rem;background:#FFF4CC;color:#6B4E00;border:1px solid #E0A100;border-radius:12px;padding:.6rem .8rem;margin:0}
 .g-rooms{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
 .g-sess{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center}
@@ -100,7 +112,7 @@ html.murid .top{flex-wrap:wrap}
 .g-proj .pj-c{font-family:var(--display);font-size:clamp(3rem,11vw,9rem);font-weight:700;letter-spacing:.12em;line-height:1}
 .g-proj .pj-l{font-size:clamp(.9rem,1.6vw,1.4rem);opacity:.9;word-break:break-all;max-width:40vw}
 .g-proj .pj-n{font-size:clamp(1rem,2vw,1.6rem);margin-top:1rem}
-@media (max-width:700px){.g-sess{grid-template-columns:1fr;justify-items:center;text-align:center}.g-row select{min-width:0;width:100%}.g-row label{flex:1 1 100%}}
+@media (max-width:700px){.g-sess{grid-template-columns:1fr;justify-items:center;text-align:center}.g-row select{min-width:0;width:100%}.g-row label{flex:1 1 100%}.g-row label.g-chk{flex:1 1 auto}}
 a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:.35rem}
 
 /* rentak guru: panel soalan semasa (halaman guru) */
@@ -211,3 +223,15 @@ a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:cent
   .an-rank,.an-t{display:none}.an-sn{grid-area:sn}.an-txt{grid-area:txt}.an-pct{grid-area:pct}
   .an-cols{grid-template-columns:1fr}
 }
+
+/* anti-meniru (halaman murid semasa kuiz) */
+html.kl-lindung body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.kl-lindung input,html.kl-lindung textarea{-webkit-user-select:text;user-select:text}
+html.kl-lindung img,html.kl-lindung svg{-webkit-user-drag:none;pointer-events:auto}
+@media print{html.kl-lindung body{display:none!important}}
+html.kl-cetak body{visibility:hidden}
+.lv-overlay.warn{background:color-mix(in srgb,#C8102E 30%,rgba(11,17,28,.82))}
+.g-st.tab{background:#FFF1D6;color:#8A4B00;font-weight:700}
+.g-row label.g-kocok{align-self:flex-end}
+.g-row label.g-chk.dis{opacity:.5;cursor:not-allowed}
+.g-row label[hidden]{display:none!important}

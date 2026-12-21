@@ -55,7 +55,7 @@ function compute(players,Qs){
   P.forEach((p,i)=>p.ix=i);
   const S=Qs.map((q,qi)=>{const st={q,qi,ok:[],bad:[],to:[],none:[],times:[]};
     P.forEach(p=>{const d=(p.d||'')[qi],r=p.R[qi];
-      if(d==='1')st.ok.push(p);else if(d==='x'){(r&&r[2]&&!complete(q,r[0])?st.to:st.bad).push(p);}else st.none.push(p);
+      if(d==='1')st.ok.push(p);else if(d==='x'){(r&&(r[3]||r[2]&&!complete(q,r[0]))?st.to:st.bad).push(p);}else st.none.push(p);
       if(r&&typeof r[1]==='number'&&(d==='1'||d==='x'))st.times.push(r[1]);});
     st.ans=st.ok.length+st.bad.length+st.to.length;st.pct=st.ans?Math.round(st.ok.length/st.ans*100):null;
     st.wrong=st.bad.length+st.to.length;
@@ -153,7 +153,7 @@ function muridTab(C,Qs){
     ${help.length?`<p class="an-tip">🆘 Murid yang mungkin perlukan bantuan (&lt;50% betul): ${help.map(x=>`<button class="tbtn" data-murid="${esc(x.pid)}">${nm(x,x.ix)}</button>`).join(' ')}</p>`:''}
     ${p.hasR?'':'<p class="g-note">Murid ini masuk sebelum analisis diaktifkan: hanya betul/salah dipaparkan.</p>'}
     <table class="g-table an-mt"><thead><tr><th>#</th><th>Soalan</th><th>Keputusan</th><th>Jawapan murid</th><th>Jawapan betul</th><th>Masa</th></tr></thead><tbody>`+
-    Qs.map((q,qi)=>{const d=(p.d||'')[qi],r=p.R[qi],res=d==='1'?'<span class="g-st fin">✓ Betul</span>':d==='x'?(r&&r[2]?'<span class="g-st bad">⏰ Masa tamat</span>':'<span class="g-st bad">✗ Salah</span>'):'<span class="g-st off">Belum</span>';
+    Qs.map((q,qi)=>{const d=(p.d||'')[qi],r=p.R[qi],res=d==='1'?'<span class="g-st fin">✓ Betul</span>':d==='x'?(r&&r[3]===2?'<span class="g-st bad">⛔ Disekat (keluar tab)</span>':r&&r[3]?'<span class="g-st bad">🚫 Dibatalkan (keluar tab)</span>':r&&r[2]?'<span class="g-st bad">⏰ Masa tamat</span>':'<span class="g-st bad">✗ Salah</span>'):'<span class="g-st off">Belum</span>';
       return `<tr class="${d==='1'?'ok':d==='x'?'bad':''}"><td>${qi+1}</td><td class="an-wrap"><small class="an-meta">${esc(q.s)}</small> ${esc(cut(strip(q.q),90))}</td><td>${res}</td>
         <td class="an-wrap">${r?ansText(q,r[0]):d==='x'||d==='1'?'<i class="an-none">–</i>':''}</td><td class="an-wrap">${d==='1'?'':keyText(q)}</td><td>${r?fmtS(r[1]):''}</td></tr>`;}).join('')+'</tbody></table>';}
 

@@ -447,6 +447,18 @@ html.murid .top{flex-wrap:wrap}
 .g-row label{display:flex;flex-direction:column;gap:.25rem;font-size:.85rem;font-weight:700}
 .g-row select{font:inherit;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);padding:.3rem .6rem;min-width:240px}
 .g-note{font-size:.85rem;color:var(--muted);margin:.5rem 0 0}
+/* pilih soalan: kotak semak subtopik (satu baris penuh) */
+.g-subs{flex:1 1 100%;border:0;margin:0;padding:0;min-width:0}
+.g-subs legend{font-size:.85rem;font-weight:700;padding:0;margin-bottom:.35rem}
+.g-subs-list{display:flex;flex-wrap:wrap;gap:.5rem}
+.g-row label.g-chk{flex-direction:row;align-items:center;gap:.5rem;font-weight:600;font-size:.9rem;min-height:40px;padding:.35rem .75rem;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);cursor:pointer;user-select:none;transition:border-color .15s,background-color .15s}
+.g-chk input{width:18px;height:18px;margin:0;accent-color:#2E7BE6;cursor:pointer;flex:none}
+.g-chk small{font-size:.78rem;font-weight:700;color:var(--muted);background:var(--surface,#fff);border:1px solid var(--line);border-radius:999px;padding:.05rem .5rem;font-variant-numeric:tabular-nums}
+.g-chk:has(input:checked){border-color:#2E7BE6;background:color-mix(in srgb,#2E7BE6 10%,var(--surface-2))}
+.g-chk:has(input:focus-visible){outline:2px solid #2E7BE6;outline-offset:2px}
+.g-chk-all{font-weight:700!important}
+a.btn.off{opacity:.45;pointer-events:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .g-warn{font-size:.85rem;background:#FFF4CC;color:#6B4E00;border:1px solid #E0A100;border-radius:12px;padding:.6rem .8rem;margin:0}
 .g-rooms{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
 .g-sess{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center}
@@ -499,7 +511,7 @@ html.murid .top{flex-wrap:wrap}
 .g-proj .pj-c{font-family:var(--display);font-size:clamp(3rem,11vw,9rem);font-weight:700;letter-spacing:.12em;line-height:1}
 .g-proj .pj-l{font-size:clamp(.9rem,1.6vw,1.4rem);opacity:.9;word-break:break-all;max-width:40vw}
 .g-proj .pj-n{font-size:clamp(1rem,2vw,1.6rem);margin-top:1rem}
-@media (max-width:700px){.g-sess{grid-template-columns:1fr;justify-items:center;text-align:center}.g-row select{min-width:0;width:100%}.g-row label{flex:1 1 100%}}
+@media (max-width:700px){.g-sess{grid-template-columns:1fr;justify-items:center;text-align:center}.g-row select{min-width:0;width:100%}.g-row label{flex:1 1 100%}.g-row label.g-chk{flex:1 1 auto}}
 a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:.35rem}
 
 /* rentak guru: panel soalan semasa (halaman guru) */
@@ -610,6 +622,18 @@ a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:cent
   .an-rank,.an-t{display:none}.an-sn{grid-area:sn}.an-txt{grid-area:txt}.an-pct{grid-area:pct}
   .an-cols{grid-template-columns:1fr}
 }
+
+/* anti-meniru (halaman murid semasa kuiz) */
+html.kl-lindung body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.kl-lindung input,html.kl-lindung textarea{-webkit-user-select:text;user-select:text}
+html.kl-lindung img,html.kl-lindung svg{-webkit-user-drag:none;pointer-events:auto}
+@media print{html.kl-lindung body{display:none!important}}
+html.kl-cetak body{visibility:hidden}
+.lv-overlay.warn{background:color-mix(in srgb,#C8102E 30%,rgba(11,17,28,.82))}
+.g-st.tab{background:#FFF1D6;color:#8A4B00;font-weight:700}
+.g-row label.g-kocok{align-self:flex-end}
+.g-row label.g-chk.dis{opacity:.5;cursor:not-allowed}
+.g-row label[hidden]{display:none!important}
 
 </style>
 <style>
@@ -776,6 +800,7 @@ svg.klv{width:100%;height:auto;color:var(--ink);font-family:var(--body)}
 .kl-waitnext{margin:.2rem 0 0;color:var(--muted);font-weight:700;text-align:center}
 .kl-dots.kunci .kl-d{cursor:default}
 .kl-d.sent{background:#2E7BE6;border-color:#2E7BE6;color:#fff}
+.kl-amaran{color:var(--bad,#C8102E)}
 
 </style>
 <style>html,body{height:auto!important;overflow:auto!important}</style>
@@ -792,14 +817,45 @@ svg.klv{width:100%;height:auto;color:var(--ink);font-family:var(--body)}
   <section class="g-card" id="gSetup">
     <h2>1. Sediakan kuiz</h2>
     <div class="g-row">
-      <label>Unit<select id="gUnit"></select></label>
-      <label>Soalan<select id="gSub"></select></label>
-      <label>Rentak<select id="gPace"><option value="murid">Rentak murid (murid bergerak sendiri)</option><option value="guru">Rentak guru (guru memimpin soalan)</option></select></label>
-      <label>Masa setiap soalan<select id="gTmr"><option value="60">1 minit</option><option value="30">30 saat</option><option value="90">1 minit 30 saat</option><option value="120">2 minit</option><option value="0">Tiada had masa</option></select></label>
-      <a class="btn" id="gPrev" target="_blank" rel="noopener" title="Lihat dan cuba soalan seperti murid (jawapan tidak dihantar)">👁 Pratonton soalan</a>
-      <button class="btn primary" id="gStart">▶ Mula sesi</button>
-    </div>
-    <p class="g-note">Murid mengimbas kod QR (atau buka pautan dan taip kod bilik), tulis nama, kemudian menjawab soalan kuiz baharu (aneka pilihan, isi jawapan, padankan dan gariskan), berbeza daripada latihan drag &amp; drop. Setiap soalan dijawab sekali sahaja. <b>Rentak murid:</b> murid menjawab mengikut kelajuan sendiri. <b>Rentak guru:</b> anda memaparkan soalan satu demi satu dan semua murid menjawab soalan yang sama serentak. Kedua-dua rentak ada had masa bagi setiap soalan (lalai 1 minit). Anda boleh memantau kemajuan dan menamatkan kuiz pada bila-bila masa.</p>
+        <label>Unit<select id="gUnit"></select></label>
+        <label id="gModBox">Modul<select id="gMod"></select></label>
+        <fieldset class="g-subs" id="gSub"><legend>Soalan</legend><div class="g-subs-list" id="gSubList"></div></fieldset>
+        <label>Rentak<select id="gPace">
+            <option value="murid">Rentak murid (murid bergerak sendiri)</option>
+            <option value="guru">Rentak guru (guru memimpin soalan)</option>
+          </select></label>
+        <label>Pemasa<select id="gTmr">
+            <optgroup label="Masa tetap setiap soalan">
+              <option value="q30">30 saat setiap soalan</option>
+              <option value="q45">45 saat setiap soalan</option>
+              <option value="q50">50 saat setiap soalan</option>
+              <option value="q60" selected>1 minit setiap soalan</option>
+              <option value="q90">1 minit 30 saat setiap soalan</option>
+              <option value="q120">2 minit setiap soalan</option>
+              <option value="q180">3 minit setiap soalan</option>
+            </optgroup>
+            <optgroup label="Kira detik keseluruhan kuiz (rentak murid)">
+              <option value="j600">10 minit (keseluruhan)</option>
+              <option value="j900">15 minit (keseluruhan)</option>
+              <option value="j1200">20 minit (keseluruhan)</option>
+              <option value="j1800">30 minit (keseluruhan)</option>
+              <option value="j2400">40 minit (keseluruhan)</option>
+              <option value="j2700">45 minit (keseluruhan)</option>
+              <option value="j3600">1 jam (keseluruhan)</option>
+              <option value="j5400">1 jam 30 minit (keseluruhan)</option>
+            </optgroup>
+            <option value="0">Tiada had masa</option>
+          </select></label>
+        <label>Jika murid keluar tab<select id="gTab">
+            <option value="0">Amaran sahaja</option>
+            <option value="1">Batalkan soalan semasa</option>
+            <option value="2:3" selected>Batalkan soalan + sekat murid selepas 3 kali</option>
+          </select></label>
+        <label class="g-chk g-kocok" title="Setiap murid mendapat susunan soalan yang berbeza (rentak murid sahaja)"><input type="checkbox" id="gKocok" checked><span>Kocok susunan soalan</span></label>
+        <a class="btn" id="gPrev" target="_blank" rel="noopener"
+          title="Lihat dan cuba soalan seperti murid (jawapan tidak dihantar)">👁 Pratonton soalan</a>
+        <button class="btn primary" id="gStart">▶ Mula sesi</button>
+      </div>
     <p class="g-warn" id="gDemo" hidden><b>Mod demo:</b> Firebase belum ditetapkan, jadi murid hanya boleh disambung dalam <b>pelayar yang sama</b> (buka pautan murid dalam tab lain untuk mencuba). Untuk kegunaan kelas sebenar, isi <b>js/firebase-config.js</b>.</p>
     <div id="gRoomsBox" hidden><p class="g-note">Sesi terdahulu pada peranti ini:</p><div class="g-rooms" id="gRooms"></div></div>
   </section>
@@ -843,6 +899,13 @@ svg.klv{width:100%;height:auto;color:var(--ink);font-family:var(--body)}
 </main>
 <div class="g-proj" id="gProj" hidden></div>
 
+<script>
+/* ================= KUIZLAH: TETAPAN SUBJEK (Matematik Tahun 3) =================
+   Dimuatkan PERTAMA dalam langsung.html dan guru.html. kod = pengenal subjek dalam meta bilik Firebase
+   (murid hanya boleh masuk bilik dengan kod subjek yang sama). lab = label bahagian ("Unit"). */
+window.__KL_SUBJEK={kod:'mt3',nama:'Matematik Tahun 3',lab:'Unit',titles:{1:'Nombor hingga 10 000',2:'Tambah, Tolak, Darab dan Bahagi',3:'Pecahan, Perpuluhan dan Peratus',4:'Wang',5:'Masa dan Waktu',6:'Panjang, Jisim dan Isi Padu Cecair',7:'Bentuk',8:'Kedudukan',9:'Data'}};
+
+</script>
 <script>
 /* ================= KUIZLAH: GAMBAR RAJAH (KLV) =================
    Fungsi kecil yang memulangkan rentetan SVG/HTML untuk medan `v` (gambar soalan) atau pilihan jawapan.
@@ -1617,7 +1680,7 @@ function compute(players,Qs){
   P.forEach((p,i)=>p.ix=i);
   const S=Qs.map((q,qi)=>{const st={q,qi,ok:[],bad:[],to:[],none:[],times:[]};
     P.forEach(p=>{const d=(p.d||'')[qi],r=p.R[qi];
-      if(d==='1')st.ok.push(p);else if(d==='x'){(r&&r[2]&&!complete(q,r[0])?st.to:st.bad).push(p);}else st.none.push(p);
+      if(d==='1')st.ok.push(p);else if(d==='x'){(r&&(r[3]||r[2]&&!complete(q,r[0]))?st.to:st.bad).push(p);}else st.none.push(p);
       if(r&&typeof r[1]==='number'&&(d==='1'||d==='x'))st.times.push(r[1]);});
     st.ans=st.ok.length+st.bad.length+st.to.length;st.pct=st.ans?Math.round(st.ok.length/st.ans*100):null;
     st.wrong=st.bad.length+st.to.length;
@@ -1715,7 +1778,7 @@ function muridTab(C,Qs){
     ${help.length?`<p class="an-tip">🆘 Murid yang mungkin perlukan bantuan (&lt;50% betul): ${help.map(x=>`<button class="tbtn" data-murid="${esc(x.pid)}">${nm(x,x.ix)}</button>`).join(' ')}</p>`:''}
     ${p.hasR?'':'<p class="g-note">Murid ini masuk sebelum analisis diaktifkan: hanya betul/salah dipaparkan.</p>'}
     <table class="g-table an-mt"><thead><tr><th>#</th><th>Soalan</th><th>Keputusan</th><th>Jawapan murid</th><th>Jawapan betul</th><th>Masa</th></tr></thead><tbody>`+
-    Qs.map((q,qi)=>{const d=(p.d||'')[qi],r=p.R[qi],res=d==='1'?'<span class="g-st fin">✓ Betul</span>':d==='x'?(r&&r[2]?'<span class="g-st bad">⏰ Masa tamat</span>':'<span class="g-st bad">✗ Salah</span>'):'<span class="g-st off">Belum</span>';
+    Qs.map((q,qi)=>{const d=(p.d||'')[qi],r=p.R[qi],res=d==='1'?'<span class="g-st fin">✓ Betul</span>':d==='x'?(r&&r[3]===2?'<span class="g-st bad">⛔ Disekat (keluar tab)</span>':r&&r[3]?'<span class="g-st bad">🚫 Dibatalkan (keluar tab)</span>':r&&r[2]?'<span class="g-st bad">⏰ Masa tamat</span>':'<span class="g-st bad">✗ Salah</span>'):'<span class="g-st off">Belum</span>';
       return `<tr class="${d==='1'?'ok':d==='x'?'bad':''}"><td>${qi+1}</td><td class="an-wrap"><small class="an-meta">${esc(q.s)}</small> ${esc(cut(strip(q.q),90))}</td><td>${res}</td>
         <td class="an-wrap">${r?ansText(q,r[0]):d==='x'||d==='1'?'<i class="an-none">–</i>':''}</td><td class="an-wrap">${d==='1'?'':keyText(q)}</td><td>${r?fmtS(r[1]):''}</td></tr>`;}).join('')+'</tbody></table>';}
 
@@ -1770,13 +1833,12 @@ window.KLAnalisis={draw(meta,players,Qs,room){if(room!==last.room){ui.open.clear
 <script>
 /* ================= KUIZLAH: HALAMAN GURU =================
    Cipta bilik → rooms/{kod}/meta {owner, unit, sub, title, n, state:'open'|'ended', created,
-                                   pace:'murid'|'guru', tmr (saat setiap soalan, 0 = tiada), q (soalan semasa, rentak guru; -1 = belum mula), qAt, rev}
+                                   pace:'murid'|'guru', tmr (saat setiap soalan, 0 = tiada), go (rentak murid: 0 = murid menunggu di lobi, cap masa = guru tekan Mula kuiz), q (soalan semasa, rentak guru; -1 = belum mula), qAt, rev}
    Pantau rooms/{kod}/players secara langsung; Hentikan / Buka semula / Padam bilik / Keluarkan murid / CSV.
    Rentak guru: panel #gLead memaparkan soalan semasa, kira detik, bilangan murid yang sudah menjawab, dan butang Mula / Tunjuk jawapan / Seterusnya. */
 (function(){
 const $=id=>document.getElementById(id);
-const TITLES={1:'Nombor hingga 10 000',2:'Tambah, Tolak, Darab dan Bahagi',3:'Pecahan, Perpuluhan dan Peratus',4:'Wang',5:'Masa dan Waktu',
-  6:'Panjang, Jisim dan Isi Padu Cecair',7:'Bentuk',8:'Kedudukan',9:'Data'};
+const SJ=window.__KL_SUBJEK,TITLES=SJ.titles,LAB=SJ.lab;
 const LSR='mt3-langsung-guru-bilik',LSA='mt3-langsung-guru-auto';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* soalan Kuizlah (baharu, bukan latihan drag & drop): js/71–79-kuiz-langsung-unitN.js → window.__KL */
@@ -1785,25 +1847,58 @@ const units=Object.keys(DATA).map(Number).filter(u=>DATA[u]&&DATA[u].Q&&DATA[u].
 let room=null,meta=null,players={},unsub=[],sortBy='skor';
 
 /* ---------- pilih unit / soalan ---------- */
-const uSel=$('gUnit'),sSel=$('gSub');
-uSel.innerHTML=units.map(u=>`<option value="${u}">Unit ${u}: ${TITLES[u]||''}</option>`).join('');
-function fillSub(){const D=DATA[+uSel.value];if(!D)return;const c=s=>D.Q.filter(q=>s==='all'||q.s===s).length;
-  sSel.innerHTML=`<option value="all">Semua soalan (${D.Q.length})</option>`+D.SUBS.map(([v,l])=>c(v)?`<option value="${v}">${esc(l)} (${c(v)})</option>`:'').join('')+
-    (c('UASA')?`<option value="UASA">Gaya UASA (${c('UASA')})</option>`:'');}
-function prevLink(){$('gPrev').href=new URL(window.__MURID_REL||'index.html',location.href).href+'?pratonton='+uSel.value+'&sub='+encodeURIComponent(sSel.value)+'&masa='+$('gTmr').value;}
+const uSel=$('gUnit'),sSel=$('gSub'),mSel=$('gMod');
+uSel.innerHTML=units.map(u=>`<option value="${u}"> ${LAB} ${u}: ${TITLES[u]||''}</option>`).join('');
+/* Modul 1–5 = set soalan berbeza (q.m; tiada = Modul 1) */
+const modOf=q=>q.m||1;
+const modsOf=D=>[...new Set(D.Q.map(modOf))].sort((a,b)=>a-b);
+function fillMod(){const D=DATA[+uSel.value];if(!D)return;const ms=modsOf(D),cur=+mSel.value||1;
+  mSel.innerHTML=ms.map(m=>`<option value="${m}">Modul ${m} (${D.Q.filter(q=>modOf(q)===m).length} soalan)</option>`).join('');
+  mSel.value=String(ms.includes(cur)?cur:ms[0]);$('gModBox').hidden=ms.length<2;}
+/* Soalan: kotak semak "Semua soalan" + satu bagi setiap subtopik. Nilai sub = 'all' atau senarai subtopik dipisah koma ('2.1,2.3'). */
+const inSub=(sub,q)=>!sub||sub==='all'||String(sub).split(',').includes(q.s);
+const subList=$('gSubList');
+function fillSub(){const D=DATA[+uSel.value];if(!D)return;const md=+mSel.value||1,MQ=D.Q.filter(q=>modOf(q)===md),c=s=>MQ.filter(q=>q.s===s).length;
+  const subs=D.SUBS.filter(([v])=>c(v)).concat(c('UASA')?[['UASA','Gaya UASA']]:[]);
+  const box=(v,l,n,all)=>`<label class="g-chk${all?' g-chk-all':''}"><input type="checkbox" ${all?'data-all':'data-s="'+v+'"'} checked><span>${esc(l)}</span><small>${n}</small></label>`;
+  subList.innerHTML=box('all','Semua soalan',MQ.length,true)+subs.map(([v,l])=>box(v,l,c(v))).join('');
+  syncSub();}
+const subBoxes=()=>[...subList.querySelectorAll('input[data-s]')];
+function subVal(){const b=subBoxes(),on=b.filter(x=>x.checked).map(x=>x.dataset.s);return on.length===b.length?'all':on.join(',');}
+function subCount(){const D=DATA[+uSel.value],md=+mSel.value||1,s=subVal();return D&&s?D.Q.filter(q=>modOf(q)===md&&inSub(s,q)).length:0;}
+function syncSub(){const b=subBoxes(),n=b.filter(x=>x.checked).length,all=subList.querySelector('[data-all]');
+  all.checked=n===b.length;all.indeterminate=n>0&&n<b.length;all.closest('label').querySelector('small').textContent=n===b.length||!n?(DATA[+uSel.value].Q.filter(q=>modOf(q)===(+mSel.value||1)).length):subCount()+' dipilih';
+  const st=$('gStart'),pv=$('gPrev'),none=!n;st.disabled=none;st.title=none?'Pilih sekurang-kurangnya satu subtopik':'';pv.classList.toggle('off',none);pv.setAttribute('aria-disabled',none);}
+subList.onchange=e=>{const t=e.target;if(t.hasAttribute('data-all'))subBoxes().forEach(x=>x.checked=t.checked);syncSub();prevLink();};
+/* Pemasa: 'qN' = N saat setiap soalan · 'jN' = kira detik keseluruhan N saat (rentak murid) · '0' = tiada */
+const tmrOf=v=>{v=String(v);if(v[0]==='j')return {tmr:0,tjum:+v.slice(1)||0};if(v[0]==='q')return {tmr:+v.slice(1)||0,tjum:0};return {tmr:+v||0,tjum:0};};
+/* Keluar tab: '0' amaran · '1' batalkan soalan · '2:N' batalkan + kunci selepas N kali */
+const tabOf=v=>{v=String(v||'0');const [a,m]=v.split(':');return {tabAct:+a||0,tabMax:+a>=2?(+m||3):0};};
+const kocokOn=()=>$('gKocok').checked&&$('gPace').value!=='guru';
+function prevLink(){const t=tmrOf($('gTmr').value);$('gPrev').href=new URL(window.__MURID_REL||'index.html',location.href).href+'?pratonton='+uSel.value+'&modul='+(mSel.value||1)+'&sub='+encodeURIComponent(subVal())+'&masa='+t.tmr+'&jum='+t.tjum+(kocokOn()?'&kocok=1':'');}
+function paceTmr(){const guru=$('gPace').value==='guru',s=$('gTmr');
+  const k=$('gKocok');k.disabled=guru;k.closest('label').classList.toggle('dis',guru);k.closest('label').title=guru?'Rentak guru: semua murid menjawab soalan yang sama serentak, jadi susunan tidak dikocok':'Setiap murid mendapat susunan soalan yang berbeza';
+  s.querySelectorAll('option[value^="j"]').forEach(o=>o.disabled=guru);
+  if(guru&&s.value[0]==='j')s.value='q60';}
 const LSP='mt3-langsung-guru-rentak';
-try{const p=JSON.parse(localStorage.getItem(LSP)||'{}');if(p.pace)$('gPace').value=p.pace;if(p.tmr!=null)$('gTmr').value=String(p.tmr);}catch(e){}
-$('gPace').onchange=$('gTmr').onchange=()=>{localStorage.setItem(LSP,JSON.stringify({pace:$('gPace').value,tmr:+$('gTmr').value}));prevLink();};
-uSel.onchange=()=>{fillSub();prevLink();};sSel.onchange=prevLink;fillSub();prevLink();
-const fmtT=s=>s>=60?Math.floor(s/60)+' minit'+(s%60?' '+s%60+' saat':''):s+' saat';
-const paceLabel=m=>(m.pace==='guru'?'Rentak guru':'Rentak murid')+' · '+((m.tmr??60)?'⏱ '+fmtT(m.tmr??60)+' setiap soalan':'tiada had masa');
-const subLabel=(u,s)=>s==='all'?'Semua soalan':s==='UASA'?'Gaya UASA':((DATA[u]&&DATA[u].SUBS.find(x=>x[0]===s))||[s,s])[1];
+try{const p=JSON.parse(localStorage.getItem(LSP)||'{}');if(p.pace)$('gPace').value=p.pace;
+  if(p.tab!=null&&$('gTab').querySelector(`option[value="${p.tab}"]`))$('gTab').value=p.tab;if(p.kocok!=null)$('gKocok').checked=!!p.kocok;
+  if(p.tmr!=null){const v=typeof p.tmr==='number'?(p.tmr?'q'+p.tmr:'0'):String(p.tmr);if($('gTmr').querySelector(`option[value="${v}"]`))$('gTmr').value=v;}}catch(e){}
+paceTmr();
+$('gPace').onchange=$('gTmr').onchange=$('gTab').onchange=$('gKocok').onchange=()=>{paceTmr();localStorage.setItem(LSP,JSON.stringify({pace:$('gPace').value,tmr:$('gTmr').value,tab:$('gTab').value,kocok:$('gKocok').checked}));prevLink();};
+uSel.onchange=()=>{fillMod();fillSub();prevLink();};mSel.onchange=()=>{fillSub();prevLink();};fillMod();fillSub();prevLink();
+const fmtT=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return [h?h+' jam':'',m?m+' minit':'',r?r+' saat':''].filter(Boolean).join(' ')||'0 saat';};
+const paceLabel=m=>(m.pace==='guru'?'Rentak guru':'Rentak murid')+' · '+(m.tjum?'⏳ '+fmtT(m.tjum)+' keseluruhan':(m.tmr??60)?'⏱ '+fmtT(m.tmr??60)+' setiap soalan':'tiada had masa')+
+  (m.kocok?' · 🔀 soalan dikocok':'')+' · '+(m.tabAct>=2?'⛔ keluar tab: batal soalan, sekat selepas '+m.tabMax+' kali':m.tabAct===1?'🚫 keluar tab: batal soalan':'⚠ keluar tab: amaran sahaja');
+const subLabel=(u,s)=>{s=s||'all';if(s==='all')return 'Semua soalan';const p=String(s).split(',');
+  if(p.length>1)return 'Subtopik '+p.join(', ');return s==='UASA'?'Gaya UASA':((DATA[u]&&DATA[u].SUBS.find(x=>x[0]===s))||[s,s])[1];};
+const modLabel=(u,md)=>DATA[u]&&modsOf(DATA[u]).length>1?'Modul '+(md||1)+' · ':'';
 
 /* ---------- senarai bilik terdahulu ---------- */
 const rooms=()=>{try{return JSON.parse(localStorage.getItem(LSR)||'[]');}catch(e){return [];}};
 function saveRooms(l){localStorage.setItem(LSR,JSON.stringify(l.slice(0,12)));}
 function drawRooms(){const l=rooms();$('gRoomsBox').hidden=!l.length;
-  $('gRooms').innerHTML=l.map(r=>`<button class="tbtn" data-k="${r.code}">Bilik ${r.code} · Unit ${r.unit} · ${esc(subLabel(r.unit,r.sub))} · ${new Date(r.created).toLocaleDateString('ms-MY')}</button>`).join('');}
+  $('gRooms').innerHTML=l.map(r=>`<button class="tbtn" data-k="${r.code}">Bilik ${r.code} · ${LAB} ${r.unit} · ${modLabel(r.unit,r.mod)}${esc(subLabel(r.unit,r.sub))} · ${new Date(r.created).toLocaleDateString('ms-MY')}</button>`).join('');}
 $('gRooms').onclick=e=>{const b=e.target.closest('[data-k]');if(b)location.hash='bilik='+b.dataset.k;};
 
 /* ---------- pautan murid ---------- */
@@ -1815,16 +1910,17 @@ function muridUrl(code){
 /* ---------- mula sesi ---------- */
 $('gStart').onclick=async()=>{
   const b=$('gStart');b.disabled=true;b.textContent='Mencipta bilik…';
-  try{await LIVE.ready();const u=+uSel.value,sub=sSel.value,D=DATA[u];
+  try{await LIVE.ready();const u=+uSel.value,sub=subVal(),D=DATA[u];if(!sub)throw new Error('Pilih sekurang-kurangnya satu subtopik.');
     let code;for(let i=0;i<8;i++){const c=String(10000+Math.floor(Math.random()*90000));if(!(await LIVE.get('rooms/'+c+'/meta'))){code=c;break;}}
     if(!code)throw new Error('Tidak dapat mencipta kod bilik. Cuba lagi.');
-    const n=D.Q.filter(q=>sub==='all'||q.s===sub).length;
-    const pace=$('gPace').value==='guru'?'guru':'murid',tmr=+$('gTmr').value||0;
-    await LIVE.set('rooms/'+code+'/meta',{owner:LIVE.uid,unit:u,sub,title:'Unit '+u+': '+TITLES[u],n,state:'open',created:LIVE.ts(),pace,tmr,q:-1,qAt:0,rev:false});
-    saveRooms([{code,unit:u,sub,created:Date.now()}].concat(rooms().filter(r=>r.code!==code)));
+    const mod=+mSel.value||1;
+    const n=D.Q.filter(q=>modOf(q)===mod&&inSub(sub,q)).length;
+    const pace=$('gPace').value==='guru'?'guru':'murid',t=tmrOf($('gTmr').value),tmr=t.tmr,tjum=pace==='guru'?0:t.tjum,tb=tabOf($('gTab').value),kocok=kocokOn();
+    await LIVE.set('rooms/'+code+'/meta',{owner:LIVE.uid,subj:SJ.kod,unit:u,mod,sub,title:LAB+' '+u+': '+TITLES[u],n,state:'open',created:LIVE.ts(),pace,tmr:tjum?0:tmr,tjum,tabAct:tb.tabAct,tabMax:tb.tabMax,kocok,go:0,q:-1,qAt:0,rev:false});
+    saveRooms([{code,unit:u,mod,sub,created:Date.now()}].concat(rooms().filter(r=>r.code!==code)));
     location.hash='bilik='+code;
   }catch(e){alert('Gagal mencipta sesi: '+(e.message||e));}
-  b.disabled=false;b.textContent='▶ Mula sesi';
+  b.disabled=false;b.textContent='▶ Mula sesi';syncSub();
 };
 $('gNew').onclick=()=>{location.hash='';};
 
@@ -1835,16 +1931,16 @@ function open(code){
   if(!code){drawRooms();return;}
   $('gCode').textContent=code;const url=muridUrl(code);$('gLink').textContent=url;
   document.querySelectorAll('.g-warn.lnk').forEach(e=>e.remove());
-  if(/^file:/.test(url)&&LIVE.mode==='firebase')$('gTitle').insertAdjacentHTML('afterend','<p class="g-warn lnk">Pautan murid ini ialah fail pada komputer anda: telefon murid tidak dapat membukanya. Buka halaman guru daripada laman web (Netlify), atau isi <b>__LIVE_URL</b> dalam js/firebase-config.js.</p>');
+  if(/^file:/.test(url)&&LIVE.mode==='firebase')$('gTitle').insertAdjacentHTML('afterend','<p class="g-warn lnk">Pautan murid ini ialah fail pada komputer anda: telefon murid tidak dapat membukanya. Buka halaman guru daripada laman web, atau isi <b>__LIVE_URL</b> dalam js/firebase-config.js.</p>');
   try{$('gQr').innerHTML=KodQR.svg(url);}catch(e){$('gQr').textContent='QR gagal: '+e.message;}
   $('gTable').innerHTML='<tr><td class="g-empty">Menunggu murid masuk…</td></tr>';
   LIVE.ready().then(()=>{
     unsub.push(LIVE.on('rooms/'+code+'/meta',m=>{
       if(!m){alert('Bilik '+code+' tidak wujud lagi.');saveRooms(rooms().filter(r=>r.code!==code));location.hash='';return;}
       meta=m;const mine=m.owner===LIVE.uid;
-      $('gTitle').textContent=m.title+' · '+subLabel(m.unit,m.sub)+' · '+m.n+' soalan · '+paceLabel(m)+(mine?'':' (bilik ini dicipta pada peranti lain: hanya boleh dipantau)');
+      $('gTitle').textContent=m.title+' · '+modLabel(m.unit,m.mod)+subLabel(m.unit,m.sub)+' · '+m.n+' soalan · '+paceLabel(m)+(mine?'':' (bilik ini dicipta pada peranti lain: hanya boleh dipantau)');
       const ended=m.state==='ended';$('gState').textContent=ended?'Ditamatkan':'Dibuka';$('gState').className='g-state '+(ended?'ended':'open');
-      $('gLead').hidden=m.pace!=='guru';
+      $('gLead').hidden=false;
       $('gStop').hidden=ended||!mine;$('gReopen').hidden=!ended||!mine;$('gDel').hidden=!mine;draw();}));
     unsub.push(LIVE.on('rooms/'+code+'/players',p=>{players=p||{};draw();}));
   });
@@ -1868,7 +1964,8 @@ function draw(){
   const arrow=k=>sortBy===k?' ▾':'';
   $('gTable').innerHTML=`<thead><tr><th>#</th><th class="sort" data-s="nama">Nama${arrow('nama')}</th><th class="sort" data-s="skor">Betul${arrow('skor')}</th><th>Dijawab</th><th>Status</th><th>Soalan 1–${N}</th><th class="sort" data-s="masa">Aktiviti${arrow('masa')}</th><th></th></tr></thead><tbody>`+
     L.map((p,i)=>{const n=p.n||0,d=(p.d||'').padEnd(N,'0');
-      const st=p.fin?'<span class="g-st fin">Selesai ✓</span>':p.on===false?'<span class="g-st off">Terputus</span>':`<span class="g-st go">Menjawab S${p.cur||1}</span>`;
+      const st=(p.kunci?'<span class="g-st bad" title="Keluar dari halaman kuiz 3 kali: tidak boleh menjawab atau masuk semula dari peranti yang sama">⛔ Disekat</span>':p.fin?'<span class="g-st fin">Selesai ✓</span>':p.on===false?'<span class="g-st off">Terputus</span>':`<span class="g-st go">Menjawab S${p.cur||1}</span>`)+
+        (p.tab?` <span class="g-st tab" title="Keluar dari tab kuiz ${p.tab} kali, jumlah ${fmtT(Math.round((p.tabMs||0)/1000))} di luar${p.bt?' · '+p.bt+' soalan dibatalkan':''}">⚠ Keluar tab ${p.tab}×${p.bt?' · 🚫 '+p.bt:''}</span>`:'');
       return `<tr class="${p.on===false&&!p.fin?'off':''}"><td>${i+1}</td><td class="nm" data-pid="${esc(p.pid)}" title="Lihat jawapan ${esc(p.name)}">${esc(p.name)}</td>
         <td><span class="g-bar"><i style="width:${N?n/N*100:0}%"></i></span><b>${n}</b> / ${N}</td><td>${p.a||0}</td><td>${st}</td>
         <td><span class="g-heat">${[...d.slice(0,N)].map((c,k)=>`<i class="${c==='1'?'k1':c==='x'?'kx':''}${!p.fin&&p.cur===k+1?' cur':''}" title="Soalan ${k+1}"></i>`).join('')}</span></td>
@@ -1888,7 +1985,7 @@ function top5Html(){const T=top5(),N=meta.n||0,M=["🥇","🥈","🥉"];
 
 /* ---------- rentak guru: panel soalan semasa ---------- */
 let leadKey='';
-const roomQ=()=>{const D=meta&&DATA[meta.unit];return D?D.Q.filter(q=>meta.sub==='all'||q.s===meta.sub):[];};
+const roomQ=()=>{const D=meta&&DATA[meta.unit];return D?D.Q.filter(q=>modOf(q)===(meta.mod||1)&&inSub(meta.sub,q)):[];};
 const keyArr=q=>Array.isArray(q.a)?q.a:[q.a];
 const hash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h;};
 const mix=(arr,seed)=>arr.map((v,i)=>[hash(seed+'|'+i+'|'+v),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);   /* susunan tetap, tidak mendedahkan jawapan */
@@ -1908,7 +2005,7 @@ const leadQ=()=>typeof meta.q==='number'?meta.q:-1;
 const leadLeft=()=>{const t=meta.tmr??60;if(!t||!meta.qAt)return null;return Math.max(0,meta.qAt+t*1000-LIVE.now());};
 const leadRev=()=>!!meta.rev||leadLeft()===0;
 function lead(){
-  const box=$('gLead');if(!meta||meta.pace!=='guru'||box.hidden)return;
+  const box=$('gLead');if(!meta||box.hidden)return;if(meta.pace!=='guru')return leadMurid(box);
   const Qs=roomQ(),N=Qs.length,qi=leadQ(),ended=meta.state==='ended',rev=qi>=0&&leadRev(),mine=meta.owner===LIVE.uid;
   const key=[qi,rev,ended,N,mine].join('|');
   if(key!==leadKey){leadKey=key;
@@ -1928,13 +2025,32 @@ function lead(){
     c.innerHTML=`✍ <b>${ans}</b> / ${L.length} murid menjawab`+(rev&&ans?` · ✓ <b>${ok}</b> betul (${Math.round(ok/ans*100)}%)`:'');}
   if(t){const left=qi>=0&&!ended&&!meta.rev?leadLeft():null;t.hidden=left==null;if(left!=null){const s=Math.ceil(left/1000);t.textContent='⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');t.classList.toggle('low',s<=10);}}
 }
+/* rentak murid: murid menunggu di lobi sehingga guru tekan "Mula kuiz" (meta.go); selepas itu setiap murid bergerak sendiri */
+const goAt=()=>typeof meta.go==='number'?meta.go:meta.go===0?0:(meta.created||1);   /* bilik lama tanpa go: sudah bermula */
+function leadMurid(box){
+  const go=goAt(),ended=meta.state==='ended',mine=meta.owner===LIVE.uid,L=list(),TJ=meta.tjum||0;
+  const over=!!(TJ&&go&&LIVE.now()>=go+TJ*1000);
+  const key=['m',go?1:0,ended,mine,over].join('|');
+  if(key!==leadKey){leadKey=key;
+    const btn=mine&&!ended&&!go?`<button class="btn primary" data-l="mula">▶ Mula kuiz</button>`:'';
+    box.innerHTML=`<div class="ld-head"><h2>${ended?'Kuiz tamat':over?'⏰ Masa tamat':go?'Kuiz sedang berjalan':'Rentak murid: sedia untuk bermula'}</h2>
+        <span class="ld-tmr" id="ldTmr" title="${TJ?'Baki masa kuiz (kira detik keseluruhan)':'Masa sejak kuiz dimulakan'}"></span><span class="ld-cnt" id="ldCnt"></span><span style="flex:1"></span>${btn}</div>
+      ${!go&&!ended?`<p class="g-note">Murid yang sudah masuk sedang menunggu. Tekan <b>▶ Mula kuiz</b> bila-bila masa, sama ada semua murid sudah masuk atau belum: murid yang masuk kemudian terus boleh menjawab.${TJ?' Kira detik keseluruhan <b>'+fmtT(TJ)+'</b> bermula apabila anda menekan Mula, sama bagi semua murid (murid yang lewat masuk mendapat baki masa sahaja). Apabila masa tamat, jawapan murid dihantar secara automatik.':(meta.tmr??60)?' Masa setiap soalan ('+fmtT(meta.tmr??60)+') hanya bermula selepas itu.':''}</p>`:over&&!ended?`<p class="g-note">Masa kuiz telah tamat: jawapan semua murid dihantar secara automatik. Tekan <b>Hentikan kuiz</b> untuk menutup bilik.</p>`:''}`;}
+  const c=$('ldCnt'),t=$('ldTmr');
+  if(c)c.innerHTML=go?`🏁 <b>${L.filter(p=>p.fin).length}</b> / ${L.length} murid selesai`:`👥 <b>${L.length}</b> murid menunggu`;
+  const mmss=s=>(s>=3600?Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0'):Math.floor(s/60))+':'+String(s%60).padStart(2,'0');
+  if(t){t.hidden=!go||ended;if(go&&!ended){
+    if(TJ){const s=Math.max(0,Math.ceil((go+TJ*1000-LIVE.now())/1000));t.textContent='⏳ '+mmss(s);t.classList.toggle('low',s<=60);}
+    else{const s=Math.max(0,Math.floor((LIVE.now()-go)/1000));t.textContent='⏱ '+mmss(s);}}}
+}
 $('gLead').onclick=e=>{const b=e.target.closest('[data-l]');if(!b||!room)return;const a=b.dataset.l,M='rooms/'+room+'/meta',qi=leadQ();
   if(a==='big'){$('gLead').classList.toggle('big');b.textContent=$('gLead').classList.contains('big')?'✕ Kecilkan':'⛶ Besarkan';return;}
+  if(a==='mula')LIVE.update(M,{go:LIVE.ts()});
   if(a==='go')LIVE.update(M,{q:0,qAt:LIVE.ts(),rev:false});
   if(a==='rev')LIVE.update(M,{rev:true});
   if(a==='next')LIVE.update(M,{q:qi+1,qAt:LIVE.ts(),rev:false});
   if(a==='end'&&confirm('Tamatkan kuiz sekarang? Markah akan dipaparkan kepada murid.'))setState('ended');};
-setInterval(()=>{if(room&&meta&&meta.pace==='guru')lead();},250);
+setInterval(()=>{if(room&&meta)lead();},250);
 
 /* ---------- kawalan ---------- */
 function setState(s){if(!room)return;LIVE.update('rooms/'+room+'/meta',{state:s,[s==='ended'?'ended':'reopened']:LIVE.ts()});}
@@ -1948,12 +2064,12 @@ $('gCopy').onclick=()=>{const t=$('gLink').textContent;(navigator.clipboard?navi
 $('gAuto').checked=localStorage.getItem(LSA)==='1';$('gAuto').onchange=()=>{localStorage.setItem(LSA,$('gAuto').checked?'1':'0');draw();};
 $('gCsv').onclick=()=>{if(!meta)return;const N=meta.n||0,L=list().sort((a,b)=>String(a.name).localeCompare(b.name,'ms'));
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const head=['Nama','Betul','Jumlah soalan','Peratus','Dijawab','Masa menjawab (saat)','Selesai','Masa masuk'].concat([...Array(N)].map((_,i)=>'S'+(i+1)));
-  const rows=L.map(p=>{const d=(p.d||'').padEnd(N,'0');return [p.name,p.n||0,N,N?Math.round((p.n||0)/N*100)+'%':'',p.a||0,Math.round((p.ms||0)/1000),p.fin?'Ya':'Tidak',
+  const head=['Nama','Betul','Jumlah soalan','Peratus','Dijawab','Masa menjawab (saat)','Selesai','Keluar tab (kali)','Masa di luar tab (saat)','Soalan dibatalkan','Disekat','Masa masuk'].concat([...Array(N)].map((_,i)=>'S'+(i+1)));
+  const rows=L.map(p=>{const d=(p.d||'').padEnd(N,'0');return [p.name,p.n||0,N,N?Math.round((p.n||0)/N*100)+'%':'',p.a||0,Math.round((p.ms||0)/1000),p.fin?'Ya':'Tidak',p.tab||0,Math.round((p.tabMs||0)/1000),p.bt||0,p.kunci?'Ya':'Tidak',
     typeof p.joined==='number'?new Date(p.joined).toLocaleString('ms-MY'):''].concat([...d.slice(0,N)].map(c=>c==='1'?'Betul':c==='x'?'Salah':'-'));});
   const csv='﻿'+[head].concat(rows).map(r=>r.map(q).join(',')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
-  a.download=`kuiz-langsung-${room}-unit${meta.unit}-${new Date().toISOString().slice(0,10)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
+  a.download=`kuiz-langsung-${room}-unit${meta.unit}${(meta.mod||1)>1?'-modul'+meta.mod:''}-${new Date().toISOString().slice(0,10)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
 /* paparan projektor */
 function proj(on){const pj=$('gProj');pj.hidden=!on;if(!on)return;const url=$('gLink').textContent;
   pj.innerHTML=`<div class="g-qr">${KodQR.svg(url)}</div><div><p class="pj-t">Imbas kod QR atau buka pautan, kemudian masukkan kod:</p><div class="pj-c">${esc(room)}</div><p class="pj-l">${esc(url)}</p><p class="pj-n"></p></div>`;draw();}

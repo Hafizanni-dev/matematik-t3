@@ -161,3 +161,4 @@ svg.klv{width:100%;height:auto;color:var(--ink);font-family:var(--body)}
 .kl-waitnext{margin:.2rem 0 0;color:var(--muted);font-weight:700;text-align:center}
 .kl-dots.kunci .kl-d{cursor:default}
 .kl-d.sent{background:#2E7BE6;border-color:#2E7BE6;color:#fff}
+.kl-amaran{color:var(--bad,#C8102E)}
