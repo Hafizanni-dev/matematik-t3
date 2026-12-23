@@ -1,6 +1,6 @@
 # Brief pekerja – Lapisan jawapan merah (Modul Masteri PBD Matematik Tahun 3)
 
-Projek: `C:\Users\User\Project\Matematik Simulasi Tahun 3\matematik-t3`
+Projek: `C:\Users\User\Project\Matematik\Sekolah Rendah\Tahun 3\matematik-t3`
 Matlamat: seperti projek Sains T5/T4 – apabila guru tekan **Jawapan** dalam paparan Modul, jawapan betul ditulis
 dengan tulisan tangan merah tepat di atas ruang kosong setiap halaman modul.
 
@@ -35,7 +35,7 @@ PBDJawapan.tambah(5,[            // 5 = halaman PDF
 
 ## Semakan visual – WAJIB bagi setiap halaman
 ```
-powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\User\Project\Matematik Simulasi Tahun 3\matematik-t3\_alat\shot.ps1" -Page 5 -Out "<scratchpad anda>\p5.png" -Width 1000 -Port <PORT ANDA>
+powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\User\Project\Matematik\Sekolah Rendah\Tahun 3\matematik-t3\_alat\shot.ps1" -Page 5 -Out "<scratchpad anda>\p5.png" -Width 1000 -Port <PORT ANDA>
 ```
 - Hasil: halaman + grid 1% (garis tebal & label setiap 5%) + jawapan merah. Baca PNG itu dengan alat Read.
 - Zum bahagian: tambah `-Y0 .5 -Y1 .8` (dan/atau `-X0 -X1`) dengan `-Width 1600`.

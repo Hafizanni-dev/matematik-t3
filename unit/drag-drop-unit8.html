@@ -253,7 +253,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 /* ================= PENAMBAHBAIKAN REKA BENTUK v3 ================= */
 :root{
   --bg:#E9EDF3; --surface-2:#F4F6FA; --line:#CDD5E0;
-  --accent:#1F8A86; --accent-soft:#DDF2F0; --dso:#6B4FC8; --dso-soft:#ECE6FB;
+  --accent:#1F8A86; --accent-soft:#DDF2F0; --dso:#6B4FC8; --dso-soft:#ECE6FB; --pg:#B4531A; --pg-soft:#FDEBDD;
   --r:9px; --r-lg:14px;
   --shadow-1:0 1px 2px rgba(20,35,58,.06),0 2px 8px rgba(20,35,58,.05);
   --shadow-2:0 2px 4px rgba(20,35,58,.06),0 10px 28px rgba(20,35,58,.10);
@@ -261,12 +261,12 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){ --bg:#0B111A; --surface-2:#18243A; --line:#273650;
-  --accent:#56C7C0; --accent-soft:#12302E; --dso:#B39CFF; --dso-soft:#261E43;
+  --accent:#56C7C0; --accent-soft:#12302E; --dso:#B39CFF; --dso-soft:#261E43; --pg:#FFB27A; --pg-soft:#3A2414;
   --shadow-1:0 1px 2px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.25);
   --shadow-2:0 2px 6px rgba(0,0,0,.4),0 12px 30px rgba(0,0,0,.35); }
 }
 :root[data-theme="dark"]{ --bg:#0B111A; --surface-2:#18243A; --line:#273650;
-  --accent:#56C7C0; --accent-soft:#12302E; --dso:#B39CFF; --dso-soft:#261E43;
+  --accent:#56C7C0; --accent-soft:#12302E; --dso:#B39CFF; --dso-soft:#261E43; --pg:#FFB27A; --pg-soft:#3A2414;
   --shadow-1:0 1px 2px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.25);
   --shadow-2:0 2px 6px rgba(0,0,0,.4),0 12px 30px rgba(0,0,0,.35); }
 
@@ -318,6 +318,8 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .tag.kbat{background:var(--foil-soft)}
 .tag.spm{background:var(--ok-soft)}
 .tag.dso{border-color:var(--dso);color:var(--dso);background:var(--dso-soft);font-weight:700;letter-spacing:.03em}
+.tag.pg{border-color:var(--pg);color:var(--pg);background:var(--pg-soft);font-weight:700;letter-spacing:.03em}
+.nc.pg::after{content:"";position:absolute;top:3px;left:3px;width:6px;height:6px;border-radius:50%;background:var(--pg)}
 .tosim{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--ink);font-weight:600}
 .tosim:hover{border-color:var(--accent);transform:translateY(-1px)}
 .tosim::before{content:"▶ ";color:var(--accent);font-size:.7em}
@@ -979,7 +981,7 @@ const Q = [
 {s:'8.1',k:'8.1.1',lv:'S',tp:'TP1',sc:'u8arah',so:{preset:'kenderaan',ref:'B1',dir:'T',jarak:1},t:'fill',text:'Perahu layar terletak di sebelah {0} motorbot.',q:'Lihat grid kenderaan. Lengkapkan ayat.',z:[[null,['a']]],c:{a:'kanan',x:'kiri',y:'atas'},h:'Klik motorbot dalam makmal Arah & Kompas, kemudian tekan anak panah ke kanan.',ex:'Motorbot di B1, perahu layar di C1. Perahu layar di sebelah kanan (timur) motorbot.'},
 {s:'8.1',k:'8.1.1',lv:'S',tp:'TP1',sc:'u8arah',so:{preset:'kenderaan',ref:'A2',dir:'U',jarak:1},t:'fill',text:'{0} terletak di atas motosikal. {1} terletak di bawah motosikal.',q:'Lihat grid kenderaan. Isi tempat kosong.',z:[[null,['a']],[null,['b']]],c:{a:'Helikopter',b:'Kapal',x:'Roket',y:'Teksi'},h:'Klik motosikal, kemudian pilih utara (atas) dan selatan (bawah).',ex:'Motosikal di A2. Di atasnya A3 ialah helikopter. Di bawahnya A1 ialah kapal.'},
 {s:'8.1',k:'8.1.1',lv:'S',tp:'TP2',sc:'u8arah',so:{preset:'kenderaan',ref:'C2',dir:'U',jarak:1},t:'match',q:'Kereta berada di C2. Padankan arah dengan kenderaan di sebelah kereta.',z:[['Sebelah utara kereta',['a']],['Sebelah selatan kereta',['b']],['Sebelah timur kereta',['c']],['Sebelah barat kereta',['d']]],c:{a:'Skuter',b:'Perahu layar',c:'Basikal',d:'Teksi',x:'Bas'},h:'Klik kereta dalam makmal. Tekan U, S, T dan B satu demi satu.',ex:'Utara = atas (skuter C3), selatan = bawah (perahu layar C1), timur = kanan (basikal D2), barat = kiri (teksi B2).'},
-{s:'8.1',k:'8.1.1',lv:'S',tp:'TP2',sc:'u8grid',so:{preset:'kenderaan',sel:'C2'},t:'fill',text:'Kereta berada {0} petak ke kanan dan {1} petak ke depan dari titik P.',q:'Kira petak dari titik P.',z:[[null,['a']],[null,['b']]],c:{a:'3',b:'2',x:'4',y:'1'},h:'Tekan 👣 dalam makmal Koordinat: kira ke kanan dahulu, kemudian ke atas.',ex:'Dari P: A, B, C = 3 petak ke kanan. Baris 1, 2 = 2 petak ke depan (atas). Kereta di C2.'},
+{s:'8.1',k:'8.1.1',lv:'S',tp:'TP2',sc:'u8grid',so:{preset:'kenderaan',sel:'C2'},t:'fill',text:'Kereta berada {0} petak ke kanan dan {1} petak ke atas dari titik P.',q:'Kira petak dari titik P.',z:[[null,['a']],[null,['b']]],c:{a:'3',b:'2',x:'4',y:'1'},h:'Tekan 👣 dalam makmal Koordinat: kira ke kanan dahulu, kemudian ke atas.',ex:'Dari P: A, B, C = 3 petak ke kanan. Baris 1, 2 = 2 petak ke atas. Kereta di C2.'},
 {s:'8.1',k:'8.1.1',lv:'S',tp:'TP2',sc:'u8grid',so:{preset:'kenderaan',sel:'D3'},t:'fill',text:'Dari titik P, bas berada 4 petak ke {0} dan 3 petak ke {1}.',q:'Gunakan arah mata angin.',z:[[null,['a']],[null,['b']]],c:{a:'timur',b:'utara',x:'barat',y:'selatan'},h:'Kanan = timur. Atas = utara.',ex:'Bas di D3: 4 petak ke kanan (timur) dan 3 petak ke atas (utara) dari P.'},
 {s:'8.1',k:'8.1.2',lv:'S',tp:'TP2',sc:'u8grid',so:{preset:'pasar',sel:'C3'},t:'match',q:'Lihat grid buah-buahan di pasar raya. Padankan kedudukan dengan buah.',z:[['A4',['a']],['C3',['b']],['E2',['c']],['D1',['d']]],c:{a:'Nanas',b:'Tembikai',c:'Kelapa',d:'Pisang',x:'Anggur'},h:'Baca huruf lajur di bawah, kemudian naik ke nombor baris.',ex:'A4 nanas, C3 tembikai, E2 kelapa, D1 pisang.'},
 {s:'8.1',k:'8.1.2',lv:'S',tp:'TP2',sc:'u8grid',so:{preset:'pasar',sel:'B1'},t:'fill',text:'Buah di lajur B, baris 1 ialah {0}. Buah di lajur D, baris 4 ialah {1}.',q:'Namakan buah berdasarkan kedudukannya.',z:[[null,['a']],[null,['b']]],c:{a:'mangga',b:'anggur',x:'epal',y:'pisang'},h:'Klik petak B1 dan D4 dalam makmal Koordinat.',ex:'B1 = mangga. D4 = anggur.'},
@@ -991,12 +993,12 @@ const Q = [
 {s:'8.1',k:'8.1.2',lv:'K',tp:'TP4',sc:'u8grid',so:{preset:'pasar',sel:'D4'},t:'fill',text:'Buah anggur berada di lajur yang sama dengan buah {0}. Buah nanas berada di baris yang sama dengan buah {1}.',q:'Fikir dan lengkapkan.',z:[[null,['a']],[null,['b']]],c:{a:'pisang',b:'anggur',x:'tembikai',y:'kelapa'},h:'Lajur yang sama = huruf yang sama. Baris yang sama = nombor yang sama.',ex:'Anggur D4 dan pisang D1 di lajur D. Nanas A4 dan anggur D4 di baris 4.'},
 {s:'8.1',k:'8.1.3',lv:'K',tp:'TP4',sc:'u8gerak',so:{start:'A1',target:'D3',moves:[['T',3],['U',2]]},t:'fill',text:'Ali mula di A1. Dia bergerak 3 petak ke kanan, kemudian 2 petak ke atas. Ali kini berada di {0}.',q:'Di manakah Ali sekarang?',z:[[null,['a']]],c:{a:'D3',x:'C3',y:'D2',w:'C2'},h:'Tekan 👣 dalam makmal Gerak Watak untuk melihat kucing bergerak.',ex:'A1 → 3 petak ke kanan → D1 → 2 petak ke atas → D3.'},
 {s:'8.1',k:'8.1.1',lv:'S',tp:'TP3',sc:'u8arah',so:{preset:'akuarium',ref:'B2',dir:'U',jarak:2},t:'fill',text:'{0} berada 2 petak ke utara ketam. Sotong berada 3 petak ke {1} udang.',q:'Lihat grid akuarium. Lengkapkan.',z:[[null,['a']],[null,['b']]],c:{a:'Kerang',b:'utara',x:'Penyu',y:'timur'},h:'Klik ketam, pilih utara dan jarak 2 petak.',ex:'Ketam B2 → 2 petak ke utara → B4 (kerang). Udang E2 → 3 petak ke utara → E5 (sotong).'},
+{s:'8.1',k:'8.1.3',lv:'S',tp:'TP4',sc:'u8grid',so:{preset:'akuarium',sel:'B4'},t:'fill',text:'Kerang berada di {0} dan ikan berada di {1}.',q:'Nyatakan kedudukan hidupan laut di dalam akuarium.',z:[[null,['a']],[null,['b']]],c:{a:'B4',b:'A5',x:'4B',y:'B2'},h:'Huruf lajur dahulu, kemudian nombor baris.',ex:'Kerang di lajur B, baris 4 = B4. Ikan di lajur A, baris 5 = A5.'},
+{s:'8.1',k:'8.1.2',lv:'S',tp:'TP4',sc:'u8grid',so:{preset:'akuarium',sel:'D3'},t:'fill',text:'Hidupan di lajur keempat, baris ketiga ialah {0}. Hidupan di lajur kelima, baris kelima ialah {1}.',q:'Lihat grid akuarium.',z:[[null,['a']],[null,['b']]],c:{a:'dolfin',b:'sotong',x:'penyu',y:'udang'},h:'Lajur keempat = D. Lajur kelima = E.',ex:'D3 = dolfin. E5 = sotong.'},
 /* ---------- 8.2 PENYELESAIAN MASALAH ---------- */
-{s:'8.2',k:'8.2.1',lv:'S',tp:'TP4',sc:'u8grid',so:{preset:'akuarium',sel:'B4'},t:'fill',text:'Kerang berada di {0} dan ikan berada di {1}.',q:'Nyatakan kedudukan hidupan laut di dalam akuarium.',z:[[null,['a']],[null,['b']]],c:{a:'B4',b:'A5',x:'4B',y:'B2'},h:'Huruf lajur dahulu, kemudian nombor baris.',ex:'Kerang di lajur B, baris 4 = B4. Ikan di lajur A, baris 5 = A5.'},
 {s:'8.2',k:'8.2.1',lv:'K',tp:'TP5',sc:'u8grid',so:{preset:'akuarium',sel:'E2'},t:'fill',text:'Huraikan kedudukan udang: udang berada di {0} petak mengufuk dan {1} petak mencancang dari titik P.',q:'Huraikan kedudukan udang.',z:[[null,['a']],[null,['b']]],c:{a:'5',b:'2',x:'4',y:'3'},h:'Udang di E2. E ialah huruf ke berapa?',ex:'E ialah lajur ke-5: 5 petak mengufuk. Baris 2: 2 petak mencancang.'},
 {s:'8.2',k:'8.2.1',lv:'K',tp:'TP5',sc:'u8arah',so:{preset:'akuarium',ref:'B2',dir:'T',jarak:3},t:'fill',text:'Hidupan yang berada 3 petak ke timur ketam ialah {0}. Hidupan yang berada 2 petak ke barat penyu ialah {1}.',q:'Gunakan arah mata angin.',z:[[null,['a']],[null,['b']]],c:{a:'udang',b:'kerang',x:'dolfin',y:'ikan'},h:'Timur = kanan, barat = kiri. Ubah jarak dalam makmal Arah & Kompas.',ex:'Ketam B2 → 3 petak ke timur → E2 (udang). Penyu D4 → 2 petak ke barat → B4 (kerang).'},
-{s:'8.2',k:'8.2.1',lv:'S',tp:'TP4',sc:'u8grid',so:{preset:'akuarium',sel:'D3'},t:'fill',text:'Hidupan di lajur keempat, baris ketiga ialah {0}. Hidupan di lajur kelima, baris kelima ialah {1}.',q:'Lihat grid akuarium.',z:[[null,['a']],[null,['b']]],c:{a:'dolfin',b:'sotong',x:'penyu',y:'udang'},h:'Lajur keempat = D. Lajur kelima = E.',ex:'D3 = dolfin. E5 = sotong.'},
-{s:'8.2',k:'8.2.1',lv:'K',tp:'TP6',sc:'u8grid',so:{preset:'akuarium',sel:'C1'},t:'bucket',q:'Tapak sulaiman berada di C1. Kelaskan hidupan mengikut jaraknya dari tapak sulaiman.',z:[['2 petak mengufuk, 4 petak mencancang',['a','b']],['1 petak mengufuk, 3 petak mencancang',['c','d']],['Jarak lain',['e','f']]],c:{a:'Ikan',b:'Sotong',c:'Kerang',d:'Penyu',e:'Udang',f:'Dolfin'},h:'Mula di C1. Kira petak ke kiri atau ke kanan, kemudian ke atas.',ex:'Ikan A5 dan sotong E5: 2 petak mengufuk, 4 petak mencancang. Kerang B4 dan penyu D4: 1 petak mengufuk, 3 petak mencancang. Udang E2 (2, 1) dan dolfin D3 (1, 2) berbeza.'},
+{s:'8.2',k:'8.2.1',lv:'K',tp:'TP6',sc:'u8grid',so:{preset:'akuarium',sel:'C1'},t:'bucket',q:'Tapak sulaiman berada di C1. Kelaskan hidupan mengikut bilangan petak dari tapak sulaiman.',z:[['2 petak mengufuk, 4 petak mencancang',['a','b']],['1 petak mengufuk, 3 petak mencancang',['c','d']],['Bilangan petak lain',['e','f']]],c:{a:'Ikan',b:'Sotong',c:'Kerang',d:'Penyu',e:'Udang',f:'Dolfin'},h:'Mula di C1. Kira petak ke kiri atau ke kanan, kemudian ke atas.',ex:'Ikan A5, sotong E5: 2 mengufuk, 4 mencancang. Kerang B4, penyu D4: 1 mengufuk, 3 mencancang. Udang E2 dan dolfin D3 mempunyai bilangan petak yang lain.'},
 {s:'8.2',k:'8.2.1',lv:'K',tp:'TP5',sc:'u8harta',so:{start:'A1',moves:[['T',2],['U',3],['B',1]]},t:'fill',text:'Peta harta: Mula di A1. Gerak 2 petak ke timur, 3 petak ke utara, kemudian 1 petak ke barat. Harta berada di {0}.',q:'Cari harta karun!',z:[[null,['a']]],c:{a:'B4',x:'C4',y:'B3',w:'D4'},h:'Ikut arahan satu demi satu. Tekan 👣 dalam makmal Cari Harta.',ex:'A1 → 2 ke timur → C1 → 3 ke utara → C4 → 1 ke barat → B4.'},
 {s:'8.2',k:'8.2.1',lv:'K',tp:'TP5',sc:'u8gerak',so:{start:'B1',target:'E2',moves:[['U',2],['T',3],['S',1]],kompas:true},t:'seq',q:'Kucing mula di B1. Ia bergerak 2 petak ke utara, 3 petak ke timur, kemudian 1 petak ke selatan. Susun kedudukan yang dilalui kucing.',z:[['Mula',['a']],['Selepas gerakan 1',['b']],['Selepas gerakan 2',['c']],['Selepas gerakan 3',['d']]],c:{a:'B1',b:'B3',c:'E3',d:'E2'},h:'Tekan 👣 dalam makmal Gerak Watak untuk melihat setiap gerakan.',ex:'B1 → 2 ke utara → B3 → 3 ke timur → E3 → 1 ke selatan → E2.'},
 /* ---------- GAYA UASA: KERTAS 1 ---------- */
@@ -1008,7 +1010,7 @@ const Q = [
 /* ---------- GAYA UASA: KERTAS 2 ---------- */
 {s:'UASA',p:'K2',k:'8.1.3',lv:'S',tp:'TP3',sc:'u8grid',so:{preset:'akuarium',sel:'D4'},t:'fill',text:'(a) Kedudukan penyu ialah {0}. (b) Hidupan di E5 ialah {1}. (c) Tapak sulaiman berada {2} petak ke kanan dari titik P.',q:'Jawab berdasarkan grid akuarium.',z:[[null,['a']],[null,['b']],[null,['c']]],c:{a:'D4',b:'sotong',c:'3',x:'ikan',y:'4D'},h:'Klik penyu, petak E5 dan tapak sulaiman dalam makmal.',ex:'(a) Penyu di D4. (b) E5 = sotong. (c) Tapak sulaiman di C1: 3 petak ke kanan.'},
 {s:'UASA',p:'K2',k:'8.2.1',lv:'K',tp:'TP5',sc:'u8gerak',so:{start:'A1',target:'D5',moves:[['T',3],['U',4]],kompas:true},t:'fill',text:'Kucing di A1 mahu ke bintang di D5. Langkah 1: gerak {0} petak ke timur, sampai di D1. Langkah 2: gerak {1} petak ke utara, sampai di {2}.',q:'Lengkapkan langkah pergerakan kucing.',z:[[null,['a']],[null,['b']],[null,['c']]],c:{a:'3',b:'4',c:'D5',x:'5',y:'D4'},h:'Dari A ke D ada berapa petak? Dari baris 1 ke baris 5?',ex:'A → D = 3 petak ke timur. Baris 1 → baris 5 = 4 petak ke utara. Kucing sampai di D5.'},
-{s:'UASA',p:'K2',k:'8.2.1',lv:'S',tp:'TP3',sc:'u8grid',so:{preset:'pasar',sel:'A4'},t:'match',q:'Semua bermula di titik P. Padankan arahan dengan buah yang ditemui.',z:[['1 petak ke kanan, 4 petak ke atas',['a']],['4 petak ke kanan, 1 petak ke atas',['b']],['5 petak ke kanan, 2 petak ke atas',['c']],['2 petak ke kanan, 1 petak ke atas',['d']]],c:{a:'Nanas',b:'Pisang',c:'Kelapa',d:'Mangga',x:'Anggur'},h:'Kira ke kanan dahulu, kemudian ke atas.',ex:'(1, 4) = A4 nanas. (4, 1) = D1 pisang. (5, 2) = E2 kelapa. (2, 1) = B1 mangga.'},
+{s:'UASA',p:'K2',k:'8.2.1',lv:'S',tp:'TP3',sc:'u8grid',so:{preset:'pasar',sel:'A4'},t:'match',q:'Semua bermula di titik P. Padankan arahan dengan buah yang ditemui.',z:[['1 petak ke kanan, 4 petak ke atas',['a']],['4 petak ke kanan, 1 petak ke atas',['b']],['5 petak ke kanan, 2 petak ke atas',['c']],['2 petak ke kanan, 1 petak ke atas',['d']]],c:{a:'Nanas',b:'Pisang',c:'Kelapa',d:'Mangga',x:'Anggur'},h:'Kira ke kanan dahulu, kemudian ke atas.',ex:'1 petak ke kanan, 4 petak ke atas = A4 nanas. 4 petak ke kanan, 1 petak ke atas = D1 pisang. 5 petak ke kanan, 2 petak ke atas = E2 kelapa. 2 petak ke kanan, 1 petak ke atas = B1 mangga.'},
 {s:'UASA',p:'K2',k:'8.2.1',lv:'K',tp:'TP5',sc:'u8harta',so:{start:'C1',moves:[['U',3],['B',2],['S',1]]},t:'fill',text:'Aiman mula di C1. Dia bergerak 3 petak ke utara ke {0}, kemudian 2 petak ke barat ke {1}, kemudian 1 petak ke selatan ke {2}.',q:'Tuliskan kedudukan Aiman selepas setiap gerakan.',z:[[null,['a']],[null,['b']],[null,['c']]],c:{a:'C4',b:'A4',c:'A3',x:'E4',y:'B3'},h:'Utara = atas, barat = kiri, selatan = bawah.',ex:'C1 → 3 ke utara → C4 → 2 ke barat → A4 → 1 ke selatan → A3.'},
 {s:'UASA',p:'K2',k:'8.2.1',lv:'K',tp:'TP4',sc:'u8grid',so:{preset:'kenderaan',sel:'C2'},t:'bucket',q:'Kereta berada di C2. Kelaskan kenderaan berikut.',z:[['Lajur yang sama dengan kereta',['a','b']],['Baris yang sama dengan kereta',['c','d','e']]],c:{a:'Skuter',b:'Perahu layar',c:'Motosikal',d:'Teksi',e:'Basikal'},h:'Lajur sama = huruf C. Baris sama = nombor 2.',ex:'Lajur C: skuter (C3), perahu layar (C1). Baris 2: motosikal (A2), teksi (B2), basikal (D2).'}
 ];
@@ -1031,11 +1033,11 @@ const META={
  1:{title:'Nombor hingga 10 000',bidang:'Nombor dan Operasi',pages:{pdf:[3,14],hlm:'1–12',jaw:[93,93]}},
  2:{title:'Tambah, Tolak, Darab dan Bahagi',bidang:'Nombor dan Operasi',pages:{pdf:[15,32],hlm:'13–30',jaw:[94,95]}},
  3:{title:'Pecahan, Perpuluhan dan Peratus',bidang:'Nombor dan Operasi',pages:{pdf:[35,44],hlm:'33–42',jaw:[95,96]}},
- 4:{title:'Wang',bidang:'Sukatan dan Geometri',pages:{pdf:[45,52],hlm:'43–50',jaw:[96,97]}},
+ 4:{title:'Wang',bidang:'Nombor dan Operasi',pages:{pdf:[45,52],hlm:'43–50',jaw:[96,97]}},
  5:{title:'Masa dan Waktu',bidang:'Sukatan dan Geometri',pages:{pdf:[56,63],hlm:'54–61',jaw:[97,98]}},
  6:{title:'Panjang, Jisim dan Isi Padu Cecair',bidang:'Sukatan dan Geometri',pages:{pdf:[64,71],hlm:'62–69',jaw:[98,99]}},
  7:{title:'Bentuk',bidang:'Sukatan dan Geometri',pages:{pdf:[74,78],hlm:'72–76',jaw:[99,99]}},
- 8:{title:'Kedudukan',bidang:'Sukatan dan Geometri',pages:{pdf:[79,82],hlm:'77–80',jaw:[99,100]}},
+ 8:{title:'Kedudukan',bidang:'Perkaitan dan Algebra',pages:{pdf:[79,82],hlm:'77–80',jaw:[99,100]}},
  9:{title:'Data',bidang:'Statistik dan Kebarangkalian',pages:{pdf:[83,89],hlm:'81–87',jaw:[100,100]}}
 };
 /* Ujian Progresif 1–4 dan Jawapan: dipaparkan sebagai pilihan tambahan dalam paparan modul sahaja. */
@@ -1071,7 +1073,7 @@ const sel=document.getElementById('chSel');
 const ONE=window.__SATU_UNIT; /* versi satu unit (unit/drag-drop-unitN.html) */
 Object.keys(META).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent='Unit '+k+': '+META[k].title;if(+k===ch)o.selected=true;if(!ONE&&!avail.includes(+k)){o.disabled=true;o.textContent+=' (belum tersedia)';}sel.appendChild(o);});
 sel.onchange=()=>{try{localStorage.setItem(LS,sel.value);}catch(e){}if(ONE){location.href='drag-drop-unit'+sel.value+'.html';return;}location.hash='unit'+sel.value;location.reload();};
-const sl=document.getElementById('slaidBtn');if(sl){sl.href='../slaid/'+'unit'+ch+'.html';sl.title='Buka slaid pengajaran Unit '+ch;}
+const sl=document.getElementById('slaidBtn');if(sl){sl.href='../slaid/'+'index.html#unit'+ch;sl.title='Buka slaid pengajaran Unit '+ch;}
 const fs=document.getElementById('fSub');fs.innerHTML='<option value="all">Semua subtopik</option>'+window.SUBS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')+'<option value="UASA">Gaya UASA</option>';
 const cnt={};Q.forEach(q=>cnt[q.tp]=(cnt[q.tp]||0)+1);
 const TPD=[['TP1','Mengetahui perkara asas'],['TP2','Menunjukkan kefahaman'],['TP3','Mengaplikasikan kefahaman untuk melaksanakan tugasan mudah'],['TP4','Mengaplikasikan pengetahuan dan kemahiran dalam situasi rutin yang mudah'],['TP5','Menyelesaikan masalah dalam situasi rutin yang kompleks'],['TP6','Menyelesaikan masalah bukan rutin secara kreatif']];
@@ -2097,8 +2099,8 @@ const navgrid=$('#navgrid');
 window.__META.groups.forEach(([lab,st,cnt])=>{
   const gl=document.createElement('div');gl.className='gl';gl.textContent=lab;navgrid.appendChild(gl);
   const row=document.createElement('div');row.className='navrow';
-  for(let i=st;i<st+cnt;i++){const b=document.createElement('button');b.className='nc'+(Q[i].lv==='K'?' k':'')+(Q[i].dso?' dso':'');b.textContent=i+1;b.dataset.i=i;
-    b.setAttribute('aria-label','Soalan '+(i+1)+(Q[i].lv==='K'?', KBAT':', sederhana')+(Q[i].dso?', DSO':''));if(Q[i].dso)b.title='Definisi secara operasi (DSO)';row.appendChild(b);}
+  for(let i=st;i<st+cnt;i++){const b=document.createElement('button');b.className='nc'+(Q[i].lv==='K'?' k':'')+(Q[i].dso?' dso':'')+(Q[i].pg?' pg':'');b.textContent=i+1;b.dataset.i=i;
+    b.setAttribute('aria-label','Soalan '+(i+1)+(Q[i].lv==='K'?', KBAT':', sederhana')+(Q[i].dso?', DSO':'')+(Q[i].pg?', pengayaan':''));if(Q[i].dso)b.title='Definisi secara operasi (DSO)';if(Q[i].pg)b.title='Pengayaan: melebihi DSKP Tahun 3';row.appendChild(b);}
   navgrid.appendChild(row);
 });
 navgrid.addEventListener('click',e=>{const b=e.target.closest('.nc');if(b)go(+b.dataset.i);});
@@ -2136,7 +2138,7 @@ function mkChip(i,id){
 function mkSlot(zi,cap,ph){const d=document.createElement('div');d.className='slot';d.dataset.z=zi;d.dataset.cap=cap;d.dataset.ph=ph||'Letak di sini';d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-label','Petak jawapan');return d;}
 function render(){
   const i=S.cur,q=Q[i];ensure(i);clearSel();
-  const tags=`<span class="qnum">Soalan ${i+1}</span><span class="tag">${q.k}</span><span class="tag ${q.lv==='K'?'kbat':''}">${q.lv==='K'?'KBAT':'Sederhana'}</span><span class="tag tp" title="Tahap Penguasaan (anggaran)">${q.tp}</span>${q.dso?'<span class="tag dso" title="Definisi secara operasi">DSO</span>':''}${q.p?`<span class="tag spm">Gaya UASA ${q.p==="K1"?"Kertas 1":"Kertas 2"}</span>`:''}`;
+  const tags=`<span class="qnum">Soalan ${i+1}</span><span class="tag">${q.k}</span><span class="tag ${q.lv==='K'?'kbat':''}">${q.lv==='K'?'KBAT':'Sederhana'}</span><span class="tag tp" title="Tahap Penguasaan (anggaran)">${q.tp}</span>${q.dso?'<span class="tag dso" title="Definisi secara operasi">DSO</span>':''}${q.pg?'<span class="tag pg" title="Soalan pengayaan: melebihi Standard Pembelajaran DSKP Tahun 3">Pengayaan</span>':''}${q.p?`<span class="tag spm">Gaya UASA ${q.p==="K1"?"Kertas 1":"Kertas 2"}</span>`:''}`;
   $('#qmeta').innerHTML=tags+`<button class="tosim" id="tosim" type="button">Simulasi: ${SCENE_NAMES[q.sc]}</button>`;
   $('#tosim').onclick=()=>{if(narrow())setView('makmal');else if(!S.simOn)toggleSim(true);window.SIM&&SIM.show(q.sc,q.so||{});};
   $('#qtext').textContent=q.q;
@@ -2345,7 +2347,7 @@ function showResults(allDone){
    ${(window.SUBS||[]).map(([v,l])=>`<div>${l}<b>${cnt(q=>q.s===v)} / ${tot(q=>q.s===v)}</b></div>`).join('')}
    <div>Gaya UASA<b>${cnt(q=>q.s==='UASA')} / ${tot(q=>q.s==='UASA')}</b></div>${['TP1','TP2','TP3','TP4','TP5','TP6'].filter(t=>tot(q=>q.tp===t)).map(t=>`<div>${t}<b>${cnt(q=>q.tp===t)} / ${tot(q=>q.tp===t)}</b></div>`).join('')}
    <div>Sederhana<b>${cnt(q=>q.lv==='S')} / ${tot(q=>q.lv==='S')}</b></div>
-   <div>KBAT<b>${cnt(q=>q.lv==='K')} / ${tot(q=>q.lv==='K')}</b></div>
+   <div>KBAT<b>${cnt(q=>q.lv==='K')} / ${tot(q=>q.lv==='K')}</b></div>${tot(q=>q.pg)?`<div>Pengayaan<b>${cnt(q=>q.pg)} / ${tot(q=>q.pg)}</b></div>`:''}
   </div>
   ${miss.length?`<div style="font-size:.9rem">Soalan yang perlu dibuat semula:</div><div class="mlist">${miss.map(i=>`<button data-go="${i}">${i+1}</button>`).join('')}</div>`:''}
   <div class="mact"><button class="btn" id="mRestart">Mula semula semua</button><button class="btn" id="mClose">Tutup</button>${miss.length?'<button class="btn primary" id="mFix">Buat semula yang salah</button>':''}</div>`;

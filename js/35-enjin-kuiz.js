@@ -36,8 +36,8 @@ const navgrid=$('#navgrid');
 window.__META.groups.forEach(([lab,st,cnt])=>{
   const gl=document.createElement('div');gl.className='gl';gl.textContent=lab;navgrid.appendChild(gl);
   const row=document.createElement('div');row.className='navrow';
-  for(let i=st;i<st+cnt;i++){const b=document.createElement('button');b.className='nc'+(Q[i].lv==='K'?' k':'')+(Q[i].dso?' dso':'');b.textContent=i+1;b.dataset.i=i;
-    b.setAttribute('aria-label','Soalan '+(i+1)+(Q[i].lv==='K'?', KBAT':', sederhana')+(Q[i].dso?', DSO':''));if(Q[i].dso)b.title='Definisi secara operasi (DSO)';row.appendChild(b);}
+  for(let i=st;i<st+cnt;i++){const b=document.createElement('button');b.className='nc'+(Q[i].lv==='K'?' k':'')+(Q[i].dso?' dso':'')+(Q[i].pg?' pg':'');b.textContent=i+1;b.dataset.i=i;
+    b.setAttribute('aria-label','Soalan '+(i+1)+(Q[i].lv==='K'?', KBAT':', sederhana')+(Q[i].dso?', DSO':'')+(Q[i].pg?', pengayaan':''));if(Q[i].dso)b.title='Definisi secara operasi (DSO)';if(Q[i].pg)b.title='Pengayaan: melebihi DSKP Tahun 3';row.appendChild(b);}
   navgrid.appendChild(row);
 });
 navgrid.addEventListener('click',e=>{const b=e.target.closest('.nc');if(b)go(+b.dataset.i);});
@@ -75,7 +75,7 @@ function mkChip(i,id){
 function mkSlot(zi,cap,ph){const d=document.createElement('div');d.className='slot';d.dataset.z=zi;d.dataset.cap=cap;d.dataset.ph=ph||'Letak di sini';d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-label','Petak jawapan');return d;}
 function render(){
   const i=S.cur,q=Q[i];ensure(i);clearSel();
-  const tags=`<span class="qnum">Soalan ${i+1}</span><span class="tag">${q.k}</span><span class="tag ${q.lv==='K'?'kbat':''}">${q.lv==='K'?'KBAT':'Sederhana'}</span><span class="tag tp" title="Tahap Penguasaan (anggaran)">${q.tp}</span>${q.dso?'<span class="tag dso" title="Definisi secara operasi">DSO</span>':''}${q.p?`<span class="tag spm">Gaya UASA ${q.p==="K1"?"Kertas 1":"Kertas 2"}</span>`:''}`;
+  const tags=`<span class="qnum">Soalan ${i+1}</span><span class="tag">${q.k}</span><span class="tag ${q.lv==='K'?'kbat':''}">${q.lv==='K'?'KBAT':'Sederhana'}</span><span class="tag tp" title="Tahap Penguasaan (anggaran)">${q.tp}</span>${q.dso?'<span class="tag dso" title="Definisi secara operasi">DSO</span>':''}${q.pg?'<span class="tag pg" title="Soalan pengayaan: melebihi Standard Pembelajaran DSKP Tahun 3">Pengayaan</span>':''}${q.p?`<span class="tag spm">Gaya UASA ${q.p==="K1"?"Kertas 1":"Kertas 2"}</span>`:''}`;
   $('#qmeta').innerHTML=tags+`<button class="tosim" id="tosim" type="button">Simulasi: ${SCENE_NAMES[q.sc]}</button>`;
   $('#tosim').onclick=()=>{if(narrow())setView('makmal');else if(!S.simOn)toggleSim(true);window.SIM&&SIM.show(q.sc,q.so||{});};
   $('#qtext').textContent=q.q;
@@ -284,7 +284,7 @@ function showResults(allDone){
    ${(window.SUBS||[]).map(([v,l])=>`<div>${l}<b>${cnt(q=>q.s===v)} / ${tot(q=>q.s===v)}</b></div>`).join('')}
    <div>Gaya UASA<b>${cnt(q=>q.s==='UASA')} / ${tot(q=>q.s==='UASA')}</b></div>${['TP1','TP2','TP3','TP4','TP5','TP6'].filter(t=>tot(q=>q.tp===t)).map(t=>`<div>${t}<b>${cnt(q=>q.tp===t)} / ${tot(q=>q.tp===t)}</b></div>`).join('')}
    <div>Sederhana<b>${cnt(q=>q.lv==='S')} / ${tot(q=>q.lv==='S')}</b></div>
-   <div>KBAT<b>${cnt(q=>q.lv==='K')} / ${tot(q=>q.lv==='K')}</b></div>
+   <div>KBAT<b>${cnt(q=>q.lv==='K')} / ${tot(q=>q.lv==='K')}</b></div>${tot(q=>q.pg)?`<div>Pengayaan<b>${cnt(q=>q.pg)} / ${tot(q=>q.pg)}</b></div>`:''}
   </div>
   ${miss.length?`<div style="font-size:.9rem">Soalan yang perlu dibuat semula:</div><div class="mlist">${miss.map(i=>`<button data-go="${i}">${i+1}</button>`).join('')}</div>`:''}
   <div class="mact"><button class="btn" id="mRestart">Mula semula semua</button><button class="btn" id="mClose">Tutup</button>${miss.length?'<button class="btn primary" id="mFix">Buat semula yang salah</button>':''}</div>`;

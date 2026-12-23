@@ -2,6 +2,7 @@
 #   dist\matematik-t3.html            – kuiz + makmal semua unit
 #   unit\drag-drop-unitN.html         – satu unit sahaja (data + makmal unit itu)
 #   dist\slaid-unitN.html             – slaid setiap unit (satu fail)
+#   dist\slaid-unitN-NM[-ulangkaji].html – slaid + Pek Ulang Kaji setiap subtopik
 # Imej modul TIDAK dibenamkan; fail-fail ini merujuk ..\pdf\halaman\, jadi simpan dalam folder projek.
 # Guna:  powershell -ExecutionPolicy Bypass -File _alat\bina-dist.ps1
 $root = Split-Path -Parent $PSScriptRoot
@@ -33,7 +34,9 @@ for ($u = 1; $u -le 9; $u++) {
 $s = 0
 Get-ChildItem (Join-Path $root 'slaid') -Filter '*.html' | Where-Object { $_.Name -match '^(unit\d|sempoa)' } | ForEach-Object {
   $h = Inline ([IO.File]::ReadAllText($_.FullName, $enc)) 'slaid'
-  $h = $h.Replace('href="index.html"', 'href="../slaid/index.html"')
+  $h = $h.Replace('href="index.html"', 'href="../slaid/index.html"').Replace('href="index.html#', 'href="../slaid/index.html#')
+  # pautan antara dek subtopik: unit1-11.html -> slaid-unit1-11.html
+  $h = [regex]::Replace($h, 'href="(unit\d-\d\d(?:-ulangkaji)?\.html|sempoa\.html)"', 'href="slaid-$1"')
   [IO.File]::WriteAllText((Join-Path $root ('dist\slaid-' + $_.Name)), $h, $enc); $s++
 }
 # ---- Kuizlah: dist\langsung\index.html (murid: kuiz sahaja, TANPA modul / jawapan / makmal / slaid) + guru.html ----

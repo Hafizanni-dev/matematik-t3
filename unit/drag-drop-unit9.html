@@ -253,7 +253,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 /* ================= PENAMBAHBAIKAN REKA BENTUK v3 ================= */
 :root{
   --bg:#E9EDF3; --surface-2:#F4F6FA; --line:#CDD5E0;
-  --accent:#1F8A86; --accent-soft:#DDF2F0; --dso:#6B4FC8; --dso-soft:#ECE6FB;
+  --accent:#1F8A86; --accent-soft:#DDF2F0; --dso:#6B4FC8; --dso-soft:#ECE6FB; --pg:#B4531A; --pg-soft:#FDEBDD;
   --r:9px; --r-lg:14px;
   --shadow-1:0 1px 2px rgba(20,35,58,.06),0 2px 8px rgba(20,35,58,.05);
   --shadow-2:0 2px 4px rgba(20,35,58,.06),0 10px 28px rgba(20,35,58,.10);
@@ -261,12 +261,12 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){ --bg:#0B111A; --surface-2:#18243A; --line:#273650;
-  --accent:#56C7C0; --accent-soft:#12302E; --dso:#B39CFF; --dso-soft:#261E43;
+  --accent:#56C7C0; --accent-soft:#12302E; --dso:#B39CFF; --dso-soft:#261E43; --pg:#FFB27A; --pg-soft:#3A2414;
   --shadow-1:0 1px 2px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.25);
   --shadow-2:0 2px 6px rgba(0,0,0,.4),0 12px 30px rgba(0,0,0,.35); }
 }
 :root[data-theme="dark"]{ --bg:#0B111A; --surface-2:#18243A; --line:#273650;
-  --accent:#56C7C0; --accent-soft:#12302E; --dso:#B39CFF; --dso-soft:#261E43;
+  --accent:#56C7C0; --accent-soft:#12302E; --dso:#B39CFF; --dso-soft:#261E43; --pg:#FFB27A; --pg-soft:#3A2414;
   --shadow-1:0 1px 2px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.25);
   --shadow-2:0 2px 6px rgba(0,0,0,.4),0 12px 30px rgba(0,0,0,.35); }
 
@@ -318,6 +318,8 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .tag.kbat{background:var(--foil-soft)}
 .tag.spm{background:var(--ok-soft)}
 .tag.dso{border-color:var(--dso);color:var(--dso);background:var(--dso-soft);font-weight:700;letter-spacing:.03em}
+.tag.pg{border-color:var(--pg);color:var(--pg);background:var(--pg-soft);font-weight:700;letter-spacing:.03em}
+.nc.pg::after{content:"";position:absolute;top:3px;left:3px;width:6px;height:6px;border-radius:50%;background:var(--pg)}
 .tosim{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--ink);font-weight:600}
 .tosim:hover{border-color:var(--accent);transform:translateY(-1px)}
 .tosim::before{content:"▶ ";color:var(--accent);font-size:.7em}
@@ -1007,7 +1009,7 @@ const Q = [
 {s:'UASA',p:'K1',k:'9.1.1',lv:'S',tp:'TP2',sc:'u9gundal',so:{tema:'kuih',v:[22,15,12,9]},t:'fill',text:'Gundal '+G+' '+G+' '+G+' '+G+' || mewakili {0} biji karipap.',q:'Pilih jawapan yang betul.',z:[[null,['a']]],c:{a:'22',x:'20',y:'24',w:'42'},h:'4 kumpulan 5, tambah 2.',ex:'5 + 5 + 5 + 5 + 2 = 22.'},
 {s:'UASA',p:'K1',k:'9.2.1',lv:'S',tp:'TP2',sc:'u9pai',so:{tema:'kenderaan',v:[12,9,3,6],a:0,b:1,op:'-'},t:'fill',text:'Carta pai: Kereta 12, Bas 9, Basikal 3, Motosikal 6. Beza bilangan murid yang menaiki kereta dan bas ialah {0}.',q:'Pilih jawapan yang betul.',z:[[null,['a']]],c:{a:'3',x:'4',y:'6',w:'21'},h:'Beza = 12 − 9.',ex:'12 − 9 = 3.'},
 {s:'UASA',p:'K1',k:'9.2.1',lv:'K',tp:'TP4',sc:'u9pai',so:{tema:'warna',v:[5,6,3,10],semua:true},t:'fill',text:'Carta pai warna kegemaran murid: Merah 5, Oren 6, Hijau 3, Ungu 10. Pernyataan yang benar ialah: {0}',q:'Pilih pernyataan yang benar.',z:[[null,['a']]],c:{a:'Jumlah murid ialah 24',x:'Ungu paling sedikit digemari',y:'Beza merah dan hijau ialah 3',w:'Jumlah oren dan ungu ialah 15'},h:'Semak setiap pilihan dengan + atau −.',ex:'5 + 6 + 3 + 10 = 24 (benar). Ungu paling banyak. 5 − 3 = 2. 6 + 10 = 16.'},
-{s:'UASA',p:'K1',k:'9.3.1',lv:'S',tp:'TP3',sc:'u9palang',so:{tema:'sukan',v:[6,9,7,8],arah:'h'},t:'fill',text:'Carta palang: Bola sepak 6, Badminton 9, Sepak takraw 7, Bola keranjang 8. Permainan yang paling digemari ialah {0}.',q:'Pilih jawapan yang betul.',z:[[null,['a']]],c:{a:'badminton',x:'bola sepak',y:'bola keranjang',w:'sepak takraw'},h:'Palang paling panjang.',ex:'Badminton (9) mempunyai palang paling panjang.'},
+{s:'UASA',p:'K1',k:'9.3.1',lv:'S',tp:'TP3',sc:'u9palang',so:{tema:'sukan',v:[6,9,7,8],arah:'h'},t:'fill',text:'Carta palang: Bola sepak 6, Badminton 9, Sepak takraw 7, Bola keranjang 8. Jika data yang sama dilukis sebagai carta pai, bahagian yang paling besar ialah {0}.',q:'Pilih jawapan yang betul.',z:[[null,['a']]],c:{a:'badminton',x:'bola sepak',y:'bola keranjang',w:'sepak takraw'},h:'Palang paling panjang dalam carta palang menjadi bahagian paling besar dalam carta pai.',ex:'Badminton (9) mempunyai palang paling panjang, jadi bahagiannya paling besar dalam carta pai.'},
 {s:'UASA',p:'K1',k:'9.4.1',lv:'S',tp:'TP3',sc:'u9piktograf',so:{tema:'buah',s:[3,5,2,4],kunci:2},t:'fill',text:'Piktograf buah kegemaran: 🙂 mewakili 2 murid. Oren 3 simbol, Kiwi 5, Pisang 2, Tembikai 4. Bilangan murid yang menggemari kiwi ialah {0}.',q:'Pilih jawapan yang betul.',z:[[null,['a']]],c:{a:'10',x:'5',y:'7',w:'12'},h:'5 simbol × 2.',ex:'5 × 2 = 10 murid.'},
 /* ---------- GAYA UASA: KERTAS 2 ---------- */
 {s:'UASA',p:'K2',k:'9.1.1',lv:'S',tp:'TP3',sc:'u9gundal',so:{tema:'kuih',v:[22,15,12,9],gaya:'gundal'},t:'fill',text:'Lengkapkan jadual kuih yang dijual oleh Puan Minah. Karipap: '+G+' '+G+' '+G+' '+G+' || → {0} biji. Donut: 15 biji → gundal {1}. Seri muka: '+G+' '+G+' || → {2} biji.',q:'Lengkapkan jadual gundal.',z:[[null,['a']],[null,['b']],[null,['c']]],c:{a:'22',b:G+' '+G+' '+G,c:'12',x:'20',y:G+' '+G},h:'Setiap '+G+' = 5.',ex:'Karipap 5 × 4 + 2 = 22. Donut 15 = 3 kumpulan 5 → '+G+' '+G+' '+G+'. Seri muka 10 + 2 = 12.'},
@@ -1035,11 +1037,11 @@ const META={
  1:{title:'Nombor hingga 10 000',bidang:'Nombor dan Operasi',pages:{pdf:[3,14],hlm:'1–12',jaw:[93,93]}},
  2:{title:'Tambah, Tolak, Darab dan Bahagi',bidang:'Nombor dan Operasi',pages:{pdf:[15,32],hlm:'13–30',jaw:[94,95]}},
  3:{title:'Pecahan, Perpuluhan dan Peratus',bidang:'Nombor dan Operasi',pages:{pdf:[35,44],hlm:'33–42',jaw:[95,96]}},
- 4:{title:'Wang',bidang:'Sukatan dan Geometri',pages:{pdf:[45,52],hlm:'43–50',jaw:[96,97]}},
+ 4:{title:'Wang',bidang:'Nombor dan Operasi',pages:{pdf:[45,52],hlm:'43–50',jaw:[96,97]}},
  5:{title:'Masa dan Waktu',bidang:'Sukatan dan Geometri',pages:{pdf:[56,63],hlm:'54–61',jaw:[97,98]}},
  6:{title:'Panjang, Jisim dan Isi Padu Cecair',bidang:'Sukatan dan Geometri',pages:{pdf:[64,71],hlm:'62–69',jaw:[98,99]}},
  7:{title:'Bentuk',bidang:'Sukatan dan Geometri',pages:{pdf:[74,78],hlm:'72–76',jaw:[99,99]}},
- 8:{title:'Kedudukan',bidang:'Sukatan dan Geometri',pages:{pdf:[79,82],hlm:'77–80',jaw:[99,100]}},
+ 8:{title:'Kedudukan',bidang:'Perkaitan dan Algebra',pages:{pdf:[79,82],hlm:'77–80',jaw:[99,100]}},
  9:{title:'Data',bidang:'Statistik dan Kebarangkalian',pages:{pdf:[83,89],hlm:'81–87',jaw:[100,100]}}
 };
 /* Ujian Progresif 1–4 dan Jawapan: dipaparkan sebagai pilihan tambahan dalam paparan modul sahaja. */
@@ -1075,7 +1077,7 @@ const sel=document.getElementById('chSel');
 const ONE=window.__SATU_UNIT; /* versi satu unit (unit/drag-drop-unitN.html) */
 Object.keys(META).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent='Unit '+k+': '+META[k].title;if(+k===ch)o.selected=true;if(!ONE&&!avail.includes(+k)){o.disabled=true;o.textContent+=' (belum tersedia)';}sel.appendChild(o);});
 sel.onchange=()=>{try{localStorage.setItem(LS,sel.value);}catch(e){}if(ONE){location.href='drag-drop-unit'+sel.value+'.html';return;}location.hash='unit'+sel.value;location.reload();};
-const sl=document.getElementById('slaidBtn');if(sl){sl.href='../slaid/'+'unit'+ch+'.html';sl.title='Buka slaid pengajaran Unit '+ch;}
+const sl=document.getElementById('slaidBtn');if(sl){sl.href='../slaid/'+'index.html#unit'+ch;sl.title='Buka slaid pengajaran Unit '+ch;}
 const fs=document.getElementById('fSub');fs.innerHTML='<option value="all">Semua subtopik</option>'+window.SUBS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')+'<option value="UASA">Gaya UASA</option>';
 const cnt={};Q.forEach(q=>cnt[q.tp]=(cnt[q.tp]||0)+1);
 const TPD=[['TP1','Mengetahui perkara asas'],['TP2','Menunjukkan kefahaman'],['TP3','Mengaplikasikan kefahaman untuk melaksanakan tugasan mudah'],['TP4','Mengaplikasikan pengetahuan dan kemahiran dalam situasi rutin yang mudah'],['TP5','Menyelesaikan masalah dalam situasi rutin yang kompleks'],['TP6','Menyelesaikan masalah bukan rutin secara kreatif']];
@@ -2278,8 +2280,8 @@ const navgrid=$('#navgrid');
 window.__META.groups.forEach(([lab,st,cnt])=>{
   const gl=document.createElement('div');gl.className='gl';gl.textContent=lab;navgrid.appendChild(gl);
   const row=document.createElement('div');row.className='navrow';
-  for(let i=st;i<st+cnt;i++){const b=document.createElement('button');b.className='nc'+(Q[i].lv==='K'?' k':'')+(Q[i].dso?' dso':'');b.textContent=i+1;b.dataset.i=i;
-    b.setAttribute('aria-label','Soalan '+(i+1)+(Q[i].lv==='K'?', KBAT':', sederhana')+(Q[i].dso?', DSO':''));if(Q[i].dso)b.title='Definisi secara operasi (DSO)';row.appendChild(b);}
+  for(let i=st;i<st+cnt;i++){const b=document.createElement('button');b.className='nc'+(Q[i].lv==='K'?' k':'')+(Q[i].dso?' dso':'')+(Q[i].pg?' pg':'');b.textContent=i+1;b.dataset.i=i;
+    b.setAttribute('aria-label','Soalan '+(i+1)+(Q[i].lv==='K'?', KBAT':', sederhana')+(Q[i].dso?', DSO':'')+(Q[i].pg?', pengayaan':''));if(Q[i].dso)b.title='Definisi secara operasi (DSO)';if(Q[i].pg)b.title='Pengayaan: melebihi DSKP Tahun 3';row.appendChild(b);}
   navgrid.appendChild(row);
 });
 navgrid.addEventListener('click',e=>{const b=e.target.closest('.nc');if(b)go(+b.dataset.i);});
@@ -2317,7 +2319,7 @@ function mkChip(i,id){
 function mkSlot(zi,cap,ph){const d=document.createElement('div');d.className='slot';d.dataset.z=zi;d.dataset.cap=cap;d.dataset.ph=ph||'Letak di sini';d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-label','Petak jawapan');return d;}
 function render(){
   const i=S.cur,q=Q[i];ensure(i);clearSel();
-  const tags=`<span class="qnum">Soalan ${i+1}</span><span class="tag">${q.k}</span><span class="tag ${q.lv==='K'?'kbat':''}">${q.lv==='K'?'KBAT':'Sederhana'}</span><span class="tag tp" title="Tahap Penguasaan (anggaran)">${q.tp}</span>${q.dso?'<span class="tag dso" title="Definisi secara operasi">DSO</span>':''}${q.p?`<span class="tag spm">Gaya UASA ${q.p==="K1"?"Kertas 1":"Kertas 2"}</span>`:''}`;
+  const tags=`<span class="qnum">Soalan ${i+1}</span><span class="tag">${q.k}</span><span class="tag ${q.lv==='K'?'kbat':''}">${q.lv==='K'?'KBAT':'Sederhana'}</span><span class="tag tp" title="Tahap Penguasaan (anggaran)">${q.tp}</span>${q.dso?'<span class="tag dso" title="Definisi secara operasi">DSO</span>':''}${q.pg?'<span class="tag pg" title="Soalan pengayaan: melebihi Standard Pembelajaran DSKP Tahun 3">Pengayaan</span>':''}${q.p?`<span class="tag spm">Gaya UASA ${q.p==="K1"?"Kertas 1":"Kertas 2"}</span>`:''}`;
   $('#qmeta').innerHTML=tags+`<button class="tosim" id="tosim" type="button">Simulasi: ${SCENE_NAMES[q.sc]}</button>`;
   $('#tosim').onclick=()=>{if(narrow())setView('makmal');else if(!S.simOn)toggleSim(true);window.SIM&&SIM.show(q.sc,q.so||{});};
   $('#qtext').textContent=q.q;
@@ -2526,7 +2528,7 @@ function showResults(allDone){
    ${(window.SUBS||[]).map(([v,l])=>`<div>${l}<b>${cnt(q=>q.s===v)} / ${tot(q=>q.s===v)}</b></div>`).join('')}
    <div>Gaya UASA<b>${cnt(q=>q.s==='UASA')} / ${tot(q=>q.s==='UASA')}</b></div>${['TP1','TP2','TP3','TP4','TP5','TP6'].filter(t=>tot(q=>q.tp===t)).map(t=>`<div>${t}<b>${cnt(q=>q.tp===t)} / ${tot(q=>q.tp===t)}</b></div>`).join('')}
    <div>Sederhana<b>${cnt(q=>q.lv==='S')} / ${tot(q=>q.lv==='S')}</b></div>
-   <div>KBAT<b>${cnt(q=>q.lv==='K')} / ${tot(q=>q.lv==='K')}</b></div>
+   <div>KBAT<b>${cnt(q=>q.lv==='K')} / ${tot(q=>q.lv==='K')}</b></div>${tot(q=>q.pg)?`<div>Pengayaan<b>${cnt(q=>q.pg)} / ${tot(q=>q.pg)}</b></div>`:''}
   </div>
   ${miss.length?`<div style="font-size:.9rem">Soalan yang perlu dibuat semula:</div><div class="mlist">${miss.map(i=>`<button data-go="${i}">${i+1}</button>`).join('')}</div>`:''}
   <div class="mact"><button class="btn" id="mRestart">Mula semula semua</button><button class="btn" id="mClose">Tutup</button>${miss.length?'<button class="btn primary" id="mFix">Buat semula yang salah</button>':''}</div>`;

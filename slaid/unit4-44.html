@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slaid 4.4 Darab wang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/matematik.css">
+<link rel="stylesheet" href="slaid.css">
+<link rel="stylesheet" href="slaid-subtopik.css">
+<style>
+/* tambahan Unit 4 (wang kertas, syiling, bentuk lazim RM) */
+.wang{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+.wang svg{display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.18))}
+.wang .w{display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--display);font-weight:700;font-size:18px;color:var(--muted)}
+.big2,.card p.big2{font-family:var(--display);font-weight:700;font-size:30px;margin:4px 0}
+.sm2{font-size:20px}
+.ex{font-family:var(--display);font-weight:700;font-size:30px;margin:0 0 8px}
+.ex .ans{color:var(--leaf)}
+.kol2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+table.t td,table.t th{font-size:21px;padding:6px 14px}
+table.t.mw td:first-child{font-weight:700}
+.pill4{display:inline-block;font-family:var(--display);font-weight:700;border-radius:999px;padding:2px 14px;color:#fff;background:var(--water);font-size:20px}
+.jar{border:4px solid var(--c);border-radius:14px 14px 34px 34px;background:var(--cs);padding:10px 16px 16px;text-align:center}
+.jar h3{color:var(--c);margin:0 0 6px}
+.jar .it{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.jar .it span{display:inline-flex;flex-direction:column;align-items:center;font-size:44px;line-height:1.1;background:var(--slide);border:2px solid var(--line);border-radius:12px;padding:4px 10px}
+.jar .it span small{font-size:15px;font-family:var(--display);font-weight:600;color:var(--ink)}
+.jar.k{--c:var(--leaf);--cs:var(--leaf-soft)}.jar.h{--c:var(--violet);--cs:var(--violet-soft)}
+.slide .kira .mk-lz{font-size:40px}
+.slide .kira .mk-lz.sm{font-size:30px}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="deck" id="deck">
+
+<section class="slide title" data-title="Tajuk">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Matematik Tahun 3 · Unit 4</p>
+      <div class="big">4.4<br><span class="nm">Darab wang</span></div>
+      <p style="font-size:28px">Darab wang dengan satu digit, 10, 100 dan 1 000.</p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">🛒</div></div>
+  </div>
+</section>
+
+<section class="slide baru" data-title="Objektif">
+  <p class="kick">Hari ini kita belajar</p>
+  <h2>Saya boleh…</h2>
+  <div class="grid g3 ob3"><div class="card leaf"><h3>Satu digit</h3><p>Darab dalam bentuk lazim.</p></div><div class="card water"><h3>10, 100, 1 000</h3><p>Gerakkan titik ke kanan.</p></div><div class="card violet"><h3>Harga banyak barang</h3><p>Bilangan × harga sebuah.</p></div></div>
+</section>
+
+<section class="slide" data-title="Darab wang">
+  <p class="kick">4.4 Darab wang</p>
+  <h2>4 × RM1 825.35</h2>
+  <div class="row">
+    <div class="fig"><div data-lazim="*" data-a="1825.35" data-b="4" data-dp="2" data-pre="RM"></div></div>
+    <div class="txt">
+      <h3>Darab dengan 10, 100, 1 000</h3>
+      <table class="t">
+        <tbody>
+          <tr class="lk"><td>RM46.85 × 10</td><td><b>RM468.50</b></td></tr>
+          <tr class="lk"><td>RM3.40 × 100</td><td><b>RM340</b></td></tr>
+          <tr class="lk"><td>RM2.10 × 1 000</td><td><b>RM2 100</b></td></tr>
+        </tbody>
+      </table>
+      <p class="note">Digit beralih 1, 2 atau 3 tempat ke kiri.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide baru" data-title="Darab dalam bentuk lazim">
+  <p class="kick">4.4 Darab wang</p>
+  <h2>3 × RM248.65</h2>
+  <div data-lazim="*" data-a="248.65" data-b="3" data-dp="2" data-pre="RM"></div>
+</section>
+
+<section class="slide baru" data-title="Gerakkan titik">
+  <p class="kick">4.4 Darab wang</p>
+  <h2>Darab 10, 100 dan 1 000</h2>
+  <table class="t"><tr><th>Ayat</th><th>Titik bergerak</th><th>Jawapan</th></tr><tr class="lk"><td>RM3.45 × 10</td><td>1 tempat ke kanan</td><td><b>RM34.50</b></td></tr><tr class="lk"><td>RM3.45 × 100</td><td>2 tempat ke kanan</td><td><b>RM345</b></td></tr><tr class="lk"><td>RM3.45 × 1 000</td><td>3 tempat ke kanan</td><td><b>RM3 450</b></td></tr></table>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 1">
+  <p class="kick">Soalan modul · SP 4.4.1</p>
+  <h2 class="kc">Selesaikan.</h2>
+  <p class="ms">4 × RM1 825.35 = <span class="kt"><b class="lk">RM7 301.40</b></span></p><p class="ex lk">💡 5 × 4 = 20, tulis 0 kumpul 2; 3 × 4 + 2 = 14, tulis 4 kumpul 1; 5 × 4 + 1 = 21, tulis 1 kumpul 2; 2 × 4 + 2 = 10, tulis 0 kumpul 1; 8 × 4 + 1 = 33, tulis 3 kumpul 3; 1 × 4 + 3 = 7. Jawapan: RM7 301.40.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 2">
+  <p class="kick">Soalan modul · SP 4.4.1</p>
+  <h2 class="kc">Padankan.</h2>
+  <table class="t pd"><tr><td>RM46.85 × 10</td><td class="ar">→</td><td><b class="lk jw">RM468.50</b></td></tr><tr><td>RM3.40 × 100</td><td class="ar">→</td><td><b class="lk jw">RM340</b></td></tr><tr><td>RM5.25 × 1 000</td><td class="ar">→</td><td><b class="lk jw">RM5 250</b></td></tr><tr><td>8 × RM905</td><td class="ar">→</td><td><b class="lk jw">RM7 240</b></td></tr></table><p class="ex lk">💡 RM46.85 × 10 = RM468.50. RM3.40 × 100 = RM340. RM5.25 × 1 000 = RM5 250. RM905 × 8 = RM7 240.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 3">
+  <p class="kick">Soalan modul · SP 4.4.1</p>
+  <h2 class="kc">Selesaikan masalah.</h2>
+  <p class="ms">Harga sebuah basikal ialah RM739.90. Sekolah Aminah membeli 6 buah basikal untuk Kelab Kitar Semula.<br>Jumlah harga ialah <span class="kt"><b class="lk">RM4 439.40</b></span>.</p><p class="ex lk">💡 RM739.90 × 6 = RM4 439.40.</p>
+</section>
+
+<section class="slide title" data-title="Jom berlatih">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Syabas!</p>
+      <div class="big">Jom berlatih<br><span class="nm">4.4 Darab wang</span></div>
+      <p style="font-size:26px">Buka latihan, pilih subtopik <b>4.4</b>, kemudian seret jawapan. Main juga di Makmal Matematik.</p>
+      <p class="btn"><a class="cta" href="../index.html#unit4">✏️ Latihan Unit 4</a> <a class="cta b2" href="unit4-44-ulangkaji.html">🎯 Ulang Kaji 4.4</a></p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">🛒</div></div>
+  </div>
+</section>
+
+</div></div>
+<nav class="bar" aria-label="Kawalan slaid">
+  <button class="b" id="prev" aria-label="Slaid sebelum">‹</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button class="b" id="next" aria-label="Slaid seterusnya">›</button>
+  <button class="b stp" id="step" title="Tunjuk langkah seterusnya dalam slaid ini (→)">👣 Langkah</button>
+  <span class="ttl" id="ttl"></span>
+  <span class="prog" aria-hidden="true"><i id="prog"></i></span>
+  <button class="b hide-s" id="theme" title="Tukar tema">Tema</button>
+  <button class="b hide-s" id="print" title="Cetak atau simpan sebagai PDF">Cetak</button>
+  <button class="b" id="fs" title="Skrin penuh (F)" aria-label="Skrin penuh">⛶</button>
+  <a class="b hide-s" href="index.html#unit4" title="Senarai slaid semua subtopik">Semua slaid</a>
+  <a class="b" href="../index.html#unit4" title="Kembali ke latihan dan makmal">Latihan</a>
+</nav>
+<script>
+/* Unit 4: lukis wang kertas dan syiling [data-wang="100,50,0.5"] (nilai dalam RM), [data-saiz] = lebar wang kertas (px) */
+(function(){
+  const C={100:['#7B4FBF','#4F2D8A'],50:['#1E9C9C','#11696A'],20:['#F08A24','#B35E0B'],10:['#D9443B','#99251E'],5:['#3E9B4F','#22662F'],1:['#2F6FD0','#1C4A94'],
+    0.5:['#E7B53C','#A57A12'],0.2:['#E7B53C','#A57A12'],0.1:['#C9CED6','#7D8591'],0.05:['#C9CED6','#7D8591']};
+  document.querySelectorAll('[data-wang]').forEach(e=>{const sz=+e.dataset.saiz||140;let h='';
+    e.dataset.wang.split(',').map(Number).forEach(v=>{const [c,d]=C[v]||C[1];
+      if(v>=1){h+=`<div class="w"><svg viewBox="0 0 96 48" width="${sz}" height="${sz/2}" role="img" aria-label="RM${v}"><rect x="1" y="1" width="94" height="46" rx="5" fill="${c}" stroke="${d}" stroke-width="2"/><rect x="6" y="6" width="84" height="36" rx="3" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/><circle cx="70" cy="24" r="13" fill="#fff" fill-opacity=".28"/><path d="M64 30 q6 -14 12 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><text x="10" y="19" font-size="10" fill="#fff" font-family="Fredoka,sans-serif" font-weight="700">RM</text><text x="10" y="39" font-size="${v>=100?20:23}" fill="#fff" font-family="Fredoka,sans-serif" font-weight="700">${v}</text></svg><span>RM${v}</span></div>`;}
+      else{const s=Math.round(v*100),cs=sz*.55;h+=`<div class="w"><svg viewBox="0 0 48 48" width="${cs}" height="${cs}" role="img" aria-label="${s} sen"><circle cx="24" cy="24" r="22" fill="${c}" stroke="${d}" stroke-width="2.5"/><circle cx="24" cy="24" r="17" fill="none" stroke="${d}" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="2 2"/><text x="24" y="27" text-anchor="middle" font-size="16" fill="#3a2a00" font-family="Fredoka,sans-serif" font-weight="700">${s}</text><text x="24" y="37" text-anchor="middle" font-size="7.5" fill="#3a2a00" font-family="Fredoka,sans-serif" font-weight="700">sen</text></svg><span>${s} sen</span></div>`;}});
+    e.innerHTML=h;});
+})();
+</script>
+<script src="../js/21-teras-makmal.js"></script>
+<script src="slaid.js"></script>
+</body>
+</html>

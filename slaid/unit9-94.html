@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slaid 9.4 Penyelesaian masalah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/matematik.css">
+<link rel="stylesheet" href="slaid.css">
+<link rel="stylesheet" href="slaid-subtopik.css">
+<style>
+/* tambahan Unit 9 (gundal, piktograf, carta palang, carta pai dalam SVG) */
+.ch text{font-family:var(--display);fill:var(--ink)}
+.ch .gl{stroke:var(--line);stroke-width:1.5}
+.ch .ax{stroke:var(--ink);stroke-width:3}
+.ch .tn{font-size:18px;font-weight:600}.ch .nm{font-size:19px;font-weight:700}.ch .vl{font-size:22px;font-weight:700}.ch .at{font-size:16px;font-weight:600;fill:var(--muted)}
+.ch .br{stroke:var(--ink);stroke-width:1.5}
+.ch .sl{stroke:var(--slide);stroke-width:3}
+.ch .ld{stroke:var(--muted);stroke-width:1.6}
+.ch .dim{opacity:.3}
+.gd{display:inline-block;vertical-align:middle}
+.gd line{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.t td.gd2{min-width:150px}
+.t.k td,.t.k th{padding:6px 14px;font-size:20px}
+.pk{border-collapse:collapse;background:var(--panel);font-family:var(--display)}
+.pk th,.pk td{border:2px solid var(--line);padding:4px 12px;font-size:19px;vertical-align:middle}
+.pk th{text-align:left;white-space:nowrap}
+.pk td{font-size:24px;letter-spacing:2px;min-width:200px;line-height:1.2}
+.pk tr.hl th,.pk tr.hl td{background:var(--sun-soft)}
+.pkk{font-family:var(--display);font-weight:700;font-size:18px;margin-top:6px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.big2{font-family:var(--display);font-weight:700;font-size:30px;margin:4px 0}
+.box9{display:grid;grid-template-columns:repeat(6,64px);gap:8px;padding:12px;border:4px solid var(--water);border-radius:18px;background:var(--panel);width:fit-content}
+.box9 span{font-size:40px;text-align:center;line-height:60px}
+.sorted{display:flex;gap:14px;flex-wrap:wrap}
+.sorted div{background:var(--panel);border:3px solid var(--line);border-radius:16px;padding:8px 14px;font-size:34px;min-width:150px}
+.sorted b{display:block;font-size:18px;font-family:var(--display)}
+.peta{display:flex;align-items:flex-end;gap:10px;font-family:var(--display);font-weight:700;font-size:19px;text-align:center}
+.peta>div{border-bottom:4px solid var(--violet);padding:0 8px 4px;min-width:96px}
+.peta>div i{display:block;font-style:normal;font-size:24px;color:var(--violet);border:3px solid var(--violet);border-radius:12px;margin-top:6px;padding:2px 0}
+.peta small{color:var(--muted);font-size:14px;align-self:center}
+.ql{display:grid;gap:10px}
+.ql p{margin:0}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="deck" id="deck">
+
+<section class="slide title" data-title="Tajuk">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Matematik Tahun 3 · Unit 9</p>
+      <div class="big">9.4<br><span class="nm">Penyelesaian masalah</span></div>
+      <p style="font-size:28px">Selesaikan masalah harian tentang data.</p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">🧩</div></div>
+  </div>
+</section>
+
+<section class="slide baru" data-title="Objektif">
+  <p class="kick">Hari ini kita belajar</p>
+  <h2>Saya boleh…</h2>
+  <div class="grid g3 ob3"><div class="card leaf"><h3>Baca rajah</h3><p>Cari data yang diperlukan.</p></div><div class="card water"><h3>Pilih operasi</h3><p>Jumlah: tambah. Beza: tolak.</p></div><div class="card violet"><h3>Cari yang hilang</h3><p>Jumlah − data yang diketahui</p></div></div>
+</section>
+
+<section class="slide" data-title="Selesaikan masalah">
+  <p class="kick">9.4 Penyelesaian masalah</p>
+  <h2>Burung kertas Alia</h2>
+  <div class="row" style="align-items:flex-start">
+    <div class="txt" style="flex:1">
+      <p>Alia melipat burung kertas: kuning <b>6</b>, hijau <b>9</b>, jingga <b>5</b>, merah <b>4</b>. Dia mahu <b>30 ekor</b> semuanya. Berapa ekor lagi perlu dilipat?</p>
+      <ol class="steps">
+        <li class="lk"><span><b>Faham:</b> cari jumlah sekarang, kemudian baki untuk sampai 30.</span></li>
+        <li class="lk"><span><b>Rancang:</b> tambah semua, kemudian tolak daripada 30.</span></li>
+        <li class="lk"><span><b>Kira:</b> 6 + 9 + 5 + 4 = 24. &nbsp;30 − 24 = <b>6 ekor lagi</b>.</span></li>
+        <li class="lk"><span><b>Semak:</b> 24 + 6 = 30 ✓</span></li>
+      </ol>
+    </div>
+    <div class="fig"><div data-palang='{"n":["Kuning","Hijau","Jingga","Merah"],"v":[6,9,5,4],"ax":"Bilangan burung","w":440,"arah":"v"}'></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Main dan belajar">
+  <p class="kick">Main dan belajar · KBAT</p>
+  <h2>Kek atau biskut?</h2>
+  <div class="row">
+    <div class="fig"><div data-pai='{"n":["Kek","Roti","Sandwic","Biskut"],"v":[2,3,4,1],"hide":[0,3],"w":420}'></div></div>
+    <div class="txt" style="flex:1">
+      <p>10 orang murid memilih makanan minum petang. <b>Kek</b> lebih digemari daripada <b>biskut</b>.</p>
+      <p class="lk">Kek + biskut = 10 − 3 − 4 = <b>3 orang</b></p>
+      <p class="lk">3 = 2 + 1, dan kek lebih ramai → kek <b>2</b>, biskut <b>1</b></p>
+      <p class="lk">Beza sandwic dan biskut: 4 − 1 = <b>3 orang</b></p>
+      <p class="lk">Tertib: Sandwic → Roti → Kek → Biskut</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Siapa juara?">
+  <p class="kick">9.4 Penyelesaian masalah · KBAT</p>
+  <h2>Pertandingan memasang set lego</h2>
+  <div class="row">
+    <div class="fig"><div data-palang='{"n":["?","?","?"],"v":[5,3,8],"ax":"Masa (minit)","w":560}'></div></div>
+    <div class="txt" style="flex:1">
+      <p>Masa Gopal <b>kurang</b> daripada Haikal tetapi <b>lebih</b> daripada Kelvin.</p>
+      <p class="lk">Susun masa: 3 &lt; 5 &lt; 8</p>
+      <p class="lk">Kelvin <b>3 minit</b> · Gopal <b>5 minit</b> · Haikal <b>8 minit</b></p>
+      <p class="lk">Juara = masa <b>paling singkat</b> → <b>Kelvin</b> 🏆</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 1">
+  <p class="kick">Soalan modul · SP 9.4.1</p>
+  <h2 class="kc">Selesaikan masalah.</h2>
+  <p class="ms">Piktograf burung kertas yang dilipat oleh Alia (1 🕊️ = 1 ekor): Kuning 6, Hijau 9, Jingga 5, Merah 4.<br>Beza bilangan burung kertas hijau dan merah ialah <span class="kt"><b class="lk">5</b></span> ekor.<br>Jumlah burung kertas ialah <span class="kt"><b class="lk">24</b></span> ekor.</p><p class="ex lk">💡 9 − 4 = 5 ekor. 6 + 9 + 5 + 4 = 24 ekor.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 2">
+  <p class="kick">Soalan modul · SP 9.4.1</p>
+  <h2 class="kc">Analisis carta pai (KBAT).</h2>
+  <p class="ms">Carta pai makanan minum petang kegemaran 10 orang murid: Roti 3, Sandwic 4. Bahagian kek dan biskut tidak bertulis. Murid yang suka kek lebih ramai daripada biskut. Kek: <span class="kt"><b class="lk">2</b></span> orang. Biskut: <span class="kt"><b class="lk">1</b></span> orang.<br>Beza sandwic dan biskut: <span class="kt"><b class="lk">3</b></span> orang.</p><p class="ex lk">💡 10 − 3 − 4 = 3 orang untuk kek dan biskut. Kek lebih ramai: kek 2, biskut 1. Sandwic − biskut = 4 − 1 = 3 orang.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 3">
+  <p class="kick">Soalan modul · SP 9.4.1</p>
+  <h2 class="kc">Analisis maklumat (KBAT).</h2>
+  <p class="ms">Carta palang menunjukkan masa tiga peserta memasang set lego: 5 minit, 3 minit dan 8 minit. Masa Gopal kurang daripada Haikal tetapi lebih daripada Kelvin. Masa Haikal ialah <span class="kt"><b class="lk">8</b></span> minit. Juara (paling cepat) ialah <span class="kt"><b class="lk">Kelvin</b></span>.</p><p class="ex lk">💡 Susun masa: 3 < 5 < 8. Kelvin 3 minit, Gopal 5 minit, Haikal 8 minit. Juara ialah Kelvin (masa paling singkat).</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 4">
+  <p class="kick">Soalan modul · SP 9.4.1</p>
+  <h2 class="kc">Selesaikan masalah daripada carta palang.</h2>
+  <p class="ms">Carta palang permainan kegemaran: Bola sepak 6, Badminton 9, Sepak takraw 7, Bola keranjang 8. Bilangan murid lagi yang perlu memilih bola sepak supaya sama dengan badminton ialah <span class="kt"><b class="lk">3</b></span>.<br>Jumlah murid ialah <span class="kt"><b class="lk">30</b></span>.</p><p class="ex lk">💡 9 − 6 = 3 orang lagi. 6 + 9 + 7 + 8 = 30 orang.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 5">
+  <p class="kick">Soalan modul · SP 9.4.1</p>
+  <h2 class="kc">Cari nilai yang hilang.</h2>
+  <p class="ms">Jumlah bola di dalam stor ialah 48 biji. Carta pai: bola sepak 20, bola jaring 6, bola keranjang 12, bola tampar tidak ditulis. 20 + 6 + 12 = <span class="kt"><b class="lk">38</b></span>. Bilangan bola tampar = 48 − 38 = <span class="kt"><b class="lk">10</b></span> biji.</p><p class="ex lk">💡 20 + 6 + 12 = 38. 48 − 38 = 10 biji bola tampar.</p>
+</section>
+
+<section class="slide" data-title="Kuiz pantas">
+  <p class="kick">Uji minda</p>
+  <h2>Klik soalan untuk melihat jawapan</h2>
+  <div class="grid g2" style="gap:12px">
+    <div class="qz">
+      <details><summary><span data-gundal="17"></span> = ?</summary><p>17</p></details>
+      <details><summary>Tulis 11 dengan gundal</summary><p><span data-gundal="11"></span></p></details>
+      <details><summary>Bahagian paling besar dalam carta pai bermaksud …</summary><p>data paling banyak</p></details>
+    </div>
+    <div class="qz">
+      <details><summary>1 simbol = 5 murid. 4 simbol = ?</summary><p>20 murid</p></details>
+      <details><summary>Carta pai: kereta 12, bas 9. Beza?</summary><p>12 − 9 = 3</p></details>
+      <details><summary>Jumlah 48 biji: 20, 6, 12 dan ? </summary><p>48 − 20 − 6 − 12 = 10</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Rumusan">
+  <p class="kick">Rumusan</p>
+  <h2>Apa yang kita tahu?</h2>
+  <div class="grid g2" style="gap:18px">
+    <div class="card leaf"><h3>📋 Jadual &amp; gundal</h3><p>Kumpul → kelaskan → gundal / tanda → bilangan. <span data-gundal="5"></span> = 5.</p></div>
+    <div class="card water"><h3>🥧 Carta pai</h3><p>Bahagian besar = banyak, bahagian kecil = sedikit. Jumlah: tambah semua.</p></div>
+    <div class="card violet"><h3>📊 Piktograf &amp; carta palang</h3><p>Baca kunci piktograf. Panjang palang = bilangan. Ketiga-tiga rajah boleh tunjuk data sama.</p></div>
+    <div class="card soil"><h3>➕➖ Selesaikan masalah</h3><p>Jumlah = tambah. Beza / lebih / kurang = tolak (besar − kecil).</p></div>
+  </div>
+</section>
+
+<section class="slide title" data-title="Jom berlatih">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Syabas!</p>
+      <div class="big">Jom berlatih<br><span class="nm">9.4 Penyelesaian masalah</span></div>
+      <p style="font-size:26px">Buka latihan, pilih subtopik <b>9.4</b>, kemudian seret jawapan. Main juga di Makmal Matematik.</p>
+      <p class="btn"><a class="cta" href="../index.html#unit9">✏️ Latihan Unit 9</a> <a class="cta b2" href="unit9-94-ulangkaji.html">🎯 Ulang Kaji 9.4</a></p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">🧩</div></div>
+  </div>
+</section>
+
+</div></div>
+<nav class="bar" aria-label="Kawalan slaid">
+  <button class="b" id="prev" aria-label="Slaid sebelum">‹</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button class="b" id="next" aria-label="Slaid seterusnya">›</button>
+  <button class="b stp" id="step" title="Tunjuk langkah seterusnya dalam slaid ini (→)">👣 Langkah</button>
+  <span class="ttl" id="ttl"></span>
+  <span class="prog" aria-hidden="true"><i id="prog"></i></span>
+  <button class="b hide-s" id="theme" title="Tukar tema">Tema</button>
+  <button class="b hide-s" id="print" title="Cetak atau simpan sebagai PDF">Cetak</button>
+  <button class="b" id="fs" title="Skrin penuh (F)" aria-label="Skrin penuh">⛶</button>
+  <a class="b hide-s" href="index.html#unit9" title="Senarai slaid semua subtopik">Semua slaid</a>
+  <a class="b" href="../index.html#unit9" title="Kembali ke latihan dan makmal">Latihan</a>
+</nav>
+<script>
+/* Unit 9: lukis gundal [data-gundal="n"], piktograf [data-pikto], carta palang [data-palang] dan carta pai [data-pai] (JSON) */
+(function(){
+  const NS='http://www.w3.org/2000/svg',COL=['water','soil','leaf','violet','berry'];
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  function gundal(n){const g5=Math.floor(n/5),r=n%5,H=30,W=Math.max(12,g5*46+r*9+6);let s=`<svg class="gd" xmlns="${NS}" viewBox="0 0 ${W} ${H}" width="${(W*1.25).toFixed(0)}" height="${H*1.25}" role="img" aria-label="Gundal ${n}">`;
+    const L=(a,b,c,d)=>s+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
+    for(let g=0;g<g5;g++){const x=6+g*46;for(let i=0;i<4;i++)L(x+i*8,4,x+i*8,26);L(x-4,22,x+28,8);}
+    for(let i=0;i<r;i++){const x=6+g5*46+i*8;L(x,4,x,26);}return s+'</svg>';}
+  document.querySelectorAll('[data-gundal]').forEach(e=>e.innerHTML=gundal(+e.dataset.gundal));
+  document.querySelectorAll('[data-pikto]').forEach(e=>{const o=JSON.parse(e.dataset.pikto);let h='<table class="pk">';
+    o.n.forEach((nm,i)=>{h+=`<tr><th><span class="dot" style="background:var(--${COL[i%5]})"></span>${esc(nm)}</th><td${o.small?' style="font-size:20px;min-width:0"':''}>${o.sym.repeat(o.v[i])}</td></tr>`;});
+    e.innerHTML=h+`</table><div class="pkk">${o.sym} mewakili ${o.k} ${esc(o.u)}</div>`;});
+  function scale(mx){if(mx<=12)return [Math.max(8,mx),1];if(mx<=24)return [Math.ceil(mx/2)*2,2];if(mx<=60)return [Math.ceil(mx/5)*5,5];return [Math.ceil(mx/10)*10,10];}
+  document.querySelectorAll('[data-palang]').forEach(e=>{const o=JSON.parse(e.dataset.palang),n=o.n.length,[top,st]=scale(Math.max(...o.v));let s;
+    if(o.arah==='v'){const LW=56,CW=110,PH=260,T=16,W=LW+n*CW+24,H=T+PH+80,Y=v=>T+PH-v/top*PH;
+      s=`<svg class="ch" xmlns="${NS}" viewBox="0 0 ${W} ${H}" width="${o.w}" role="img" aria-label="Carta palang">`;
+      for(let v=0;v<=top;v+=st)s+=`<line class="gl" x1="${LW}" y1="${Y(v)}" x2="${LW+n*CW}" y2="${Y(v)}"/><text class="tn" x="${LW-10}" y="${Y(v)+6}" text-anchor="end">${v}</text>`;
+      o.n.forEach((nm,i)=>{const x=LW+i*CW+22,w=CW-44,v=o.v[i];s+=`<rect class="br" x="${x}" y="${Y(v)}" width="${w}" height="${T+PH-Y(v)}" rx="3" fill="var(--${COL[i%5]})"/><text class="vl" x="${x+w/2}" y="${Y(v)-8}" text-anchor="middle">${v}</text><text class="nm" x="${x+w/2}" y="${T+PH+26}" text-anchor="middle">${esc(nm)}</text>`;});
+      s+=`<line class="ax" x1="${LW}" y1="${T+PH}" x2="${LW+n*CW+12}" y2="${T+PH}"/><line class="ax" x1="${LW}" y1="${T+PH}" x2="${LW}" y2="${T-6}"/><text class="at" x="${LW+n*CW/2}" y="${H-10}" text-anchor="middle">${esc(o.ax)}</text></svg>`;}
+    else{const LW=Math.max(...o.n.map(x=>x.length))*10.5+24,PW=Math.max(260,o.w*1.15-LW-40),RH=46,T=8,W=LW+PW+40,H=T+n*RH+62,X=v=>LW+v/top*PW;
+      s=`<svg class="ch" xmlns="${NS}" viewBox="0 0 ${W} ${H}" width="${o.w}" role="img" aria-label="Carta palang">`;
+      for(let v=0;v<=top;v+=st)s+=`<line class="gl" x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${T+n*RH}"/><text class="tn" x="${X(v)}" y="${T+n*RH+24}" text-anchor="middle">${v}</text>`;
+      o.n.forEach((nm,i)=>{const y=T+i*RH+8,h=RH-16,v=o.v[i];s+=`<text class="nm" x="${LW-10}" y="${y+h/2+7}" text-anchor="end">${esc(nm)}</text><rect class="br" x="${LW}" y="${y}" width="${X(v)-LW}" height="${h}" rx="3" fill="var(--${COL[i%5]})"/>`;});
+      s+=`<line class="ax" x1="${LW}" y1="${T-4}" x2="${LW}" y2="${T+n*RH}"/><line class="ax" x1="${LW}" y1="${T+n*RH}" x2="${X(top)+18}" y2="${T+n*RH}"/><text class="at" x="${LW+PW/2}" y="${H-8}" text-anchor="middle">${esc(o.ax)}</text></svg>`;}
+    e.innerHTML=s;});
+  document.querySelectorAll('[data-pai]').forEach(e=>{const o=JSON.parse(e.dataset.pai),R=118,tot=o.v.reduce((a,b)=>a+b,0),hide=[].concat(o.hide==null?[]:o.hide);
+    const P=(a,r)=>[(Math.cos(a)*r).toFixed(1),(Math.sin(a)*r).toFixed(1)];let a0=-Math.PI/2,s=`<svg class="ch" xmlns="${NS}" viewBox="-250 -150 500 300" width="${o.w}" role="img" aria-label="Carta pai">`,lab='',lastA=-9,lastR=0;
+    o.v.forEach((v,i)=>{if(!v)return;const sw=v/tot*Math.PI*2,a1=a0+sw,am=a0+sw/2,[x0,y0]=P(a0,R),[x1,y1]=P(a1,R),vt=hide.includes(i)?'?':v,nm=o.n[i];
+      s+=`<path class="sl" d="M0 0 L${x0} ${y0} A${R} ${R} 0 ${sw>Math.PI?1:0} 1 ${x1} ${y1}Z" fill="var(--${COL[i%5]}-soft)"/>`;
+      if(sw>=0.6&&sw*R*.6>=nm.length*9.6*.8){const [x,y]=P(am,R*.6);lab+=`<text class="nm" x="${x}" y="${+y-3}" text-anchor="middle">${esc(nm)}</text><text class="vl" x="${x}" y="${+y+19}" text-anchor="middle">${vt}</text>`;}
+      else{let rr=R+30;if(am-lastA<0.5)rr=lastR+24;lastA=am;lastR=rr;const [a,b]=P(am,R*.88),[c,d]=P(am,rr-12),[x,y]=P(am,rr),cs=Math.cos(am),an=cs>0.25?'start':cs<-0.25?'end':'middle';
+        lab+=`<line class="ld" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/><text class="nm" x="${x}" y="${+y-2}" text-anchor="${an}">${esc(nm)}</text><text class="vl" x="${x}" y="${+y+19}" text-anchor="${an}">${vt}</text>`;}
+      a0=a1;});
+    e.innerHTML=s+`<circle r="${R}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>${lab}</svg>`;});
+})();
+</script>
+<script src="../js/21-teras-makmal.js"></script>
+<script src="slaid.js"></script>
+</body>
+</html>

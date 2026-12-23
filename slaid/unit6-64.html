@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slaid 6.4 Penyelesaian masalah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/matematik.css">
+<link rel="stylesheet" href="slaid.css">
+<link rel="stylesheet" href="slaid-subtopik.css">
+<style>
+/* tambahan Unit 6 (pita ukur, penimbang, jag, bentuk lazim berunit) */
+.kol{border-collapse:collapse;font-family:var(--display);font-weight:700;font-size:34px}
+.kol th{font-size:17px;color:#fff;padding:3px 12px;border-radius:8px 8px 0 0}
+.kol th.b{background:var(--water)}.kol th.k{background:var(--soil)}
+.kol td{padding:2px 14px;text-align:center;min-width:70px}
+.kol td.op{color:var(--leaf);min-width:30px}.kol td.op.sub{color:var(--berry)}.kol td.op.mul{color:var(--water)}
+.kol tr.ul td:nth-child(2),.kol tr.ul td:nth-child(3){border-bottom:3px solid var(--ink)}
+.kol tr.dl td:nth-child(2),.kol tr.dl td:nth-child(3){border-bottom:6px double var(--ink);color:var(--water)}
+.kol td.nt{font-family:var(--body);font-weight:400;font-size:19px;text-align:left;color:var(--muted);min-width:0}
+.kol td.nt b{color:var(--ink)}
+.kol td.x{text-decoration:line-through;text-decoration-color:var(--berry);color:var(--muted)}
+.kol .sm{font-size:22px;color:var(--berry)}
+.kol.s{font-size:28px}.kol.s td{padding:1px 10px;min-width:56px}
+.big2,.card p.big2{font-family:var(--display);font-weight:700;font-size:30px;margin:4px 0}
+.rel{font-family:var(--display);font-weight:700;text-align:center}
+.rel .u{font-size:40px}
+.rel .ar{display:flex;justify-content:center;gap:18px;font-size:20px}
+.rel .ar span{padding:2px 12px;border-radius:999px;color:#fff}
+.zero{color:var(--berry);text-decoration:underline wavy}
+.fig svg text{font-family:var(--display);font-weight:700}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="deck" id="deck">
+
+<section class="slide title" data-title="Tajuk">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Matematik Tahun 3 · Unit 6</p>
+      <div class="big">6.4<br><span class="nm">Penyelesaian masalah</span></div>
+      <p style="font-size:28px">Reka cerita dan selesaikan masalah ukuran.</p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">🧩</div></div>
+  </div>
+</section>
+
+<section class="slide baru" data-title="Objektif">
+  <p class="kick">Hari ini kita belajar</p>
+  <h2>Saya boleh…</h2>
+  <div class="grid g3 ob3"><div class="card leaf"><h3>Reka cerita</h3><p>Guna unit yang sesuai dalam cerita.</p></div><div class="card water"><h3>Samakan unit</h3><p>Tukar unit sebelum mengira.</p></div><div class="card violet"><h3>Semak</h3><p>Adakah ukuran itu munasabah?</p></div></div>
+</section>
+
+<section class="slide" data-title="Reka cerita">
+  <p class="kick">6.4 Mereka cerita</p>
+  <h2>Ayat matematik → cerita</h2>
+  <div class="eq" style="font-size:34px;justify-content:center">3 <span class="op mul">×</span> 1 ℓ 750 mℓ = 5 ℓ 250 mℓ</div>
+  <div class="row" style="margin-top:10px">
+    <div class="txt">
+      <ul>
+        <li class="lk">Nombor satu digit <b>3</b> → bilangan barang (3 botol).</li>
+        <li class="lk"><b>1 ℓ 750 mℓ</b> → isi padu setiap botol.</li>
+        <li class="lk">Cerita: <i>Setiap botol jus oren berisi 1 ℓ 750 mℓ. Ibu membeli 3 botol. Jumlah isi padu jus oren ialah <b>5 ℓ 250 mℓ</b>.</i></li>
+        <li class="lk">Cuba reka cerita sendiri: <b>86 kg + 135 kg = 221 kg</b> 🐟</li>
+      </ul>
+    </div>
+    <div class="fig" style="font-size:90px">🧃🧃🧃</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Selesaikan masalah">
+  <p class="kick">6.4 Penyelesaian masalah</p>
+  <h2>Tali Pak Ali <span class="pg">Pengayaan</span></h2>
+  <p>Pak Ali ada seutas tali sepanjang <b>6 m</b>. Dia memotong <b>3 keping</b> tali, setiap satu <b>1 m 45 cm</b>. Berapakah baki tali itu?</p>
+  <ol class="steps">
+    <li class="lk"><span><b>Faham:</b> tali 6 m. Potong 3 × 1 m 45 cm. Cari baki.</span></li>
+    <li class="lk"><span><b>Rancang:</b> darab dahulu, kemudian tolak daripada 6 m.</span></li>
+    <li class="lk"><span><b>Kira:</b> 3 × 1 m 45 cm = 3 m 135 cm = <b>4 m 35 cm</b>. 6 m − 4 m 35 cm = <b>1 m 65 cm</b>.</span></li>
+    <li class="lk"><span><b>Semak:</b> 4 m 35 cm + 1 m 65 cm = 5 m 100 cm = 6 m ✓</span></li>
+  </ol>
+</section>
+
+<section class="slide" data-title="Main dan belajar">
+  <p class="kick">Main dan belajar · KBAT</p>
+  <h2>Lima tiang, berapa ruang?</h2>
+  <div class="row">
+    <div class="txt">
+      <p>Lima batang tiang dipacak dalam satu barisan dengan jarak yang sama. Jarak tiang pertama ke tiang kelima ialah <b>9 m 20 cm</b>. Berapakah jarak antara dua tiang bersebelahan?</p>
+      <p class="lk">🤔 Lukis! 5 tiang hanya ada <b>4 ruang</b>, bukan 5.</p>
+      <p class="lk">9 m 20 cm = 920 cm. 920 ÷ 4 = <b>230 cm</b> = <b>2 m 30 cm</b></p>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 440 160" width="440" height="160" role="img" aria-label="Lima tiang dengan empat ruang">
+        <line x1="20" y1="130" x2="420" y2="130" stroke="#21A35B" stroke-width="6"/>
+        <g fill="#A0522D"><rect x="22" y="40" width="16" height="90" rx="3"/><rect x="120" y="40" width="16" height="90" rx="3"/><rect x="218" y="40" width="16" height="90" rx="3"/><rect x="316" y="40" width="16" height="90" rx="3"/><rect x="404" y="40" width="16" height="90" rx="3"/></g>
+        <g fill="#2F80ED" font-size="22" text-anchor="middle"><text x="79" y="30">1</text><text x="177" y="30">2</text><text x="275" y="30">3</text><text x="368" y="30">4</text></g>
+        <text x="220" y="156" font-size="18" text-anchor="middle" fill="#888">9 m 20 cm</text>
+      </svg>
+    </div>
+  </div>
+  <p class="note">Cuba dalam makmal: tab <b>Kira Ukuran</b>, pilih ÷.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 1">
+  <p class="kick">Soalan modul · SP 6.4.1</p>
+  <h2 class="kc">Lengkapkan cerita berdasarkan ayat matematik.</h2>
+  <p class="ms">Ayat matematik: 3 × 1 ℓ 750 mℓ = 5 ℓ 250 mℓ.<br>Cerita: Setiap botol jus oren berisi <span class="kt"><b class="lk">1 ℓ 750 mℓ</b></span>. Ibu membeli <span class="kt"><b class="lk">3</b></span> botol.<br>Jumlah isi padu jus oren ialah <span class="kt"><b class="lk">5 ℓ 250 mℓ</b></span>.</p><p class="ex lk">💡 3 botol × 1 ℓ 750 mℓ = 5 ℓ 250 mℓ.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 2">
+  <p class="kick">Soalan modul · SP 6.4.2</p>
+  <h2 class="kc">Selesaikan masalah.</h2>
+  <p class="ms">Botol A berisi 920 mℓ air. Botol B berisi 385 mℓ air.<br>Beza isi padu air dalam kedua-dua botol ialah <span class="kt"><b class="lk">535 mℓ</b></span>.</p><p class="ex lk">💡 920 − 385 = 535 mℓ.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 3">
+  <p class="kick">Soalan modul · SP 6.4.2 · <span class="pg">Pengayaan</span></p>
+  <h2 class="kc">Selesaikan masalah. Beri jawapan dalam g.</h2>
+  <p class="ms">Sepeket gula berjisim 2 kg. Mak Cik Siti menggunakan 2 peket gula untuk membuat 5 balang kuih bangkit. Jisim gula untuk sebalang kuih ialah <span class="kt"><b class="lk">800 g</b></span>.</p><p class="ex lk">💡 2 × 2 kg = 4 kg = 4 000 g. 4 000 ÷ 5 = 800 g.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 4">
+  <p class="kick">Soalan modul · SP 6.4.2 · <span class="pg">Pengayaan</span></p>
+  <h2 class="kc">Fikir dan bandingkan.</h2>
+  <p class="ms">Jisim Aina ialah 28 kg 400 g. Mei 2 kg 650 g lebih berat daripada Aina. Kavitha 4 kg 300 g lebih ringan daripada Mei. Jisim Mei ialah <span class="kt"><b class="lk">31 kg 50 g</b></span>. Jisim Kavitha ialah <span class="kt"><b class="lk">26 kg 750 g</b></span>. Yang paling berat ialah <span class="kt"><b class="lk">Mei</b></span>.</p><p class="ex lk">💡 Mei: 28 kg 400 g + 2 kg 650 g = 31 kg 50 g. Kavitha: 31 kg 50 g − 4 kg 300 g = 26 kg 750 g. Mei paling berat.</p>
+</section>
+
+<section class="slide" data-title="Kuiz pantas">
+  <p class="kick">Uji minda</p>
+  <h2>Klik soalan untuk melihat jawapan</h2>
+  <div class="grid g2" style="gap:12px">
+    <div class="qz">
+      <details><summary>7 m 5 cm = ? cm</summary><p>705 cm</p></details>
+      <details><summary>3 450 g = ? kg ? g</summary><p>3 kg 450 g</p></details>
+      <details><summary>5 ℓ = ? mℓ</summary><p>5 000 mℓ</p></details>
+      <details><summary>4 m 28 cm + 2 m 45 cm + 2 m 68 cm</summary><p>9 m 41 cm</p></details>
+    </div>
+    <div class="qz">
+      <details><summary>3 kg 450 g − 1 kg 875 g</summary><p>1 kg 575 g</p></details>
+      <details><summary>4 × 670 mℓ</summary><p>2 680 mℓ = 2 ℓ 680 mℓ</p></details>
+      <details><summary>364 cm ÷ 7</summary><p>52 cm</p></details>
+      <details><summary>21 ℓ 345 mℓ ÷ 5</summary><p>4 ℓ 269 mℓ</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Rumusan">
+  <p class="kick">Rumusan</p>
+  <h2>Apa yang kita tahu?</h2>
+  <div class="grid g2" style="gap:18px">
+    <div class="card water"><h3>📏 Panjang</h3><p><b>1 m = 100 cm</b>. Kumpul semula atau pinjam <b>100</b>.</p></div>
+    <div class="card violet"><h3>⚖️ Jisim</h3><p><b>1 kg = 1 000 g</b>. Kumpul semula atau pinjam <b>1 000</b>.</p></div>
+    <div class="card leaf"><h3>🥛 Isi padu cecair</h3><p><b>1 ℓ = 1 000 mℓ</b>. Baca jag pada aras mata.</p></div>
+    <div class="card soil"><h3>✖️➗ Darab &amp; bahagi</h3><p>Darab: tukar unit kecil yang berlebihan. Bahagi: tukar baki unit besar kepada unit kecil.</p></div>
+  </div>
+</section>
+
+<section class="slide title" data-title="Jom berlatih">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Syabas!</p>
+      <div class="big">Jom berlatih<br><span class="nm">6.4 Penyelesaian masalah</span></div>
+      <p style="font-size:26px">Buka latihan, pilih subtopik <b>6.4</b>, kemudian seret jawapan. Main juga di Makmal Matematik.</p>
+      <p class="btn"><a class="cta" href="../index.html#unit6">✏️ Latihan Unit 6</a> <a class="cta b2" href="unit6-64-ulangkaji.html">🎯 Ulang Kaji 6.4</a></p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">🧩</div></div>
+  </div>
+</section>
+
+</div></div>
+<nav class="bar" aria-label="Kawalan slaid">
+  <button class="b" id="prev" aria-label="Slaid sebelum">‹</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button class="b" id="next" aria-label="Slaid seterusnya">›</button>
+  <button class="b stp" id="step" title="Tunjuk langkah seterusnya dalam slaid ini (→)">👣 Langkah</button>
+  <span class="ttl" id="ttl"></span>
+  <span class="prog" aria-hidden="true"><i id="prog"></i></span>
+  <button class="b hide-s" id="theme" title="Tukar tema">Tema</button>
+  <button class="b hide-s" id="print" title="Cetak atau simpan sebagai PDF">Cetak</button>
+  <button class="b" id="fs" title="Skrin penuh (F)" aria-label="Skrin penuh">⛶</button>
+  <a class="b hide-s" href="index.html#unit6" title="Senarai slaid semua subtopik">Semua slaid</a>
+  <a class="b" href="../index.html#unit6" title="Kembali ke latihan dan makmal">Latihan</a>
+</nav>
+<script>
+/* Unit 6: lukis garis skala penimbang dail 5 kg (#u6dial) */
+(function(){
+  const g=document.getElementById('u6dial');if(!g)return;const NS='http://www.w3.org/2000/svg',cx=160,cy=212,R=106;let s='';
+  for(let i=0;i<50;i++){const a=i/50*2*Math.PI,big=i%10===0,mid=i%5===0,r2=R-(big?18:mid?12:7);
+    s+=`<line x1="${(cx+Math.sin(a)*R).toFixed(1)}" y1="${(cy-Math.cos(a)*R).toFixed(1)}" x2="${(cx+Math.sin(a)*r2).toFixed(1)}" y2="${(cy-Math.cos(a)*r2).toFixed(1)}" stroke="#1A2433" stroke-width="${big?3:mid?2:1}"/>`;
+    if(big)s+=`<text x="${(cx+Math.sin(a)*(R-36)).toFixed(1)}" y="${(cy-Math.cos(a)*(R-36)+6).toFixed(1)}" text-anchor="middle" font-size="17" fill="#1A2433">${i?i/10+' kg':'0'}</text>`;}
+  g.innerHTML=s;void NS;
+})();
+</script>
+<script src="../js/21-teras-makmal.js"></script>
+<script src="slaid.js"></script>
+</body>
+</html>

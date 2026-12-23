@@ -1,6 +1,6 @@
 # Brief: soalan BAHARU Kuizlah (Matematik Tahun 3)
 
-Projek: `C:\Users\User\Project\Matematik Simulasi Tahun 3\matematik-t3`. Tiada node/python: guna PowerShell (`-ExecutionPolicy Bypass`).
+Projek: `C:\Users\User\Project\Matematik\Sekolah Rendah\Tahun 3\matematik-t3`. Tiada node/python: guna PowerShell (`-ExecutionPolicy Bypass`).
 
 ## Tujuan
 Kuizlah ialah kuiz murid melalui kod QR (telefon). Guru mahu kuiz ini **TIDAK sama** dengan latihan drag & drop sedia ada (`js/0N-data-soalan-unitN.js`).

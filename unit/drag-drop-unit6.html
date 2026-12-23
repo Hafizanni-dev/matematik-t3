@@ -253,7 +253,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 /* ================= PENAMBAHBAIKAN REKA BENTUK v3 ================= */
 :root{
   --bg:#E9EDF3; --surface-2:#F4F6FA; --line:#CDD5E0;
-  --accent:#1F8A86; --accent-soft:#DDF2F0; --dso:#6B4FC8; --dso-soft:#ECE6FB;
+  --accent:#1F8A86; --accent-soft:#DDF2F0; --dso:#6B4FC8; --dso-soft:#ECE6FB; --pg:#B4531A; --pg-soft:#FDEBDD;
   --r:9px; --r-lg:14px;
   --shadow-1:0 1px 2px rgba(20,35,58,.06),0 2px 8px rgba(20,35,58,.05);
   --shadow-2:0 2px 4px rgba(20,35,58,.06),0 10px 28px rgba(20,35,58,.10);
@@ -261,12 +261,12 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){ --bg:#0B111A; --surface-2:#18243A; --line:#273650;
-  --accent:#56C7C0; --accent-soft:#12302E; --dso:#B39CFF; --dso-soft:#261E43;
+  --accent:#56C7C0; --accent-soft:#12302E; --dso:#B39CFF; --dso-soft:#261E43; --pg:#FFB27A; --pg-soft:#3A2414;
   --shadow-1:0 1px 2px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.25);
   --shadow-2:0 2px 6px rgba(0,0,0,.4),0 12px 30px rgba(0,0,0,.35); }
 }
 :root[data-theme="dark"]{ --bg:#0B111A; --surface-2:#18243A; --line:#273650;
-  --accent:#56C7C0; --accent-soft:#12302E; --dso:#B39CFF; --dso-soft:#261E43;
+  --accent:#56C7C0; --accent-soft:#12302E; --dso:#B39CFF; --dso-soft:#261E43; --pg:#FFB27A; --pg-soft:#3A2414;
   --shadow-1:0 1px 2px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.25);
   --shadow-2:0 2px 6px rgba(0,0,0,.4),0 12px 30px rgba(0,0,0,.35); }
 
@@ -318,6 +318,8 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .tag.kbat{background:var(--foil-soft)}
 .tag.spm{background:var(--ok-soft)}
 .tag.dso{border-color:var(--dso);color:var(--dso);background:var(--dso-soft);font-weight:700;letter-spacing:.03em}
+.tag.pg{border-color:var(--pg);color:var(--pg);background:var(--pg-soft);font-weight:700;letter-spacing:.03em}
+.nc.pg::after{content:"";position:absolute;top:3px;left:3px;width:6px;height:6px;border-radius:50%;background:var(--pg)}
 .tosim{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--ink);font-weight:600}
 .tosim:hover{border-color:var(--accent);transform:translateY(-1px)}
 .tosim::before{content:"▶ ";color:var(--accent);font-size:.7em}
@@ -967,7 +969,7 @@ table.mk-pv td.sm{font-size:.85em;font-weight:600}
 </div>
 <script>
 window.__CH=window.__CH||{};window.__CH[6]=function(){
-/* ================= SOALAN (36) UNIT 6: PANJANG, JISIM DAN ISI PADU CECAIR =================
+/* ================= SOALAN (40) UNIT 6: PANJANG, JISIM DAN ISI PADU CECAIR =================
    Rujukan: Modul Masteri PBD Matematik Tahun 3, Unit 6 (halaman buku 62–69; Jawapan J6 = PDF 98).
    Aktiviti makmal: u6pembaris (Pita Ukur), u6timbang (Penimbang), u6jag (Jag Penyukat), u6tukar (Mesin Tukar Unit), u6kira (Kira Ukuran). */
 const Q = [
@@ -976,6 +978,7 @@ const Q = [
 {s:'6.1',k:'6.1.1',lv:'S',tp:'TP2',sc:'u6tukar',so:{jenis:'mcm',a:23,b:9,arah:'dari'},t:'fill',text:'2 309 cm = {0} m {1} cm',q:'Tukar cm kepada m dan cm.',z:[[null,['a']],[null,['b']]],c:{a:'23',b:'9',x:'2',y:'309'},h:'Setiap 100 cm = 1 m. 2 309 ÷ 100 = ? baki ?',ex:'2 309 ÷ 100 = 23 baki 9. Jadi 2 309 cm = 23 m 9 cm.'},
 {s:'6.1',k:'6.1.1',lv:'S',tp:'TP2',sc:'u6pembaris',so:{mode:'pita',cm:145},t:'fill',text:'Hujung reben berada pada tanda 1 m 45 cm pada pita ukur. Panjang reben ialah {0} cm.',q:'Baca pita ukur.',z:[[null,['a']]],c:{a:'145',x:'1 045',y:'154'},h:'1 m = 100 cm. 100 + 45 = ?',ex:'1 m 45 cm = 100 cm + 45 cm = 145 cm.'},
 {s:'6.1',k:'6.1.2',lv:'S',tp:'TP3',sc:'u6kira',so:{op:'+',u:'mcm',a:[4,28],b:[2,85]},t:'fill',text:'4 m 28 cm + 2 m 85 cm = 6 m {0} cm = {1}',q:'Tambah dan kumpul semula.',z:[[null,['a']],[null,['b']]],c:{a:'113',b:'7 m 13 cm',x:'6 m 13 cm',y:'103'},h:'Tambah cm dahulu. 100 cm = 1 m.',ex:'28 + 85 = 113 cm = 1 m 13 cm. 4 + 2 + 1 = 7 m. Jawapan: 7 m 13 cm.'},
+{s:'6.1',k:'6.1.2',lv:'S',tp:'TP3',sc:'u6kira',so:{op:'+',u:'mcm',a:[1,65],b:[2,48],op2:'+',c:[0,75]},t:'fill',text:'Tiga helai reben berukuran 1 m 65 cm, 2 m 48 cm dan 75 cm. Langkah 1: 1 m 65 cm + 2 m 48 cm = {0}. Langkah 2: tambah 75 cm = {1}.',q:'Tambah tiga ukuran panjang.',z:[[null,['a']],[null,['b']]],c:{a:'4 m 13 cm',b:'4 m 88 cm',x:'3 m 113 cm',y:'3 m 88 cm'},h:'Tambah dua ukuran dahulu. 100 cm = 1 m. Kemudian tambah ukuran ketiga.',ex:'65 + 48 = 113 cm = 1 m 13 cm, jadi 1 + 2 + 1 = 4 m 13 cm. 4 m 13 cm + 75 cm = 4 m 88 cm.'},
 {s:'6.1',k:'6.1.3',lv:'S',tp:'TP3',sc:'u6kira',so:{op:'-',u:'mcm',a:[46,2],b:[19,37]},t:'fill',text:'46 m 2 cm − 19 m 37 cm = {0}',q:'Tolak dengan pinjam.',z:[[null,['a']]],c:{a:'26 m 65 cm',x:'27 m 35 cm',y:'26 m 35 cm'},h:'2 cm tidak cukup. Pinjam 1 m = 100 cm.',ex:'Pinjam 1 m: 45 m 102 cm. 102 − 37 = 65 cm; 45 − 19 = 26 m. Jawapan: 26 m 65 cm.'},
 {s:'6.1',k:'6.1.3',lv:'S',tp:'TP3',sc:'u6kira',so:{op:'-',u:'mcm',a:[50,40],b:[12,25],op2:'-',c:[8,30]},t:'seq',q:'Susun langkah untuk mengira 50 m 40 cm − 12 m 25 cm − 8 m 30 cm.',z:[['Langkah 1',['a']],['Langkah 2',['b']],['Langkah 3',['c']],['Langkah 4',['d']]],c:{a:'50 m 40 cm − 12 m 25 cm = 38 m 15 cm',b:'15 cm kurang daripada 30 cm. Pinjam 1 m: 37 m 115 cm',c:'115 − 30 = 85 cm; 37 − 8 = 29 m',d:'Jawapan: 29 m 85 cm'},h:'Tolak dari kiri ke kanan, dua nilai sekali.',ex:'50 m 40 cm − 12 m 25 cm = 38 m 15 cm. 38 m 15 cm − 8 m 30 cm = 29 m 85 cm.'},
 {s:'6.1',k:'6.1.4',lv:'S',tp:'TP3',sc:'u6kira',so:{op:'*',u:'cm',a:87,b:3},t:'fill',text:'3 × 87 cm = {0} cm = {1}',q:'Darab dan tukar kepada m dan cm.',z:[[null,['a']],[null,['b']]],c:{a:'261',b:'2 m 61 cm',x:'241',y:'26 m 1 cm'},h:'87 × 3, kemudian 100 cm = 1 m.',ex:'87 × 3 = 261 cm = 200 cm + 61 cm = 2 m 61 cm.'},
@@ -985,7 +988,9 @@ const Q = [
 {s:'6.2',k:'6.2.1',lv:'K',tp:'TP4',sc:'u6tukar',so:{jenis:'kgg',a:4,b:56,arah:'ke'},t:'bucket',q:'Kelaskan jisim berikut.',z:[['Sama dengan 4 kg 560 g',['a','b']],['Sama dengan 4 kg 56 g',['c','d']]],c:{a:'4 560 g',b:'4 000 g + 560 g',c:'4 056 g',d:'4 000 g + 56 g'},h:'Tukar kg kepada g dahulu: 4 kg = 4 000 g. Perhatikan sifar!',ex:'4 kg 560 g = 4 000 + 560 = 4 560 g. 4 kg 56 g = 4 000 + 56 = 4 056 g.'},
 {s:'6.2',k:'6.2.1',lv:'S',tp:'TP2',sc:'u6timbang',so:{g:2300},t:'fill',text:'Jarum penimbang menunjuk 2 kg 300 g. Jisim tepung itu ialah {0} g.',q:'Baca penimbang dan tukar unit.',z:[[null,['a']]],c:{a:'2 300',x:'2 030',y:'230'},h:'Setiap garis kecil = 100 g. 2 kg = 2 000 g.',ex:'2 kg 300 g = 2 000 g + 300 g = 2 300 g.'},
 {s:'6.2',k:'6.2.2',lv:'S',tp:'TP3',sc:'u6kira',so:{op:'+',u:'kgg',a:[3,162],b:[2,968]},t:'fill',text:'3 kg 162 g + 2 kg 968 g = {0}',q:'Tambah jisim.',z:[[null,['a']]],c:{a:'6 kg 130 g',x:'5 kg 130 g',y:'6 kg 30 g'},h:'162 + 968 = 1 130 g. 1 000 g = 1 kg.',ex:'162 + 968 = 1 130 g = 1 kg 130 g. 3 + 2 + 1 = 6 kg. Jawapan: 6 kg 130 g.'},
+{s:'6.2',k:'6.2.2',lv:'S',tp:'TP3',sc:'u6kira',so:{op:'+',u:'kgg',a:[2,450],b:[1,800],op2:'+',c:[0,625]},t:'fill',text:'Ibu membeli 2 kg 450 g ayam, 1 kg 800 g ikan dan 625 g udang. Langkah 1: 2 kg 450 g + 1 kg 800 g = {0}. Langkah 2: tambah 625 g = {1}.',q:'Tambah tiga ukuran jisim.',z:[[null,['a']],[null,['b']]],c:{a:'4 kg 250 g',b:'4 kg 875 g',x:'3 kg 250 g',y:'4 kg 785 g'},h:'450 + 800 = 1 250 g. 1 000 g = 1 kg. Kemudian tambah 625 g.',ex:'450 + 800 = 1 250 g = 1 kg 250 g, jadi 2 + 1 + 1 = 4 kg 250 g. 4 kg 250 g + 625 g = 4 kg 875 g.'},
 {s:'6.2',k:'6.2.3',lv:'S',tp:'TP3',sc:'u6kira',so:{op:'-',u:'kgg',a:[9,235],b:[2,486]},t:'fill',text:'9 kg 235 g − 2 kg 486 g = {0}',q:'Tolak jisim.',z:[[null,['a']]],c:{a:'6 kg 749 g',x:'7 kg 749 g',y:'6 kg 251 g'},h:'235 g tidak cukup. Pinjam 1 kg = 1 000 g.',ex:'Pinjam 1 kg: 8 kg 1 235 g. 1 235 − 486 = 749 g; 8 − 2 = 6 kg. Jawapan: 6 kg 749 g.'},
+{s:'6.2',k:'6.2.3',lv:'K',tp:'TP4',sc:'u6kira',so:{op:'-',u:'kgg',a:[10,0],b:[2,350],op2:'-',c:[3,800]},t:'fill',text:'Sekampit beras berjisim 10 kg. Ibu menggunakan 2 kg 350 g pada minggu pertama dan 3 kg 800 g pada minggu kedua. Selepas minggu pertama, baki beras ialah {0}. Selepas minggu kedua, baki beras ialah {1}.',q:'Tolak dua nilai jisim daripada satu nilai jisim.',z:[[null,['a']],[null,['b']]],c:{a:'7 kg 650 g',b:'3 kg 850 g',x:'8 kg 350 g',y:'4 kg 150 g'},h:'10 kg = 9 kg 1 000 g. Tolak satu demi satu dari kiri.',ex:'9 kg 1 000 g − 2 kg 350 g = 7 kg 650 g. Pinjam 1 kg: 6 kg 1 650 g − 3 kg 800 g = 3 kg 850 g.'},
 {s:'6.2',k:'6.2.4',lv:'S',tp:'TP3',sc:'u6kira',so:{op:'*',u:'g',a:530,b:6},t:'fill',text:'6 × 530 g = {0} g = {1}',q:'Darab dan tukar kepada kg dan g.',z:[[null,['a']],[null,['b']]],c:{a:'3 180',b:'3 kg 180 g',x:'3 080',y:'31 kg 80 g'},h:'530 × 6, kemudian 1 000 g = 1 kg.',ex:'530 × 6 = 3 180 g = 3 000 g + 180 g = 3 kg 180 g.'},
 {s:'6.2',k:'6.2.5',lv:'S',tp:'TP3',sc:'u6kira',so:{op:'/',u:'kgg',a:[8,350],b:5},t:'fill',text:'8 kg 350 g ÷ 5 = {0}',q:'Bahagi jisim.',z:[[null,['a']]],c:{a:'1 kg 670 g',x:'1 kg 70 g',y:'1 kg 607 g'},h:'8 kg ÷ 5 = 1 kg baki 3 kg. 3 kg = 3 000 g.',ex:'8 ÷ 5 = 1 baki 3. 3 000 + 350 = 3 350 g; 3 350 ÷ 5 = 670 g. Jawapan: 1 kg 670 g.'},
 /* ---------- 6.3 ISI PADU CECAIR ---------- */
@@ -994,13 +999,14 @@ const Q = [
 {s:'6.3',k:'6.3.1',lv:'S',tp:'TP2',sc:'u6tukar',so:{jenis:'lml',a:2,b:9,arah:'dari'},t:'fill',text:'2 009 mℓ = {0} ℓ {1} mℓ',q:'Tukar mℓ kepada ℓ dan mℓ.',z:[[null,['a']],[null,['b']]],c:{a:'2',b:'9',x:'20',y:'90'},h:'Setiap 1 000 mℓ = 1 ℓ.',ex:'2 009 = 2 000 + 9. Jadi 2 009 mℓ = 2 ℓ 9 mℓ.'},
 {s:'6.3',k:'6.3.2',lv:'S',tp:'TP3',sc:'u6kira',so:{op:'+',u:'lml',a:[5,860],b:[3,295]},t:'fill',text:'5 ℓ 860 mℓ + 3 ℓ 295 mℓ = {0}',q:'Tambah isi padu cecair.',z:[[null,['a']]],c:{a:'9 ℓ 155 mℓ',x:'8 ℓ 155 mℓ',y:'8 ℓ 1 155 mℓ'},h:'860 + 295 = 1 155 mℓ. 1 000 mℓ = 1 ℓ.',ex:'860 + 295 = 1 155 mℓ = 1 ℓ 155 mℓ. 5 + 3 + 1 = 9 ℓ. Jawapan: 9 ℓ 155 mℓ.'},
 {s:'6.3',k:'6.3.3',lv:'S',tp:'TP3',sc:'u6kira',so:{op:'-',u:'lml',a:[6,50],b:[2,600]},t:'fill',text:'6 ℓ 50 mℓ − 2 ℓ 600 mℓ = {0}',q:'Tolak isi padu cecair.',z:[[null,['a']]],c:{a:'3 ℓ 450 mℓ',x:'4 ℓ 550 mℓ',y:'3 ℓ 550 mℓ'},h:'50 mℓ tidak cukup. Pinjam 1 ℓ = 1 000 mℓ.',ex:'Pinjam 1 ℓ: 5 ℓ 1 050 mℓ. 1 050 − 600 = 450 mℓ; 5 − 2 = 3 ℓ. Jawapan: 3 ℓ 450 mℓ.'},
+{s:'6.3',k:'6.3.3',lv:'K',tp:'TP4',sc:'u6kira',so:{op:'-',u:'lml',a:[8,200],b:[3,450],op2:'-',c:[2,900]},t:'fill',text:'Sebuah tangki berisi 8 ℓ 200 mℓ air. Ali menggunakan 3 ℓ 450 mℓ air untuk menyiram pokok dan 2 ℓ 900 mℓ air untuk mencuci basikal. Langkah 1: 8 ℓ 200 mℓ − 3 ℓ 450 mℓ = {0}. Langkah 2: tolak 2 ℓ 900 mℓ = {1}.',q:'Tolak dua nilai isi padu daripada satu nilai isi padu.',z:[[null,['a']],[null,['b']]],c:{a:'4 ℓ 750 mℓ',b:'1 ℓ 850 mℓ',x:'5 ℓ 250 mℓ',y:'2 ℓ 150 mℓ'},h:'Tolak satu demi satu dari kiri. Pinjam 1 ℓ = 1 000 mℓ jika mℓ tidak cukup.',ex:'Pinjam 1 ℓ: 7 ℓ 1 200 mℓ − 3 ℓ 450 mℓ = 4 ℓ 750 mℓ. Pinjam 1 ℓ: 3 ℓ 1 750 mℓ − 2 ℓ 900 mℓ = 1 ℓ 850 mℓ.'},
 {s:'6.3',k:'6.3.4',lv:'S',tp:'TP3',sc:'u6kira',so:{op:'*',u:'lml',a:[3,850],b:2},t:'fill',text:'2 × 3 ℓ 850 mℓ = {0} ℓ 1 700 mℓ = {1}',q:'Darab isi padu cecair.',z:[[null,['a']],[null,['b']]],c:{a:'6',b:'7 ℓ 700 mℓ',x:'5',y:'6 ℓ 700 mℓ'},h:'Darab ℓ dan mℓ dengan 2. Tukar 1 000 mℓ kepada 1 ℓ.',ex:'3 × 2 = 6 ℓ; 850 × 2 = 1 700 mℓ = 1 ℓ 700 mℓ. Jawapan: 7 ℓ 700 mℓ.'},
 {s:'6.3',k:'6.3.5',lv:'S',tp:'TP3',sc:'u6kira',so:{op:'/',u:'ml',a:456,b:8},t:'fill',text:'456 mℓ ÷ 8 = {0} mℓ',q:'Bahagikan.',z:[[null,['a']]],c:{a:'57',x:'52',y:'67'},h:'45 ÷ 8 = 5 baki 5. Turunkan 6 → 56 ÷ 8.',ex:'45 ÷ 8 = 5 baki 5; 56 ÷ 8 = 7. Jawapan: 57 mℓ.'},
 /* ---------- 6.4 PENYELESAIAN MASALAH ---------- */
 {s:'6.4',k:'6.4.1',lv:'K',tp:'TP4',sc:'u6kira',so:{op:'*',u:'lml',a:[1,750],b:3},t:'fill',text:'Ayat matematik: 3 × 1 ℓ 750 mℓ = 5 ℓ 250 mℓ. Cerita: Setiap botol jus oren berisi {0}. Ibu membeli {1} botol. Jumlah isi padu jus oren ialah {2}.',q:'Lengkapkan cerita berdasarkan ayat matematik.',z:[[null,['a']],[null,['b']],[null,['c']]],c:{a:'1 ℓ 750 mℓ',b:'3',c:'5 ℓ 250 mℓ',x:'4'},h:'Nombor satu digit ialah bilangan botol.',ex:'3 botol × 1 ℓ 750 mℓ = 5 ℓ 250 mℓ.'},
 {s:'6.4',k:'6.4.2',lv:'K',tp:'TP4',sc:'u6jag',so:{ml:920},t:'fill',text:'Botol A berisi 920 mℓ air. Botol B berisi 385 mℓ air. Beza isi padu air dalam kedua-dua botol ialah {0}.',q:'Selesaikan masalah.',z:[[null,['a']]],c:{a:'535 mℓ',x:'545 mℓ',y:'1 305 mℓ'},h:'Beza bermaksud tolak: 920 − 385.',ex:'920 − 385 = 535 mℓ.'},
-{s:'6.4',k:'6.4.2',lv:'K',tp:'TP5',sc:'u6kira',so:{op:'/',u:'g',a:4000,b:5},t:'fill',text:'Sepeket gula berjisim 2 kg. Mak Cik Siti menggunakan 2 peket gula untuk membuat 5 balang kuih bangkit. Jisim gula untuk sebalang kuih ialah {0}.',q:'Selesaikan masalah. Beri jawapan dalam g.',z:[[null,['a']]],c:{a:'800 g',x:'400 g',y:'1 kg 800 g'},h:'2 peket = 2 × 2 kg = 4 kg = 4 000 g. Kemudian bahagi 5.',ex:'2 × 2 kg = 4 kg = 4 000 g. 4 000 ÷ 5 = 800 g.'},
-{s:'6.4',k:'6.4.2',lv:'K',tp:'TP6',sc:'u6kira',so:{op:'+',u:'kgg',a:[28,400],b:[2,650]},t:'fill',text:'Jisim Aina ialah 28 kg 400 g. Mei 2 kg 650 g lebih berat daripada Aina. Kavitha 4 kg 300 g lebih ringan daripada Mei. Jisim Mei ialah {0}. Jisim Kavitha ialah {1}. Yang paling berat ialah {2}.',q:'Fikir dan bandingkan.',z:[[null,['a']],[null,['b']],[null,['c']]],c:{a:'31 kg 50 g',b:'26 kg 750 g',c:'Mei',x:'Aina',y:'27 kg 350 g'},h:'Mei = Aina + 2 kg 650 g. Kavitha = Mei − 4 kg 300 g.',ex:'Mei: 28 kg 400 g + 2 kg 650 g = 31 kg 50 g. Kavitha: 31 kg 50 g − 4 kg 300 g = 26 kg 750 g. Mei paling berat.'},
+{s:'6.4',k:'6.4.2',lv:'K',tp:'TP5',pg:1,sc:'u6kira',so:{op:'/',u:'g',a:4000,b:5},t:'fill',text:'Sepeket gula berjisim 2 kg. Mak Cik Siti menggunakan 2 peket gula untuk membuat 5 balang kuih bangkit. Jisim gula untuk sebalang kuih ialah {0}.',q:'Selesaikan masalah. Beri jawapan dalam g.',z:[[null,['a']]],c:{a:'800 g',x:'400 g',y:'1 kg 800 g'},h:'2 peket = 2 × 2 kg = 4 kg = 4 000 g. Kemudian bahagi 5.',ex:'2 × 2 kg = 4 kg = 4 000 g. 4 000 ÷ 5 = 800 g.'},
+{s:'6.4',k:'6.4.2',lv:'K',tp:'TP6',pg:1,sc:'u6kira',so:{op:'+',u:'kgg',a:[28,400],b:[2,650]},t:'fill',text:'Jisim Aina ialah 28 kg 400 g. Mei 2 kg 650 g lebih berat daripada Aina. Kavitha 4 kg 300 g lebih ringan daripada Mei. Jisim Mei ialah {0}. Jisim Kavitha ialah {1}. Yang paling berat ialah {2}.',q:'Fikir dan bandingkan.',z:[[null,['a']],[null,['b']],[null,['c']]],c:{a:'31 kg 50 g',b:'26 kg 750 g',c:'Mei',x:'Aina',y:'27 kg 350 g'},h:'Mei = Aina + 2 kg 650 g. Kavitha = Mei − 4 kg 300 g.',ex:'Mei: 28 kg 400 g + 2 kg 650 g = 31 kg 50 g. Kavitha: 31 kg 50 g − 4 kg 300 g = 26 kg 750 g. Mei paling berat.'},
 /* ---------- GAYA UASA: KERTAS 1 ---------- */
 {s:'UASA',p:'K1',k:'6.1.1',lv:'S',tp:'TP2',sc:'u6tukar',so:{jenis:'mcm',a:8,b:7,arah:'ke'},t:'fill',text:'Panjang sebuah kolam ialah 8 m 7 cm. Panjang itu dalam cm ialah {0}.',q:'Pilih jawapan yang betul.',z:[[null,['a']]],c:{a:'807 cm',x:'87 cm',y:'870 cm',w:'8 700 cm'},h:'8 m = 800 cm.',ex:'8 m 7 cm = 800 + 7 = 807 cm.'},
 {s:'UASA',p:'K1',k:'6.3.4',lv:'S',tp:'TP3',sc:'u6kira',so:{op:'*',u:'ml',a:380,b:7},t:'fill',text:'7 × 380 mℓ = {0}',q:'Pilih jawapan yang betul.',z:[[null,['a']]],c:{a:'2 ℓ 660 mℓ',x:'2 ℓ 160 mℓ',y:'2 ℓ 560 mℓ',w:'26 ℓ 60 mℓ'},h:'380 × 7 = ? mℓ. 1 000 mℓ = 1 ℓ.',ex:'380 × 7 = 2 660 mℓ = 2 ℓ 660 mℓ.'},
@@ -1009,7 +1015,7 @@ const Q = [
 {s:'UASA',p:'K1',k:'6.2.3',lv:'S',tp:'TP3',sc:'u6kira',so:{op:'-',u:'kgg',a:[3,450],b:[1,875]},t:'fill',text:'Jisim beg A ialah 3 kg 450 g. Jisim beg B ialah 1 kg 875 g. Beza jisim kedua-dua beg ialah {0}.',q:'Pilih jawapan yang betul.',z:[[null,['a']]],c:{a:'1 kg 575 g',x:'2 kg 425 g',y:'1 kg 425 g',w:'2 kg 575 g'},h:'Pinjam 1 kg = 1 000 g kerana 450 < 875.',ex:'2 kg 1 450 g − 1 kg 875 g = 1 kg 575 g.'},
 /* ---------- GAYA UASA: KERTAS 2 ---------- */
 {s:'UASA',p:'K2',k:'6.3.3',lv:'K',tp:'TP4',sc:'u6kira',so:{op:'-',u:'lml',a:[6,300],b:[4,58]},t:'fill',text:'Sebuah bikar mengandungi 4 058 mℓ air. (a) Isi padu air itu dalam ℓ dan mℓ ialah {0}. (b) Isi padu air yang perlu ditambah supaya menjadi 6 ℓ 300 mℓ ialah {1}.',q:'Jawab semua soalan.',z:[[null,['a']],[null,['b']]],c:{a:'4 ℓ 58 mℓ',b:'2 ℓ 242 mℓ',x:'4 ℓ 580 mℓ',y:'2 ℓ 358 mℓ'},h:'4 058 = 4 000 + 58. Kemudian 6 ℓ 300 mℓ − 4 ℓ 58 mℓ.',ex:'4 058 mℓ = 4 ℓ 58 mℓ. 6 ℓ 300 mℓ − 4 ℓ 58 mℓ = 2 ℓ 242 mℓ.'},
-{s:'UASA',p:'K2',k:'6.4.2',lv:'K',tp:'TP5',sc:'u6kira',so:{op:'*',u:'mcm',a:[1,45],b:3},t:'fill',text:'Pak Ali ada seutas tali sepanjang 6 m. Dia memotong 3 keping tali, setiap satu 1 m 45 cm. Jumlah panjang tali yang dipotong ialah {0}. Baki tali ialah {1}.',q:'Selesaikan langkah demi langkah.',z:[[null,['a']],[null,['b']]],c:{a:'4 m 35 cm',b:'1 m 65 cm',x:'4 m 15 cm',y:'1 m 55 cm'},h:'3 × 1 m 45 cm dahulu, kemudian 6 m tolak hasilnya.',ex:'3 × 1 m 45 cm = 3 m 135 cm = 4 m 35 cm. 6 m − 4 m 35 cm = 1 m 65 cm.'},
+{s:'UASA',p:'K2',k:'6.4.2',lv:'K',tp:'TP5',pg:1,sc:'u6kira',so:{op:'*',u:'mcm',a:[1,45],b:3},t:'fill',text:'Pak Ali ada seutas tali sepanjang 6 m. Dia memotong 3 keping tali, setiap satu 1 m 45 cm. Jumlah panjang tali yang dipotong ialah {0}. Baki tali ialah {1}.',q:'Selesaikan langkah demi langkah.',z:[[null,['a']],[null,['b']]],c:{a:'4 m 35 cm',b:'1 m 65 cm',x:'4 m 15 cm',y:'1 m 55 cm'},h:'3 × 1 m 45 cm dahulu, kemudian 6 m tolak hasilnya.',ex:'3 × 1 m 45 cm = 3 m 135 cm = 4 m 35 cm. 6 m − 4 m 35 cm = 1 m 65 cm.'},
 {s:'UASA',p:'K2',k:'6.2.4',lv:'S',tp:'TP3',sc:'u6timbang',so:{g:3600},t:'fill',text:'Penimbang menunjukkan jisim sebiji tembikai ialah 3 kg 600 g. Jisim 4 biji tembikai yang sama ialah {0} g, iaitu {1}.',q:'Baca penimbang dan selesaikan.',z:[[null,['a']],[null,['b']]],c:{a:'14 400',b:'14 kg 400 g',x:'12 400',y:'14 kg 40 g'},h:'3 kg 600 g = 3 600 g. Darab dengan 4.',ex:'3 600 × 4 = 14 400 g = 14 kg 400 g.'},
 {s:'UASA',p:'K2',k:'6.2.1',lv:'K',tp:'TP4',sc:'u6tukar',so:{jenis:'kgg',a:1,b:50,arah:'dari'},t:'bucket',q:'Kelaskan jisim berikut.',z:[['Lebih daripada 1 kg',['a','b']],['Kurang daripada 1 kg',['c','d']]],c:{a:'1 050 g',b:'1 kg 5 g',c:'950 g',d:'99 g'},h:'1 kg = 1 000 g. Bandingkan dengan 1 000 g.',ex:'1 050 g dan 1 kg 5 g (1 005 g) lebih daripada 1 000 g. 950 g dan 99 g kurang daripada 1 000 g.'},
 {s:'UASA',p:'K2',k:'6.3.1',lv:'K',tp:'TP4',sc:'u6jag',so:{ml:1080},t:'seq',q:'Susun isi padu air mengikut tertib menaik (paling sedikit dahulu).',z:[['Paling sedikit',['a']],['Kedua',['b']],['Ketiga',['c']],['Paling banyak',['d']]],c:{a:'850 mℓ',b:'1 ℓ 80 mℓ',c:'1 ℓ 800 mℓ',d:'2 ℓ 5 mℓ'},h:'Tukar semua kepada mℓ: 1 ℓ 80 mℓ = 1 080 mℓ.',ex:'850 < 1 080 < 1 800 < 2 005 mℓ.'}
@@ -1033,11 +1039,11 @@ const META={
  1:{title:'Nombor hingga 10 000',bidang:'Nombor dan Operasi',pages:{pdf:[3,14],hlm:'1–12',jaw:[93,93]}},
  2:{title:'Tambah, Tolak, Darab dan Bahagi',bidang:'Nombor dan Operasi',pages:{pdf:[15,32],hlm:'13–30',jaw:[94,95]}},
  3:{title:'Pecahan, Perpuluhan dan Peratus',bidang:'Nombor dan Operasi',pages:{pdf:[35,44],hlm:'33–42',jaw:[95,96]}},
- 4:{title:'Wang',bidang:'Sukatan dan Geometri',pages:{pdf:[45,52],hlm:'43–50',jaw:[96,97]}},
+ 4:{title:'Wang',bidang:'Nombor dan Operasi',pages:{pdf:[45,52],hlm:'43–50',jaw:[96,97]}},
  5:{title:'Masa dan Waktu',bidang:'Sukatan dan Geometri',pages:{pdf:[56,63],hlm:'54–61',jaw:[97,98]}},
  6:{title:'Panjang, Jisim dan Isi Padu Cecair',bidang:'Sukatan dan Geometri',pages:{pdf:[64,71],hlm:'62–69',jaw:[98,99]}},
  7:{title:'Bentuk',bidang:'Sukatan dan Geometri',pages:{pdf:[74,78],hlm:'72–76',jaw:[99,99]}},
- 8:{title:'Kedudukan',bidang:'Sukatan dan Geometri',pages:{pdf:[79,82],hlm:'77–80',jaw:[99,100]}},
+ 8:{title:'Kedudukan',bidang:'Perkaitan dan Algebra',pages:{pdf:[79,82],hlm:'77–80',jaw:[99,100]}},
  9:{title:'Data',bidang:'Statistik dan Kebarangkalian',pages:{pdf:[83,89],hlm:'81–87',jaw:[100,100]}}
 };
 /* Ujian Progresif 1–4 dan Jawapan: dipaparkan sebagai pilihan tambahan dalam paparan modul sahaja. */
@@ -1073,7 +1079,7 @@ const sel=document.getElementById('chSel');
 const ONE=window.__SATU_UNIT; /* versi satu unit (unit/drag-drop-unitN.html) */
 Object.keys(META).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent='Unit '+k+': '+META[k].title;if(+k===ch)o.selected=true;if(!ONE&&!avail.includes(+k)){o.disabled=true;o.textContent+=' (belum tersedia)';}sel.appendChild(o);});
 sel.onchange=()=>{try{localStorage.setItem(LS,sel.value);}catch(e){}if(ONE){location.href='drag-drop-unit'+sel.value+'.html';return;}location.hash='unit'+sel.value;location.reload();};
-const sl=document.getElementById('slaidBtn');if(sl){sl.href='../slaid/'+'unit'+ch+'.html';sl.title='Buka slaid pengajaran Unit '+ch;}
+const sl=document.getElementById('slaidBtn');if(sl){sl.href='../slaid/'+'index.html#unit'+ch;sl.title='Buka slaid pengajaran Unit '+ch;}
 const fs=document.getElementById('fSub');fs.innerHTML='<option value="all">Semua subtopik</option>'+window.SUBS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')+'<option value="UASA">Gaya UASA</option>';
 const cnt={};Q.forEach(q=>cnt[q.tp]=(cnt[q.tp]||0)+1);
 const TPD=[['TP1','Mengetahui perkara asas'],['TP2','Menunjukkan kefahaman'],['TP3','Mengaplikasikan kefahaman untuk melaksanakan tugasan mudah'],['TP4','Mengaplikasikan pengetahuan dan kemahiran dalam situasi rutin yang mudah'],['TP5','Menyelesaikan masalah dalam situasi rutin yang kompleks'],['TP6','Menyelesaikan masalah bukan rutin secara kreatif']];
@@ -2407,8 +2413,8 @@ const navgrid=$('#navgrid');
 window.__META.groups.forEach(([lab,st,cnt])=>{
   const gl=document.createElement('div');gl.className='gl';gl.textContent=lab;navgrid.appendChild(gl);
   const row=document.createElement('div');row.className='navrow';
-  for(let i=st;i<st+cnt;i++){const b=document.createElement('button');b.className='nc'+(Q[i].lv==='K'?' k':'')+(Q[i].dso?' dso':'');b.textContent=i+1;b.dataset.i=i;
-    b.setAttribute('aria-label','Soalan '+(i+1)+(Q[i].lv==='K'?', KBAT':', sederhana')+(Q[i].dso?', DSO':''));if(Q[i].dso)b.title='Definisi secara operasi (DSO)';row.appendChild(b);}
+  for(let i=st;i<st+cnt;i++){const b=document.createElement('button');b.className='nc'+(Q[i].lv==='K'?' k':'')+(Q[i].dso?' dso':'')+(Q[i].pg?' pg':'');b.textContent=i+1;b.dataset.i=i;
+    b.setAttribute('aria-label','Soalan '+(i+1)+(Q[i].lv==='K'?', KBAT':', sederhana')+(Q[i].dso?', DSO':'')+(Q[i].pg?', pengayaan':''));if(Q[i].dso)b.title='Definisi secara operasi (DSO)';if(Q[i].pg)b.title='Pengayaan: melebihi DSKP Tahun 3';row.appendChild(b);}
   navgrid.appendChild(row);
 });
 navgrid.addEventListener('click',e=>{const b=e.target.closest('.nc');if(b)go(+b.dataset.i);});
@@ -2446,7 +2452,7 @@ function mkChip(i,id){
 function mkSlot(zi,cap,ph){const d=document.createElement('div');d.className='slot';d.dataset.z=zi;d.dataset.cap=cap;d.dataset.ph=ph||'Letak di sini';d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-label','Petak jawapan');return d;}
 function render(){
   const i=S.cur,q=Q[i];ensure(i);clearSel();
-  const tags=`<span class="qnum">Soalan ${i+1}</span><span class="tag">${q.k}</span><span class="tag ${q.lv==='K'?'kbat':''}">${q.lv==='K'?'KBAT':'Sederhana'}</span><span class="tag tp" title="Tahap Penguasaan (anggaran)">${q.tp}</span>${q.dso?'<span class="tag dso" title="Definisi secara operasi">DSO</span>':''}${q.p?`<span class="tag spm">Gaya UASA ${q.p==="K1"?"Kertas 1":"Kertas 2"}</span>`:''}`;
+  const tags=`<span class="qnum">Soalan ${i+1}</span><span class="tag">${q.k}</span><span class="tag ${q.lv==='K'?'kbat':''}">${q.lv==='K'?'KBAT':'Sederhana'}</span><span class="tag tp" title="Tahap Penguasaan (anggaran)">${q.tp}</span>${q.dso?'<span class="tag dso" title="Definisi secara operasi">DSO</span>':''}${q.pg?'<span class="tag pg" title="Soalan pengayaan: melebihi Standard Pembelajaran DSKP Tahun 3">Pengayaan</span>':''}${q.p?`<span class="tag spm">Gaya UASA ${q.p==="K1"?"Kertas 1":"Kertas 2"}</span>`:''}`;
   $('#qmeta').innerHTML=tags+`<button class="tosim" id="tosim" type="button">Simulasi: ${SCENE_NAMES[q.sc]}</button>`;
   $('#tosim').onclick=()=>{if(narrow())setView('makmal');else if(!S.simOn)toggleSim(true);window.SIM&&SIM.show(q.sc,q.so||{});};
   $('#qtext').textContent=q.q;
@@ -2655,7 +2661,7 @@ function showResults(allDone){
    ${(window.SUBS||[]).map(([v,l])=>`<div>${l}<b>${cnt(q=>q.s===v)} / ${tot(q=>q.s===v)}</b></div>`).join('')}
    <div>Gaya UASA<b>${cnt(q=>q.s==='UASA')} / ${tot(q=>q.s==='UASA')}</b></div>${['TP1','TP2','TP3','TP4','TP5','TP6'].filter(t=>tot(q=>q.tp===t)).map(t=>`<div>${t}<b>${cnt(q=>q.tp===t)} / ${tot(q=>q.tp===t)}</b></div>`).join('')}
    <div>Sederhana<b>${cnt(q=>q.lv==='S')} / ${tot(q=>q.lv==='S')}</b></div>
-   <div>KBAT<b>${cnt(q=>q.lv==='K')} / ${tot(q=>q.lv==='K')}</b></div>
+   <div>KBAT<b>${cnt(q=>q.lv==='K')} / ${tot(q=>q.lv==='K')}</b></div>${tot(q=>q.pg)?`<div>Pengayaan<b>${cnt(q=>q.pg)} / ${tot(q=>q.pg)}</b></div>`:''}
   </div>
   ${miss.length?`<div style="font-size:.9rem">Soalan yang perlu dibuat semula:</div><div class="mlist">${miss.map(i=>`<button data-go="${i}">${i+1}</button>`).join('')}</div>`:''}
   <div class="mact"><button class="btn" id="mRestart">Mula semula semua</button><button class="btn" id="mClose">Tutup</button>${miss.length?'<button class="btn primary" id="mFix">Buat semula yang salah</button>':''}</div>`;

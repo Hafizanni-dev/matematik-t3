@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slaid 2.1 Tambah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/matematik.css">
+<link rel="stylesheet" href="slaid.css">
+<link rel="stylesheet" href="slaid-subtopik.css">
+<style>
+/* tambahan slaid unit 2 */
+.u2ops{display:grid;grid-template-columns:repeat(2,130px);gap:18px}
+.u2ops span{display:flex;align-items:center;justify-content:center;height:130px;border-radius:30px;font-family:var(--display);font-weight:700;font-size:84px;color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.u2two{display:flex;gap:26px;align-items:flex-start;justify-content:center}
+.u2arr{font-family:var(--display);font-weight:700;font-size:44px;color:var(--ac);align-self:center}
+.u2cap{font-family:var(--display);font-weight:700;font-size:22px;text-align:center;margin:0 0 6px}
+.u2res{font-family:var(--display);font-weight:700;font-size:34px;text-align:center}
+.u2tb{border-collapse:separate;border-spacing:6px;font-family:var(--display);font-weight:700;text-align:center;margin:0 auto}
+.u2tb td{background:var(--panel);border:3px solid var(--line);border-radius:12px;font-size:30px;padding:4px 18px}
+.u2tb td.h{background:var(--violet-soft);border-color:var(--violet)}
+.u2tb td.x{color:var(--op-mul);background:none;border:0}
+table.t.u2anu td{font-size:22px;vertical-align:middle;padding:16px 12px}
+table.t.u2anu td.m{font-family:var(--display);font-weight:700;font-size:30px;white-space:nowrap}
+.u2bar text{font-family:var(--display);font-weight:700;fill:var(--ink)}
+.card .u2story{font-size:21px;margin:0;flex:1}
+.u2rc{display:flex;gap:24px;align-items:center;padding:14px 22px}
+.u2rc .u2res{flex:0 0 430px;text-align:left;font-size:32px;margin:0;white-space:nowrap}
+.slide .kira .mk-steps{font-size:18px}
+table.t.u2b td{font-size:24px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="deck" id="deck">
+
+<section class="slide title" data-title="Tajuk">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Matematik Tahun 3 · Unit 2</p>
+      <div class="big">2.1<br><span class="nm">Tambah</span></div>
+      <p style="font-size:28px">Tambah dua dan tiga nombor hingga 10 000.</p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">➕</div></div>
+  </div>
+</section>
+
+<section class="slide baru" data-title="Objektif">
+  <p class="kick">Hari ini kita belajar</p>
+  <h2>Saya boleh…</h2>
+  <div class="grid g3 ob3"><div class="card leaf"><h3>Dua nombor</h3><p>Tambah dalam bentuk lazim.</p></div><div class="card water"><h3>Tiga nombor</h3><p>Tambah dua nombor dahulu, kemudian nombor ketiga.</p></div><div class="card violet"><h3>Kumpul semula</h3><p>Pindahkan 1 ke tempat di sebelah kiri.</p></div></div>
+</section>
+
+<section class="slide" data-title="Tambah dua nombor">
+  <p class="kick">2.1 Tambah · SP 2.1.1</p>
+  <h2>2&nbsp;487 + 3&nbsp;643 = ?</h2>
+  <div class="row">
+    <div class="txt">
+      <ul>
+        <li>Susun digit ikut <b>nilai tempat</b>: sa di bawah sa.</li>
+        <li>Mula dari lajur <b class="pv-sa pvc">sa</b>.</li>
+        <li>Hasil 10 atau lebih? <b>Kumpul semula</b> 1 ke lajur di sebelah kiri.</li>
+      </ul>
+      <p class="note" style="font-size:19px">Semak: 2&nbsp;487 lebih kurang 2&nbsp;500, 3&nbsp;643 lebih kurang 3&nbsp;600. Jawapan lebih kurang 6&nbsp;100.</p>
+    </div>
+    <div class="fig"><div data-lazim="+" data-a="2487" data-b="3643"></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Tambah tiga nombor">
+  <p class="kick">2.1 Tambah · SP 2.1.2</p>
+  <h2>3&nbsp;893 + 46 + 4&nbsp;509 = ?</h2>
+  <p>Tambah dua nombor dahulu, kemudian tambah nombor ketiga.</p>
+  <div class="u2two">
+    <div><p class="u2cap">Langkah 1</p><div data-lazim="+" data-a="3893" data-b="46" data-teks="0"></div></div>
+    <div class="u2arr lk">→</div>
+    <div><p class="u2cap">Langkah 2</p><div data-lazim="+" data-a="3939" data-b="4509" data-teks="0"></div></div>
+  </div>
+  <p class="u2res lk">3&nbsp;893 + 46 + 4&nbsp;509 = <b style="color:var(--op-add)">8&nbsp;448</b></p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 1">
+  <p class="kick">Soalan modul · SP 2.1.1</p>
+  <h2 class="kc">Susun langkah menambah 3 568 + 2 754 secara bentuk lazim.</h2>
+  <p class="pil"><span class="nb">Puluh: 6 + 5 + 1 = 12, tulis 2, kumpul semula 1</span> <span class="nb">Sa: 8 + 4 = 12, tulis 2, kumpul semula 1</span> <span class="nb">Ribu: 3 + 2 + 1 = 6, jawapan 6 322</span> <span class="nb">Ratus: 5 + 7 + 1 = 13, tulis 3, kumpul semula 1</span></p><ol class="steps"><li class="lk"><span>Sa: 8 + 4 = 12, tulis 2, kumpul semula 1</span></li><li class="lk"><span>Puluh: 6 + 5 + 1 = 12, tulis 2, kumpul semula 1</span></li><li class="lk"><span>Ratus: 5 + 7 + 1 = 13, tulis 3, kumpul semula 1</span></li><li class="lk"><span>Ribu: 3 + 2 + 1 = 6, jawapan 6 322</span></li></ol>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 2">
+  <p class="kick">Soalan modul · SP 2.1.1</p>
+  <h2 class="kc">Hitung dan padankan hasil tambah.</h2>
+  <table class="t pd"><tr><td>1 674 + 3 025</td><td class="ar">→</td><td><b class="lk jw">4 699</b></td></tr><tr><td>2 583 + 1 867</td><td class="ar">→</td><td><b class="lk jw">4 450</b></td></tr><tr><td>5 746 + 548</td><td class="ar">→</td><td><b class="lk jw">6 294</b></td></tr><tr><td>4 009 + 3 792</td><td class="ar">→</td><td><b class="lk jw">7 801</b></td></tr></table><p class="ex lk">💡 1 674 + 3 025 = 4 699; 2 583 + 1 867 = 4 450; 5 746 + 548 = 6 294; 4 009 + 3 792 = 7 801.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 3">
+  <p class="kick">Soalan modul · SP 2.1.2</p>
+  <h2 class="kc">Tambah tiga nombor dalam dua langkah.</h2>
+  <p class="ms">3 627 + 485 + 2 356.<br>Langkah 1: 3 627 + 485 = <span class="kt"><b class="lk">4 112</b></span>.<br>Langkah 2: hasil langkah 1 + 2 356 = <span class="kt"><b class="lk">6 468</b></span>.</p><p class="ex lk">💡 3 627 + 485 = 4 112 (kumpul semula di lajur sa, puluh dan ratus). 4 112 + 2 356 = 6 468.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 4">
+  <p class="kick">Soalan modul · SP 2.1.2</p>
+  <h2 class="kc">Cari nombor yang hilang.</h2>
+  <p class="ms">2 205 + 1 432 + □ = 6 850.<br>Nilai □ ialah <span class="kt"><b class="lk">3 213</b></span>.</p><p class="ex lk">💡 2 205 + 1 432 = 3 637. 6 850 − 3 637 = 3 213. Semak: 2 205 + 1 432 + 3 213 = 6 850.</p>
+</section>
+
+<section class="slide title" data-title="Jom berlatih">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Syabas!</p>
+      <div class="big">Jom berlatih<br><span class="nm">2.1 Tambah</span></div>
+      <p style="font-size:26px">Buka latihan, pilih subtopik <b>2.1</b>, kemudian seret jawapan. Main juga di Makmal Matematik.</p>
+      <p class="btn"><a class="cta" href="../index.html#unit2">✏️ Latihan Unit 2</a> <a class="cta b2" href="unit2-21-ulangkaji.html">🎯 Ulang Kaji 2.1</a></p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">➕</div></div>
+  </div>
+</section>
+
+</div></div>
+<nav class="bar" aria-label="Kawalan slaid">
+  <button class="b" id="prev" aria-label="Slaid sebelum">‹</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button class="b" id="next" aria-label="Slaid seterusnya">›</button>
+  <button class="b stp" id="step" title="Tunjuk langkah seterusnya dalam slaid ini (→)">👣 Langkah</button>
+  <span class="ttl" id="ttl"></span>
+  <span class="prog" aria-hidden="true"><i id="prog"></i></span>
+  <button class="b hide-s" id="theme" title="Tukar tema">Tema</button>
+  <button class="b hide-s" id="print" title="Cetak atau simpan sebagai PDF">Cetak</button>
+  <button class="b" id="fs" title="Skrin penuh (F)" aria-label="Skrin penuh">⛶</button>
+  <a class="b hide-s" href="index.html#unit2" title="Senarai slaid semua subtopik">Semua slaid</a>
+  <a class="b" href="../index.html#unit2" title="Kembali ke latihan dan makmal">Latihan</a>
+</nav>
+<script src="../js/21-teras-makmal.js"></script>
+<script src="slaid.js"></script>
+</body>
+</html>

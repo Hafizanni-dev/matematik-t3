@@ -161,7 +161,7 @@ function render(){
   const act=!locked?`<button class="btn primary kl-check" id="klCheck" ${complete(q,ans)?'':'disabled'}>${PACE==='guru'?'Hantar jawapan':'Semak jawapan'}</button>`
     :PACE==='guru'?(mark?'<p class="kl-waitnext">Tunggu guru memaparkan soalan seterusnya…</p>':''):nextBtn(qi);
   main().innerHTML=nb(`<article class="kl-card kl-q" data-t="${q.t}">
-    <div class="kl-qhead"><span class="kl-num">Soalan ${pos(qi)+1} <small>/ ${N}</small></span>${TJUM&&endAt()!=null?`<span class="kl-tmr jum" id="klTmr" title="Baki masa kuiz"><i></i><b></b></span>`:deadline(qi)!=null&&!locked?`<span class="kl-tmr" id="klTmr"><i></i><b></b></span>`:''}<span class="kl-tag t-${q.t}">${tag}</span></div>
+    <div class="kl-qhead"><span class="kl-num">Soalan ${pos(qi)+1} <small>/ ${N}</small></span>${TJUM&&endAt()!=null?`<span class="kl-tmr jum" id="klTmr" title="Baki masa kuiz"><i></i><b></b></span>`:deadline(qi)!=null&&!locked?`<span class="kl-tmr" id="klTmr"><i></i><b></b></span>`:''}${q.pg?'<span class="kl-tag pg" title="Melebihi DSKP Tahun 3">Pengayaan</span>':''}<span class="kl-tag t-${q.t}">${tag}</span></div>
     <div class="kl-text">${q.q}</div>
     ${q.v?`<div class="kl-vis">${q.v}</div>`:''}
     <div class="kl-body">${body(q,qi,ans,locked,mark)}</div>

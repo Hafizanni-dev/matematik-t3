@@ -31,6 +31,7 @@ Q:[
 {s:'3.3',t:'pilih',q:'Berapakah peratus petak yang <b>berwarna</b>?',v:ratus(73,{warna:'#1FA37A'}),o:['73%','27%','7.3%','0.73%'],a:0,ex:'73 daripada 100 petak berwarna = 73%.'},
 {s:'3.3',t:'padan',q:'Padankan peratus dengan cara menyebutnya.',p:[['9%','sembilan peratus'],['90%','sembilan puluh peratus'],['19%','sembilan belas peratus'],['100%','seratus peratus']],x:['sembilan perseratus'],ex:'% dibaca "peratus": 9% sembilan peratus, 90% sembilan puluh peratus, 19% sembilan belas peratus, 100% seratus peratus.'},
 {s:'3.3',t:'isi',q:'Berapakah peratus petak yang <b>tidak</b> berwarna?',v:ratus(42,{warna:'#E8563A'}),a:'58',suf:'%',ex:'42 petak berwarna. Tidak berwarna = 100 − 42 = 58 petak = 58%.'},
+{s:'3.3',k:'3.3.2',t:'pilih',q:'<b>Enam puluh lima peratus</b> ditulis menggunakan simbol sebagai …',o:['65%','6.5%','56%','65/10'],a:0,ex:'Tulis nombor 65, kemudian simbol % (dibaca peratus): 65%.'},
 /* ---------- 3.4 Perkaitan ---------- */
 {s:'3.4',t:'padan',q:'Padankan pecahan perseratus dengan perpuluhan yang sama nilai.',p:[['3/100','0.03'],['30/100','0.3'],['33/100','0.33'],['13/100','0.13']],x:['3.0'],ex:'3/100 = 0.03; 30/100 = 0.30 = 0.3; 33/100 = 0.33; 13/100 = 0.13.'},
 {s:'3.4',t:'isi',q:'Lengkapkan.',text:'0.6 = {0}%<br>27% = {1} (perpuluhan)',a:['60','0.27'],ex:'0.6 = 0.60 = 60/100 = 60%. 27% = 27/100 = 0.27.'},

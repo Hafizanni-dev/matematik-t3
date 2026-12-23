@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slaid 8.2 Penyelesaian masalah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/matematik.css">
+<link rel="stylesheet" href="slaid.css">
+<link rel="stylesheet" href="slaid-subtopik.css">
+<style>
+.u8g{display:flex;justify-content:center}
+.u8g svg{display:block;height:auto;max-width:100%}
+.u8g svg text{font-family:var(--display);font-weight:700}
+.cb{color:#2F80ED}.cr{color:#E0661A}
+.yes{color:var(--leaf)}.no{color:var(--berry)}
+.pill8{display:inline-block;font-family:var(--display);font-weight:700;border-radius:999px;padding:2px 14px;color:#fff;font-size:22px;min-width:52px;text-align:center}
+.pill8.b{background:#2F80ED}.pill8.o{background:#E0661A}.pill8.g{background:#21A35B}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center;font-size:24px}
+.kv b{font-family:var(--display)}
+.ins{font-size:24px;line-height:1.5;margin:6px 0 0;padding-left:30px}
+.ins li{margin:4px 0}
+table.t.c td,table.t.c th{text-align:center}
+.cmp{width:170px;height:170px}
+.mini{font-size:22px}
+table.t td:first-child{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="deck" id="deck">
+
+<section class="slide title" data-title="Tajuk">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Matematik Tahun 3 · Unit 8</p>
+      <div class="big">8.2<br><span class="nm">Penyelesaian masalah</span></div>
+      <p style="font-size:28px">Selesaikan masalah harian tentang kedudukan.</p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">🗺️</div></div>
+  </div>
+</section>
+
+<section class="slide baru" data-title="Objektif">
+  <p class="kick">Hari ini kita belajar</p>
+  <h2>Saya boleh…</h2>
+  <div class="grid g3 ob3"><div class="card leaf"><h3>Ikut arahan</h3><p>Gerak mengikut arah dan bilangan petak.</p></div><div class="card water"><h3>Cari kedudukan</h3><p>Nyatakan tempat akhir.</p></div><div class="card violet"><h3>Kira petak</h3><p>Berapa petak ke kanan, berapa petak ke atas.</p></div></div>
+</section>
+
+<section class="slide" data-title="Selesai masalah">
+  <p class="kick">8.2 Penyelesaian masalah</p>
+  <h2>Pameran akuarium</h2>
+  <div class="row">
+    <div class="txt">
+      <ul class="steps">
+        <li><span>(a) Kedudukan udang dan kerang?</span> <span class="lk"><b class="no">E2</b> dan <b class="no">B4</b></span></li>
+        <li><span>(b) Huraikan kedudukan ketam.</span> <span class="lk"><b class="no">2 petak mengufuk, 2 petak mencancang</b></span></li>
+        <li><span>(c) Hidupan di sebelah timur ketam (baris sama)?</span> <span class="lk"><b class="no">Udang</b></span></li>
+        <li><span>(d) Lajur keempat, baris ketiga?</span> <span class="lk"><b class="no">Dolfin</b> (D3)</span></li>
+      </ul>
+    </div>
+    <div class="fig"><div class="u8g" data-grid="5,5" data-cs="68" data-o="A5:🐠/ikan E5:🦑/sotong B4:🐚/kerang D4:🐢/penyu D3:🐬/dolfin B2:🦀/ketam E2:🦐/udang C1:⭐/tapak_sulaiman"></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="KBAT jarak sama">
+  <p class="kick">8.2 KBAT · Bukan rutin</p>
+  <h2>Jarak yang sama dari tapak sulaiman</h2>
+  <div class="row">
+    <div class="txt">
+      <p>Tapak sulaiman ⭐ di <b>C1</b>. Hidupan manakah yang mempunyai jarak mengufuk dan mencancang yang sama?</p>
+      <ul class="steps">
+        <li class="lk"><span>🐠 Ikan: <b>2</b> petak ke kiri, <b>4</b> petak ke atas.</span></li>
+        <li class="lk"><span>🦑 Sotong: <b>2</b> petak ke kanan, <b>4</b> petak ke atas.</span></li>
+        <li class="lk"><span>Jawapan: <b class="no">ikan dan sotong</b>. (Kerang dan penyu juga: 1 petak mengufuk, 3 petak mencancang.)</span></li>
+      </ul>
+    </div>
+    <div class="fig"><div class="u8g" data-grid="5,5" data-cs="68" data-nop="1" data-path="C1>A1>A5|C1>E1>E5" data-pathlk="1" data-o="A5:🐠 E5:🦑 B4:🐚 D4:🐢 D3:🐬 B2:🦀 E2:🦐 C1:⭐"></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Gerak watak">
+  <p class="kick">8.2 Bergerak di atas grid</p>
+  <h2>Ke manakah kucing pergi?</h2>
+  <div class="row">
+    <div class="txt">
+      <p>Kucing 🐱 mula di <b>A1</b>. Ia bergerak <b>3 petak ke timur</b>, kemudian <b>2 petak ke utara</b>.</p>
+      <ul class="steps">
+        <li class="lk"><span>A1 → 3 petak ke timur (kanan) → <b>D1</b></span></li>
+        <li class="lk"><span>D1 → 2 petak ke utara (atas) → <b>D3</b></span></li>
+        <li class="lk"><span>Kucing sampai di <b class="no" style="font-size:34px">D3</b> ⭐</span></li>
+      </ul>
+      <p class="note">Timur: huruf bertambah. Utara: nombor bertambah.</p>
+    </div>
+    <div class="fig"><div class="u8g" data-grid="5,5" data-cs="72" data-hero="A1:🐱" data-path="A1>D1>D3" data-pathlk="1" data-o="D3:⭐"></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Cari harta">
+  <p class="kick">8.2 Main dan belajar</p>
+  <h2>📜 Peta harta karun</h2>
+  <div class="row">
+    <div class="txt">
+      <ol class="ins">
+        <li>Mula di <b>A1</b>.</li>
+        <li>Gerak <b>2 petak</b> ke <b>timur</b>.</li>
+        <li>Gerak <b>3 petak</b> ke <b>utara</b>.</li>
+        <li>Gerak <b>1 petak</b> ke <b>barat</b>.</li>
+        <li>Gali! 💎</li>
+      </ol>
+      <p class="lk" style="margin-top:10px">A1 → C1 → C4 → <b class="no" style="font-size:34px">B4</b></p>
+    </div>
+    <div class="fig"><div class="u8g" data-grid="6,5" data-cs="68" data-hero="A1:🧒" data-path="A1>C1>C4>B4" data-pathlk="1" data-o="E1:🌴 F4:🐚 D2:🌵 A5:🦜 E5:🌺 !B4:💎"></div></div>
+  </div>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 1">
+  <p class="kick">Soalan modul · SP 8.2.1</p>
+  <h2 class="kc">Huraikan kedudukan udang.</h2>
+  <div class="row rg"><div class="txt"><p class="ms">Huraikan kedudukan udang: udang berada di <span class="kt"><b class="lk">5</b></span> petak mengufuk dan <span class="kt"><b class="lk">2</b></span> petak mencancang dari titik P.</p><p class="ex lk">💡 E ialah lajur ke-5: 5 petak mengufuk. Baris 2: 2 petak mencancang.</p></div><div class="fig"><div class="u8g" data-grid="5,5" data-cs="64" data-o="A5:🐠/ikan E5:🦑/sotong B4:🐚/kerang D4:🐢/penyu D3:🐬/dolfin B2:🦀/ketam E2:🦐/udang C1:⭐/tapak_sulaiman"></div></div></div>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 2">
+  <p class="kick">Soalan modul · SP 8.2.1</p>
+  <h2 class="kc">Gunakan arah mata angin.</h2>
+  <div class="row rg"><div class="txt"><p class="ms">Hidupan yang berada 3 petak ke timur ketam ialah <span class="kt"><b class="lk">udang</b></span>. Hidupan yang berada 2 petak ke barat penyu ialah <span class="kt"><b class="lk">kerang</b></span>.</p><p class="ex lk">💡 Ketam B2 → 3 petak ke timur → E2 (udang). Penyu D4 → 2 petak ke barat → B4 (kerang).</p></div><div class="fig"><div class="u8g" data-grid="5,5" data-cs="64" data-o="A5:🐠/ikan E5:🦑/sotong B4:🐚/kerang D4:🐢/penyu D3:🐬/dolfin B2:🦀/ketam E2:🦐/udang C1:⭐/tapak_sulaiman"></div></div></div>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 3">
+  <p class="kick">Soalan modul · SP 8.2.1</p>
+  <h2 class="kc">Tapak sulaiman berada di C1. Kelaskan hidupan mengikut bilangan petak dari tapak sulaiman.</h2>
+  <div class="row rg"><div class="txt"><p class="pil"><span class="nb">Ikan</span> <span class="nb">Kerang</span> <span class="nb">Udang</span> <span class="nb">Sotong</span> <span class="nb">Penyu</span> <span class="nb">Dolfin</span></p><div class="grid g3"><div class="card leaf"><h3>2 petak mengufuk, 4 petak mencancang</h3><ul><li class="lk">Ikan</li><li class="lk">Sotong</li></ul></div><div class="card water"><h3>1 petak mengufuk, 3 petak mencancang</h3><ul><li class="lk">Kerang</li><li class="lk">Penyu</li></ul></div><div class="card violet"><h3>Bilangan petak lain</h3><ul><li class="lk">Udang</li><li class="lk">Dolfin</li></ul></div></div><p class="ex lk">💡 Ikan A5, sotong E5: 2 mengufuk, 4 mencancang. Kerang B4, penyu D4: 1 mengufuk, 3 mencancang. Udang E2 dan dolfin D3 mempunyai bilangan petak yang lain.</p></div><div class="fig"><div class="u8g" data-grid="5,5" data-cs="64" data-o="A5:🐠/ikan E5:🦑/sotong B4:🐚/kerang D4:🐢/penyu D3:🐬/dolfin B2:🦀/ketam E2:🦐/udang C1:⭐/tapak_sulaiman"></div></div></div>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 4">
+  <p class="kick">Soalan modul · SP 8.2.1</p>
+  <h2 class="kc">Cari harta karun!</h2>
+  <p class="ms">Peta harta: Mula di A1. Gerak 2 petak ke timur, 3 petak ke utara, kemudian 1 petak ke barat. Harta berada di <span class="kt"><b class="lk">B4</b></span>.</p><p class="ex lk">💡 A1 → 2 ke timur → C1 → 3 ke utara → C4 → 1 ke barat → B4.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 5">
+  <p class="kick">Soalan modul · SP 8.2.1</p>
+  <h2 class="kc">Kucing mula di B1. Ia bergerak 2 petak ke utara, 3 petak ke timur, kemudian 1 petak ke selatan. Susun kedudukan yang dilalui kucing.</h2>
+  <p class="pil"><span class="nb">B3</span> <span class="nb">B1</span> <span class="nb">E2</span> <span class="nb">E3</span></p><ol class="steps"><li class="lk"><span>B1</span></li><li class="lk"><span>B3</span></li><li class="lk"><span>E3</span></li><li class="lk"><span>E2</span></li></ol>
+</section>
+
+<section class="slide" data-title="Kuiz pantas">
+  <p class="kick">Uji minda</p>
+  <h2>Klik soalan untuk melihat jawapan</h2>
+  <div class="grid g2">
+    <div class="qz">
+      <details><summary>Paksi mengufuk ditanda dengan huruf atau nombor?</summary><p>Huruf (lajur): A, B, C…</p></details>
+      <details><summary>Timur sama dengan kiri atau kanan?</summary><p>Kanan</p></details>
+      <details><summary>4 petak ke kanan, 2 petak ke atas dari P ialah…</summary><p>D2</p></details>
+    </div>
+    <div class="qz">
+      <details><summary>Lajur ke-5, baris ke-3 ditulis…</summary><p>E3</p></details>
+      <details><summary>Mula di B2, gerak 2 petak ke utara. Di mana?</summary><p>B4</p></details>
+      <details><summary>Mula di D4, gerak 3 petak ke barat. Di mana?</summary><p>A4</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Rumusan">
+  <p class="kick">Rumusan</p>
+  <h2>Apa yang kita belajar</h2>
+  <div class="grid g2">
+    <div class="card water"><h3>Kedudukan</h3><ul><li>Kiri, kanan, atas, bawah</li><li>Utara = atas, selatan = bawah, timur = kanan, barat = kiri</li></ul></div>
+    <div class="card sun"><h3>Koordinat</h3><ul><li>Paksi mengufuk = lajur (huruf)</li><li>Paksi mencancang = baris (nombor)</li><li>Huruf dahulu, kemudian nombor: <b>C3</b></li></ul></div>
+    <div class="card leaf"><h3>Titik rujukan P</h3><ul><li>Kira ke kanan dahulu, kemudian ke atas</li><li>C3 = 3 petak mengufuk, 3 petak mencancang</li></ul></div>
+    <div class="card violet"><h3>Tips</h3><ul><li>Ikut arahan satu demi satu</li><li>Lukis anak panah pada grid</li></ul></div>
+  </div>
+</section>
+
+<section class="slide title" data-title="Jom berlatih">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Syabas!</p>
+      <div class="big">Jom berlatih<br><span class="nm">8.2 Penyelesaian masalah</span></div>
+      <p style="font-size:26px">Buka latihan, pilih subtopik <b>8.2</b>, kemudian seret jawapan. Main juga di Makmal Matematik.</p>
+      <p class="btn"><a class="cta" href="../index.html#unit8">✏️ Latihan Unit 8</a> <a class="cta b2" href="unit8-82-ulangkaji.html">🎯 Ulang Kaji 8.2</a></p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">🗺️</div></div>
+  </div>
+</section>
+
+</div></div>
+<nav class="bar" aria-label="Kawalan slaid">
+  <button class="b" id="prev" aria-label="Slaid sebelum">‹</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button class="b" id="next" aria-label="Slaid seterusnya">›</button>
+  <button class="b stp" id="step" title="Tunjuk langkah seterusnya dalam slaid ini (→)">👣 Langkah</button>
+  <span class="ttl" id="ttl"></span>
+  <span class="prog" aria-hidden="true"><i id="prog"></i></span>
+  <button class="b hide-s" id="theme" title="Tukar tema">Tema</button>
+  <button class="b hide-s" id="print" title="Cetak atau simpan sebagai PDF">Cetak</button>
+  <button class="b" id="fs" title="Skrin penuh (F)" aria-label="Skrin penuh">⛶</button>
+  <a class="b hide-s" href="index.html#unit8" title="Senarai slaid semua subtopik">Semua slaid</a>
+  <a class="b" href="../index.html#unit8" title="Kembali ke latihan dan makmal">Latihan</a>
+</nav>
+<script src="../js/21-teras-makmal.js"></script>
+<script>
+/* lukis grid kedudukan sebagai SVG.
+   data-grid="lajur,baris" data-cs=saiz petak, data-o="A4:🍍 B1:🥭/mangga C2:#Nama !D3:💎" (! = muncul dengan →),
+   data-hl="C3", data-cnt="C3" (anak panah dari P), data-cntlk, data-path="A1>D1>D3|…", data-pathlk,
+   data-hero="A1:🐱", data-ax (label paksi), data-p (label titik rujukan), data-nop (tiada P) */
+(function(){const NS='http://www.w3.org/2000/svg',LET='ABCDEF';
+  const S=(t,p,...k)=>{const e=document.createElementNS(NS,t);for(const a in p||{})if(p[a]!=null)e.setAttribute(a,p[a]);k.forEach(x=>e.append(x.nodeType?x:document.createTextNode(x)));return e;};
+  const parse=s=>{const m=/^([A-F])(\d)$/.exec(s);return m?[LET.indexOf(m[1]),+m[2]-1]:null;};
+  const COL=['#2F80ED','#E0661A','#21A35B','#8C5BE8','#E8384F'];
+  document.querySelectorAll('.u8g[data-grid]').forEach(e=>{const d=e.dataset;const [C,R]=d.grid.split(',').map(Number);const cs=+d.cs||64,ax=!!d.ax;
+    const L=ax?84:48,T=14,B=ax?70:48,W=L+C*cs+16,H=T+R*cs+B,base=T+R*cs;
+    const X=c=>L+c*cs+cs/2,Y=r=>T+(R-1-r)*cs+cs/2;
+    const sv=S('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Grid kedudukan'});sv.style.width=W+'px';
+    const arrow=(x1,y1,x2,y2,col,txt,lk,sd=1)=>{const g=S('g',lk?{class:'lk'}:{});const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,ex=x2-ux*14,ey=y2-uy*14;
+      g.append(S('line',{x1,y1,x2:ex,y2:ey,stroke:col,'stroke-width':6,'stroke-linecap':'round'}),S('path',{d:`M${x2} ${y2} L${ex-uy*10} ${ey+ux*10} L${ex+uy*10} ${ey-ux*10}Z`,fill:col}));
+      if(txt){const mx=(x1+x2)/2-uy*18*sd,my=(y1+y2)/2+ux*18*sd;g.append(S('rect',{x:mx-16,y:my-13,width:32,height:26,rx:13,fill:col}),S('text',{x:mx,y:my+7,'text-anchor':'middle','font-size':18,fill:'#fff'},txt));}
+      sv.append(g);return g;};
+    for(let c=0;c<C;c++)for(let r=0;r<R;r++)sv.append(S('rect',{x:L+c*cs,y:T+(R-1-r)*cs,width:cs,height:cs,fill:'var(--panel)',stroke:'var(--line)','stroke-width':2}));
+    sv.append(S('rect',{x:L,y:T,width:C*cs,height:R*cs,fill:'none',stroke:'var(--ink)','stroke-width':3,rx:3}));
+    for(let c=0;c<C;c++)sv.append(S('text',{x:X(c),y:base+30,'text-anchor':'middle','font-size':24,fill:'#2F80ED'},LET[c]));
+    for(let r=0;r<R;r++)sv.append(S('text',{x:L-22,y:Y(r)+8,'text-anchor':'middle','font-size':24,fill:'#E0661A'},String(r+1)));
+    if(ax){sv.append(S('text',{x:L+C*cs/2,y:base+60,'text-anchor':'middle','font-size':17,fill:'var(--muted)'},'Paksi mengufuk: lajur →'));
+      sv.append(S('text',{transform:`translate(22 ${T+R*cs/2}) rotate(-90)`,'text-anchor':'middle','font-size':17,fill:'var(--muted)'},'Paksi mencancang: baris →'));}
+    (d.hl||'').split(' ').filter(Boolean).forEach(k=>{const p=parse(k);if(p)sv.append(S('rect',{x:L+p[0]*cs+4,y:T+(R-1-p[1])*cs+4,width:cs-8,height:cs-8,rx:9,fill:'#21A35B','fill-opacity':.18,stroke:'#21A35B','stroke-width':4}));});
+    if(!d.nop){sv.append(S('circle',{cx:L,cy:base,r:7,fill:'var(--ink)'}));sv.append(S('text',{x:L-8,y:base+26,'text-anchor':'end','font-size':d.p?15:22,fill:'var(--ink)'},d.p||'P'));}
+    (d.o||'').split(' ').filter(Boolean).forEach(tok=>{let lk=false;if(tok[0]==='!'){lk=true;tok=tok.slice(1);}const i=tok.indexOf(':'),p=parse(tok.slice(0,i));if(!p)return;let v=tok.slice(i+1);
+      const g=S('g',lk?{class:'lk'}:{});
+      if(v[0]==='#'){g.append(S('text',{x:X(p[0]),y:Y(p[1])+7,'text-anchor':'middle','font-size':Math.min(22,cs*.3),fill:'var(--ink)'},v.slice(1)));}
+      else{const sl=v.indexOf('/');const em=sl<0?v:v.slice(0,sl),nm=sl<0?'':v.slice(sl+1).replace(/_/g,' ');
+        g.append(S('text',{x:X(p[0]),y:Y(p[1])+(nm?cs*.12:cs*.2),'text-anchor':'middle','font-size':cs*(nm?.46:.56)},em));
+        if(nm)g.append(S('text',{x:X(p[0]),y:Y(p[1])+cs*.4,'text-anchor':'middle','font-size':Math.min(15,cs*.17),fill:'var(--muted)'},nm));}
+      sv.append(g);});
+    if(d.cnt){const p=parse(d.cnt),lk=!!d.cntlk;const yb=base;arrow(L,yb,X(p[0]),yb,'#2F80ED',String(p[0]+1),lk,-1);arrow(X(p[0]),yb,X(p[0]),Y(p[1])+cs*.3,'#E0661A',String(p[1]+1),lk);
+      const h=S('rect',{x:L+p[0]*cs+4,y:T+(R-1-p[1])*cs+4,width:cs-8,height:cs-8,rx:9,fill:'#21A35B','fill-opacity':.18,stroke:'#21A35B','stroke-width':4});if(lk)h.setAttribute('class','lk');sv.append(h);}
+    (d.path||'').split('|').filter(Boolean).forEach((pth,pi)=>{const pts=pth.split('>').map(parse);for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],n=Math.abs(b[0]-a[0])+Math.abs(b[1]-a[1]);
+      arrow(X(a[0]),Y(a[1]),X(b[0]),Y(b[1]),COL[(pi*2+i-1)%COL.length],String(n),!!d.pathlk);}});
+    if(d.hero){const [k,em]=d.hero.split(':'),p=parse(k);sv.append(S('circle',{cx:X(p[0]),cy:Y(p[1]),r:cs*.34,fill:'#FFF4C7',stroke:'#F5C33B','stroke-width':3}),S('text',{x:X(p[0]),y:Y(p[1])+cs*.15,'text-anchor':'middle','font-size':cs*.42},em));}
+    e.replaceChildren(sv);});
+})();
+</script>
+<script src="slaid.js"></script>
+</body>
+</html>

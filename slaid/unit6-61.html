@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slaid 6.1 Panjang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/matematik.css">
+<link rel="stylesheet" href="slaid.css">
+<link rel="stylesheet" href="slaid-subtopik.css">
+<style>
+/* tambahan Unit 6 (pita ukur, penimbang, jag, bentuk lazim berunit) */
+.kol{border-collapse:collapse;font-family:var(--display);font-weight:700;font-size:34px}
+.kol th{font-size:17px;color:#fff;padding:3px 12px;border-radius:8px 8px 0 0}
+.kol th.b{background:var(--water)}.kol th.k{background:var(--soil)}
+.kol td{padding:2px 14px;text-align:center;min-width:70px}
+.kol td.op{color:var(--leaf);min-width:30px}.kol td.op.sub{color:var(--berry)}.kol td.op.mul{color:var(--water)}
+.kol tr.ul td:nth-child(2),.kol tr.ul td:nth-child(3){border-bottom:3px solid var(--ink)}
+.kol tr.dl td:nth-child(2),.kol tr.dl td:nth-child(3){border-bottom:6px double var(--ink);color:var(--water)}
+.kol td.nt{font-family:var(--body);font-weight:400;font-size:19px;text-align:left;color:var(--muted);min-width:0}
+.kol td.nt b{color:var(--ink)}
+.kol td.x{text-decoration:line-through;text-decoration-color:var(--berry);color:var(--muted)}
+.kol .sm{font-size:22px;color:var(--berry)}
+.kol.s{font-size:28px}.kol.s td{padding:1px 10px;min-width:56px}
+.big2,.card p.big2{font-family:var(--display);font-weight:700;font-size:30px;margin:4px 0}
+.rel{font-family:var(--display);font-weight:700;text-align:center}
+.rel .u{font-size:40px}
+.rel .ar{display:flex;justify-content:center;gap:18px;font-size:20px}
+.rel .ar span{padding:2px 12px;border-radius:999px;color:#fff}
+.zero{color:var(--berry);text-decoration:underline wavy}
+.fig svg text{font-family:var(--display);font-weight:700}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="deck" id="deck">
+
+<section class="slide title" data-title="Tajuk">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Matematik Tahun 3 · Unit 6</p>
+      <div class="big">6.1<br><span class="nm">Panjang</span></div>
+      <p style="font-size:28px">Ukur, tukar unit dan kira panjang dalam m dan cm.</p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">📏</div></div>
+  </div>
+</section>
+
+<section class="slide baru" data-title="Objektif">
+  <p class="kick">Hari ini kita belajar</p>
+  <h2>Saya boleh…</h2>
+  <div class="grid g3 ob3"><div class="card leaf"><h3>Ukur</h3><p>Baca pita ukur dan pembaris.</p></div><div class="card water"><h3>Tukar unit</h3><p>1 m = 100 cm</p></div><div class="card violet"><h3>Kira</h3><p>Tambah, tolak, darab dan bahagi panjang.</p></div></div>
+</section>
+
+<section class="slide" data-title="Perkaitan unit">
+  <p class="kick">Ingat tiga perkaitan ini!</p>
+  <h2>Unit besar ↔ unit kecil</h2>
+  <div class="grid g3" style="gap:18px">
+    <div class="card water rel"><div style="font-size:56px">📏</div><p class="u">1 m = 100 cm</p>
+      <div class="ar"><span style="background:var(--water)">m → cm: × 100</span></div><div class="ar" style="margin-top:6px"><span style="background:var(--soil)">cm → m: ÷ 100</span></div></div>
+    <div class="card violet rel"><div style="font-size:56px">⚖️</div><p class="u">1 kg = 1 000 g</p>
+      <div class="ar"><span style="background:var(--violet)">kg → g: × 1 000</span></div><div class="ar" style="margin-top:6px"><span style="background:var(--soil)">g → kg: ÷ 1 000</span></div></div>
+    <div class="card leaf rel"><div style="font-size:56px">🥛</div><p class="u">1 ℓ = 1 000 mℓ</p>
+      <div class="ar"><span style="background:var(--leaf)">ℓ → mℓ: × 1 000</span></div><div class="ar" style="margin-top:6px"><span style="background:var(--soil)">mℓ → ℓ: ÷ 1 000</span></div></div>
+  </div>
+  <p class="lk" style="font-size:24px;margin-top:22px">Unit besar → unit kecil: <b>darab</b>. Unit kecil → unit besar: <b>bahagi</b>. Unit besar ialah m, kg dan ℓ.</p>
+</section>
+
+<section class="slide" data-title="Membaca pita ukur">
+  <p class="kick">6.1 Panjang</p>
+  <h2>Membaca pita ukur</h2>
+  <div class="fig" style="justify-content:center">
+    <svg viewBox="0 0 1000 200" width="1060" height="212" role="img" aria-label="Pita ukur dari 1 m hingga 2 m, reben berakhir pada 145 cm">
+      <rect x="20" y="96" width="960" height="80" rx="8" fill="#FFD43B" stroke="#B38600" stroke-width="3"/>
+      <g stroke="#3A2C00">
+        <path d="M40 96v34M130 96v34M220 96v34M310 96v34M400 96v34M490 96v34M580 96v34M670 96v34M760 96v34M850 96v34M940 96v34" stroke-width="3"/>
+        <path d="M85 96v22M175 96v22M265 96v22M355 96v22M445 96v22M535 96v22M625 96v22M715 96v22M805 96v22M895 96v22" stroke-width="2"/>
+      </g>
+      <g font-size="22" fill="#3A2C00" text-anchor="middle"><text x="130" y="158">110</text><text x="220" y="158">120</text><text x="310" y="158">130</text><text x="400" y="158">140</text><text x="490" y="158">150</text><text x="580" y="158">160</text><text x="670" y="158">170</text><text x="760" y="158">180</text><text x="850" y="158">190</text></g>
+      <rect x="22" y="140" width="60" height="30" rx="7" fill="#E8384F"/><text x="52" y="162" font-size="20" fill="#fff" text-anchor="middle">1 m</text>
+      <rect x="912" y="140" width="66" height="30" rx="7" fill="#E8384F"/><text x="945" y="162" font-size="20" fill="#fff" text-anchor="middle">2 m</text>
+      <path d="M20 62 l10 -8 l-10 -8 l10 -8" stroke="#E8384F" stroke-width="4" fill="none"/>
+      <rect x="28" y="44" width="417" height="22" rx="5" fill="#E8384F"/>
+      <line x1="445" y1="30" x2="445" y2="186" stroke="#2F80ED" stroke-width="4"/>
+      <text x="445" y="22" font-size="24" fill="#2F80ED" text-anchor="middle">hujung reben</text>
+    </svg>
+  </div>
+  <ol class="steps">
+    <li class="lk"><span>Reben melepasi tanda <b>1 m</b>. 1 m = <b>100 cm</b>.</span></li>
+    <li class="lk"><span>Selepas 1 m, kira lagi: 140, kemudian 5 garis kecil → <b>45 cm</b>.</span></li>
+    <li class="lk"><span>Panjang reben = <b>1 m 45 cm</b> = 100 cm + 45 cm = <b>145 cm</b>.</span></li>
+  </ol>
+</section>
+
+<section class="slide" data-title="Tukar m dan cm">
+  <p class="kick">6.1 Tukar unit panjang</p>
+  <h2>m ↔ cm</h2>
+  <div class="grid g2" style="gap:28px">
+    <div class="card water">
+      <h3>4 m 35 cm = ? cm</h3>
+      <p class="lk">4 m = 4 × 100 = <b>400 cm</b></p>
+      <p class="lk">400 cm + 35 cm = <b>435 cm</b></p>
+      <h3 class="lk" style="margin-top:14px">4 m 6 cm = ? cm</h3>
+      <p class="lk">400 + 6 = <b>4<span class="zero">0</span>6 cm</b> (bukan 46 cm!)</p>
+    </div>
+    <div class="card soil">
+      <h3>2 309 cm = ? m ? cm</h3>
+      <p class="lk">2 309 ÷ 100 = <b>23 baki 9</b></p>
+      <p class="lk">23 kumpulan 100 cm = <b>23 m</b>, baki <b>9 cm</b></p>
+      <p class="lk big2">2 309 cm = 23 m 9 cm</p>
+      <p class="lk" style="font-size:20px">Petua: <b>2 digit terakhir</b> ialah cm → 23<b style="color:var(--soil)">09</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Tambah panjang">
+  <p class="kick">6.1 Tambah panjang</p>
+  <h2>4 m 28 cm + 2 m 85 cm</h2>
+  <table class="kol">
+    <tr><th></th><th class="b">m</th><th class="k">cm</th><th></th></tr>
+    <tr><td></td><td>4</td><td>28</td><td></td></tr>
+    <tr class="ul"><td class="op">+</td><td>2</td><td>85</td><td></td></tr>
+    <tr class="lk"><td></td><td>6</td><td>113</td><td class="nt">cm: 28 + 85 = <b>113 cm</b>; m: 4 + 2 = <b>6 m</b></td></tr>
+    <tr class="lk"><td></td><td class="sm">+ 1</td><td class="sm">− 100</td><td class="nt">113 cm lebih daripada 100. <b>100 cm = 1 m</b> (kumpul semula)</td></tr>
+    <tr class="lk dl"><td></td><td>7</td><td>13</td><td class="nt">Jawapan: <b>7 m 13 cm</b></td></tr>
+  </table>
+  <p class="note">Tiga ukuran? Tambah dua dahulu, kemudian tambah ukuran ketiga. cm hanya sampai 99!</p>
+</section>
+
+<section class="slide" data-title="Tolak panjang">
+  <p class="kick">6.1 Tolak panjang</p>
+  <h2>46 m 2 cm − 19 m 37 cm</h2>
+  <table class="kol">
+    <tr><th></th><th class="b">m</th><th class="k">cm</th><th></th></tr>
+    <tr><td></td><td>46</td><td>2</td><td></td></tr>
+    <tr class="ul"><td class="op sub">−</td><td>19</td><td>37</td><td></td></tr>
+    <tr class="lk"><td></td><td class="sm">45</td><td class="sm">102</td><td class="nt">2 cm tidak cukup. <b>Pinjam 1 m = 100 cm</b>: 100 + 2 = 102</td></tr>
+    <tr class="lk"><td></td><td></td><td>65</td><td class="nt">cm: 102 − 37 = <b>65</b></td></tr>
+    <tr class="lk dl"><td></td><td>26</td><td>65</td><td class="nt">m: 45 − 19 = <b>26</b>. Jawapan: <b>26 m 65 cm</b></td></tr>
+  </table>
+  <p class="lk" style="font-size:22px;margin-top:12px">Tolak berturut-turut: 50 m 40 cm − 12 m 25 cm − 8 m 30 cm → tolak dari <b>kiri ke kanan</b> = 38 m 15 cm − 8 m 30 cm = <b>29 m 85 cm</b></p>
+</section>
+
+<section class="slide" data-title="Darab dan bahagi panjang">
+  <p class="kick">6.1 Darab dan bahagi panjang</p>
+  <h2>Dengan nombor satu digit</h2>
+  <div class="grid g2" style="gap:28px;align-items:start">
+    <div>
+      <h3>3 × 87 cm</h3>
+      <div data-lazim="*" data-a="87" data-b="3" data-kecil="1" data-teks="0"></div>
+      <p class="lk" style="font-size:21px">261 cm = 200 cm + 61 cm = <b>2 m 61 cm</b></p>
+    </div>
+    <div>
+      <h3>5 m 68 cm ÷ 2</h3>
+      <ol class="steps">
+        <li class="lk"><span>m: 5 ÷ 2 = <b>2</b> baki <b>1 m</b></span></li>
+        <li class="lk"><span>Baki 1 m = 100 cm. 100 + 68 = <b>168 cm</b></span></li>
+        <li class="lk"><span>cm: 168 ÷ 2 = <b>84</b></span></li>
+        <li class="lk"><span>Jawapan: <b>2 m 84 cm</b></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 1">
+  <p class="kick">Soalan modul · SP 6.1.1</p>
+  <h2 class="kc">Padankan panjang yang sama.</h2>
+  <table class="t pd"><tr><td>1 m</td><td class="ar">→</td><td><b class="lk jw">100 cm</b></td></tr><tr><td>4 m 6 cm</td><td class="ar">→</td><td><b class="lk jw">406 cm</b></td></tr><tr><td>4 m 60 cm</td><td class="ar">→</td><td><b class="lk jw">460 cm</b></td></tr><tr><td>600 cm</td><td class="ar">→</td><td><b class="lk jw">6 m</b></td></tr></table><p class="ex lk">💡 1 m = 100 cm; 4 m 6 cm = 400 + 6 = 406 cm; 4 m 60 cm = 460 cm; 600 cm = 6 m.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 2">
+  <p class="kick">Soalan modul · SP 6.1.1</p>
+  <h2 class="kc">Tukar cm kepada m dan cm.</h2>
+  <p class="ms">2 309 cm = <span class="kt"><b class="lk">23</b></span> m <span class="kt"><b class="lk">9</b></span> cm</p><p class="ex lk">💡 2 309 ÷ 100 = 23 baki 9. Jadi 2 309 cm = 23 m 9 cm.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 3">
+  <p class="kick">Soalan modul · SP 6.1.2</p>
+  <h2 class="kc">Tambah dan kumpul semula.</h2>
+  <p class="ms">4 m 28 cm + 2 m 85 cm = 6 m <span class="kt"><b class="lk">113</b></span> cm = <span class="kt"><b class="lk">7 m 13 cm</b></span></p><p class="ex lk">💡 28 + 85 = 113 cm = 1 m 13 cm. 4 + 2 + 1 = 7 m. Jawapan: 7 m 13 cm.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 4">
+  <p class="kick">Soalan modul · SP 6.1.2</p>
+  <h2 class="kc">Tambah tiga ukuran panjang.</h2>
+  <p class="ms">Tiga helai reben berukuran 1 m 65 cm, 2 m 48 cm dan 75 cm.<br>Langkah 1: 1 m 65 cm + 2 m 48 cm = <span class="kt"><b class="lk">4 m 13 cm</b></span>.<br>Langkah 2: tambah 75 cm = <span class="kt"><b class="lk">4 m 88 cm</b></span>.</p><p class="ex lk">💡 65 + 48 = 113 cm = 1 m 13 cm, jadi 1 + 2 + 1 = 4 m 13 cm. 4 m 13 cm + 75 cm = 4 m 88 cm.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 5">
+  <p class="kick">Soalan modul · SP 6.1.3</p>
+  <h2 class="kc">Susun langkah untuk mengira 50 m 40 cm − 12 m 25 cm − 8 m 30 cm.</h2>
+  <p class="pil"><span class="nb">15 cm kurang daripada 30 cm. Pinjam 1 m: 37 m 115 cm</span> <span class="nb">50 m 40 cm − 12 m 25 cm = 38 m 15 cm</span> <span class="nb">Jawapan: 29 m 85 cm</span> <span class="nb">115 − 30 = 85 cm; 37 − 8 = 29 m</span></p><ol class="steps"><li class="lk"><span>50 m 40 cm − 12 m 25 cm = 38 m 15 cm</span></li><li class="lk"><span>15 cm kurang daripada 30 cm. Pinjam 1 m: 37 m 115 cm</span></li><li class="lk"><span>115 − 30 = 85 cm; 37 − 8 = 29 m</span></li><li class="lk"><span>Jawapan: 29 m 85 cm</span></li></ol>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 6">
+  <p class="kick">Soalan modul · SP 6.1.5</p>
+  <h2 class="kc">Bahagi panjang.</h2>
+  <p class="ms">5 m 68 cm ÷ 2 = <span class="kt"><b class="lk">2 m 84 cm</b></span></p><p class="ex lk">💡 5 ÷ 2 = 2 baki 1. 100 + 68 = 168 cm; 168 ÷ 2 = 84 cm. Jawapan: 2 m 84 cm.</p>
+</section>
+
+<section class="slide title" data-title="Jom berlatih">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Syabas!</p>
+      <div class="big">Jom berlatih<br><span class="nm">6.1 Panjang</span></div>
+      <p style="font-size:26px">Buka latihan, pilih subtopik <b>6.1</b>, kemudian seret jawapan. Main juga di Makmal Matematik.</p>
+      <p class="btn"><a class="cta" href="../index.html#unit6">✏️ Latihan Unit 6</a> <a class="cta b2" href="unit6-61-ulangkaji.html">🎯 Ulang Kaji 6.1</a></p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">📏</div></div>
+  </div>
+</section>
+
+</div></div>
+<nav class="bar" aria-label="Kawalan slaid">
+  <button class="b" id="prev" aria-label="Slaid sebelum">‹</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button class="b" id="next" aria-label="Slaid seterusnya">›</button>
+  <button class="b stp" id="step" title="Tunjuk langkah seterusnya dalam slaid ini (→)">👣 Langkah</button>
+  <span class="ttl" id="ttl"></span>
+  <span class="prog" aria-hidden="true"><i id="prog"></i></span>
+  <button class="b hide-s" id="theme" title="Tukar tema">Tema</button>
+  <button class="b hide-s" id="print" title="Cetak atau simpan sebagai PDF">Cetak</button>
+  <button class="b" id="fs" title="Skrin penuh (F)" aria-label="Skrin penuh">⛶</button>
+  <a class="b hide-s" href="index.html#unit6" title="Senarai slaid semua subtopik">Semua slaid</a>
+  <a class="b" href="../index.html#unit6" title="Kembali ke latihan dan makmal">Latihan</a>
+</nav>
+<script>
+/* Unit 6: lukis garis skala penimbang dail 5 kg (#u6dial) */
+(function(){
+  const g=document.getElementById('u6dial');if(!g)return;const NS='http://www.w3.org/2000/svg',cx=160,cy=212,R=106;let s='';
+  for(let i=0;i<50;i++){const a=i/50*2*Math.PI,big=i%10===0,mid=i%5===0,r2=R-(big?18:mid?12:7);
+    s+=`<line x1="${(cx+Math.sin(a)*R).toFixed(1)}" y1="${(cy-Math.cos(a)*R).toFixed(1)}" x2="${(cx+Math.sin(a)*r2).toFixed(1)}" y2="${(cy-Math.cos(a)*r2).toFixed(1)}" stroke="#1A2433" stroke-width="${big?3:mid?2:1}"/>`;
+    if(big)s+=`<text x="${(cx+Math.sin(a)*(R-36)).toFixed(1)}" y="${(cy-Math.cos(a)*(R-36)+6).toFixed(1)}" text-anchor="middle" font-size="17" fill="#1A2433">${i?i/10+' kg':'0'}</text>`;}
+  g.innerHTML=s;void NS;
+})();
+</script>
+<script src="../js/21-teras-makmal.js"></script>
+<script src="slaid.js"></script>
+</body>
+</html>

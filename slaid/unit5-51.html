@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slaid 5.1 Waktu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/matematik.css">
+<link rel="stylesheet" href="slaid.css">
+<link rel="stylesheet" href="slaid-subtopik.css">
+<style>
+/* tambahan Unit 5 (jam, kalendar, bentuk lazim berunit) */
+.jam svg{display:block}
+.jam .fc{fill:var(--slide);stroke:var(--water);stroke-width:8}
+.jam .tk{stroke:var(--muted);stroke-width:1.6}.jam .tk.b{stroke:var(--ink);stroke-width:3.6}
+.jam text{font-family:var(--display);font-weight:700;font-size:23px;fill:var(--ink)}
+.jam .hh{stroke:var(--soil);stroke-width:10;stroke-linecap:round}.jam .mh{stroke:var(--water);stroke-width:6.5;stroke-linecap:round}
+.jam .pin{fill:var(--ink)}
+.dig{display:inline-flex;align-items:baseline;gap:10px;background:#132033;color:#7CFFB2;font-family:var(--display);font-weight:700;border-radius:14px;padding:4px 18px;border:3px solid #33476B}
+.dig b{font-size:46px}.dig i{font-style:normal;color:#FFE08A;font-size:22px}
+.kal{border-collapse:separate;border-spacing:4px;font-family:var(--display);font-weight:700}
+.kal th{background:var(--water);color:#fff;font-size:15px;padding:4px 6px;border-radius:8px}
+.kal th:first-child{background:var(--berry)}
+.kal td{width:62px;height:44px;background:var(--panel);border:2px solid var(--line);border-radius:10px;font-size:20px;vertical-align:top;padding:2px 7px;position:relative}
+.kal td.e{background:none;border:none}
+.kal td.sun{color:var(--berry)}
+.kal td.hi{background:var(--leaf-soft);border-color:var(--leaf)}
+.kal td.tg{background:var(--sun-soft);border-color:var(--sun);box-shadow:0 0 0 3px var(--sun)}
+.kal td small{display:block;font-size:10px;line-height:1;color:var(--berry)}
+.kol{border-collapse:collapse;font-family:var(--display);font-weight:700;font-size:34px}
+.kol th{font-size:17px;color:#fff;padding:3px 12px;border-radius:8px 8px 0 0}
+.kol th.j{background:var(--water)}.kol th.m{background:var(--soil)}
+.kol td{padding:2px 14px;text-align:center;min-width:70px}
+.kol td.op{color:var(--leaf);min-width:30px}.kol td.op.sub{color:var(--berry)}.kol td.op.mul{color:var(--water)}
+.kol tr.ul td:nth-child(2),.kol tr.ul td:nth-child(3){border-bottom:3px solid var(--ink)}
+.kol tr.dl td:nth-child(2),.kol tr.dl td:nth-child(3){border-bottom:6px double var(--ink);color:var(--water)}
+.kol td.nt{font-family:var(--body);font-weight:400;font-size:20px;text-align:left;color:var(--muted);min-width:0}
+.kol td.nt b{color:var(--ink)}
+.kol td.x{text-decoration:line-through;text-decoration-color:var(--berry);color:var(--muted)}
+.kol .sm{font-size:22px;color:var(--berry)}
+.pill5{display:inline-block;font-family:var(--display);font-weight:700;border-radius:999px;padding:2px 14px;color:#fff}
+.bar5{display:flex;gap:3px;padding:3px;border:3px solid var(--water);border-radius:10px;width:fit-content}
+.bar5 i{display:block;width:9px;height:34px;border-radius:3px;background:var(--water)}
+.bar5.p{border-color:var(--soil)}.bar5.p i{background:var(--soil)}.bar5.p i.o{background:var(--soil-soft)}
+.big2,.card p.big2{font-family:var(--display);font-weight:700;font-size:30px;margin:4px 0}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="deck" id="deck">
+
+<section class="slide title" data-title="Tajuk">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Matematik Tahun 3 · Unit 5</p>
+      <div class="big">5.1<br><span class="nm">Waktu</span></div>
+      <p style="font-size:28px">Baca jam dan jadual waktu dalam sistem 12 jam.</p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">🕒</div></div>
+  </div>
+</section>
+
+<section class="slide baru" data-title="Objektif">
+  <p class="kick">Hari ini kita belajar</p>
+  <h2>Saya boleh…</h2>
+  <div class="grid g3 ob3"><div class="card leaf"><h3>Baca jam</h3><p>Baca jarum pendek dan jarum panjang.</p></div><div class="card water"><h3>Sistem 12 jam</h3><p>Guna pagi, tengah hari, petang dan malam.</p></div><div class="card violet"><h3>Jadual waktu</h3><p>Cari waktu mula dan waktu tamat.</p></div></div>
+</section>
+
+<section class="slide" data-title="Sistem 12 jam">
+  <p class="kick">5.1 Waktu dalam jam dan minit</p>
+  <h2>Pagi, tengah hari, petang, malam</h2>
+  <div class="grid g4" style="gap:16px;margin-bottom:18px">
+    <div class="card sun" style="text-align:center"><div style="font-size:48px">🌅</div><h3>Pagi</h3><p>selepas 12 tengah malam hingga sebelum 12 tengah hari</p><p class="big2">7:15 pagi</p></div>
+    <div class="card leaf" style="text-align:center"><div style="font-size:48px">☀️</div><h3>Tengah hari</h3><p>sekitar pukul 12 hingga 1 lebih</p><p class="big2">1:00 tengah hari</p></div>
+    <div class="card soil" style="text-align:center"><div style="font-size:48px">🌇</div><h3>Petang</h3><p>selepas tengah hari hingga senja</p><p class="big2">5:30 petang</p></div>
+    <div class="card violet" style="text-align:center"><div style="font-size:48px">🌙</div><h3>Malam</h3><p>selepas senja hingga 12 tengah malam</p><p class="big2">9:30 malam</p></div>
+  </div>
+  <p class="lk" style="font-size:24px">🕛 <b>12:00 tengah malam</b> ialah permulaan hari baharu. Sistem 12 jam guna perkataan <b>pagi / tengah hari / petang / malam</b>.</p>
+</section>
+
+<section class="slide" data-title="Membaca jam">
+  <p class="kick">5.1 Waktu dalam jam dan minit</p>
+  <h2>Membaca jam analog</h2>
+  <div class="row">
+    <div class="fig"><div class="jam" data-jam="3:30" data-size="360"></div></div>
+    <div class="txt">
+      <ol class="steps">
+        <li class="lk"><span><b style="color:var(--soil)">Jarum pendek</b> (jam) sudah melepasi 3 → pukul <b>3</b>.</span></li>
+        <li class="lk"><span><b style="color:var(--water)">Jarum panjang</b> (minit) menunjuk 6 → kira 5, 10, 15, 20, 25, 30 → <b>30 minit</b>.</span></li>
+        <li class="lk"><span>Waktu murid pulang dari sekolah → sebelah <b>petang</b>.</span></li>
+        <li class="lk"><span>Jawapan: <span class="dig"><b>3:30</b><i>petang</i></span></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Jadual waktu">
+  <p class="kick">5.1 Jadual waktu</p>
+  <h2>Jadual Hari Sukan</h2>
+  <div class="row" style="align-items:flex-start">
+    <div class="txt">
+      <table class="t">
+        <thead><tr><th>Waktu</th><th>Aktiviti</th></tr></thead>
+        <tbody>
+          <tr><td>7:30 pagi</td><td>Perhimpunan</td></tr>
+          <tr><td>8:00 pagi</td><td>Perbarisan rumah sukan</td></tr>
+          <tr class="hi"><td>9:15 pagi</td><td>Acara balapan</td></tr>
+          <tr><td>11:45 pagi</td><td>Penyampaian hadiah</td></tr>
+          <tr><td>12:30 tengah hari</td><td>Bersurai</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="txt" style="flex:1">
+      <div class="qz">
+        <details><summary>Bilakah acara balapan bermula?</summary><p>9:15 pagi</p></details>
+        <details><summary>Aktiviti <i>sebelum</i> acara balapan?</summary><p>Perbarisan rumah sukan (8:00 pagi)</p></details>
+        <details><summary>Aktiviti <i>selepas</i> acara balapan?</summary><p>Penyampaian hadiah (11:45 pagi)</p></details>
+        <details><summary>Pukul berapakah murid bersurai?</summary><p>12:30 tengah hari</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 1">
+  <p class="kick">Soalan modul · SP 5.1.1</p>
+  <h2 class="kc">Padankan aktiviti harian Aina dengan waktu yang paling sesuai.</h2>
+  <table class="t pd"><tr><td>Sampai di sekolah</td><td class="ar">→</td><td><b class="lk jw">7:15 pagi</b></td></tr><tr><td>Makan tengah hari</td><td class="ar">→</td><td><b class="lk jw">1:00 tengah hari</b></td></tr><tr><td>Bermain layang-layang</td><td class="ar">→</td><td><b class="lk jw">5:00 petang</b></td></tr><tr><td>Tidur</td><td class="ar">→</td><td><b class="lk jw">9:30 malam</b></td></tr></table><p class="ex lk">💡 Pagi: 7:15 pagi ke sekolah. Tengah hari: 1:00 makan. Petang: 5:00 bermain. Malam: 9:30 tidur.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 2">
+  <p class="kick">Soalan modul · SP 5.1.1</p>
+  <h2 class="kc">Baca jadual waktu dan lengkapkan.</h2>
+  <p class="ms">Jadual Hari Sukan: 7:30 pagi Perhimpunan; 8:00 pagi Perbarisan; 9:15 pagi Acara balapan; 11:45 pagi Penyampaian hadiah; 12:30 tengah hari Bersurai. Acara balapan bermula pada pukul <span class="kt"><b class="lk">9:15 pagi</b></span>. Aktiviti selepas acara balapan ialah <span class="kt"><b class="lk">penyampaian hadiah</b></span>.</p><p class="ex lk">💡 Acara balapan bermula 9:15 pagi. Selepas itu ialah penyampaian hadiah pada 11:45 pagi.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 3">
+  <p class="kick">Soalan modul · SP 5.1.2</p>
+  <h2 class="kc">Susun aktiviti Danial pada hari Sabtu mengikut urutan waktu, dari awal hingga akhir.</h2>
+  <p class="pil"><span class="nb">Kelas mengaji (10:30 pagi)</span> <span class="nb">Bangun tidur (6:00 pagi)</span> <span class="nb">Makan malam (8:15 malam)</span> <span class="nb">Berbasikal (4:45 petang)</span></p><ol class="steps"><li class="lk"><span>Bangun tidur (6:00 pagi)</span></li><li class="lk"><span>Kelas mengaji (10:30 pagi)</span></li><li class="lk"><span>Berbasikal (4:45 petang)</span></li><li class="lk"><span>Makan malam (8:15 malam)</span></li></ol>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 4">
+  <p class="kick">Soalan modul · SP 5.1.1</p>
+  <h2 class="kc">Baca waktu pada jam.</h2>
+  <p class="ms">Jarum pendek berada di antara nombor 3 dan 4. Jarum panjang menunjuk nombor 6. Waktu itu pada sebelah petang ialah <span class="kt"><b class="lk">3:30 petang</b></span>.</p><p class="ex lk">💡 Jarum pendek melepasi 3 → pukul 3. Jarum panjang pada 6 → 6 × 5 = 30 minit. Jadi 3:30 petang.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 5">
+  <p class="kick">Soalan modul · SP 5.1.2</p>
+  <h2 class="kc">Cari waktu tamat.</h2>
+  <p class="ms">Rancangan kartun bermula pada pukul 8:00 malam. Rancangan itu mengambil masa 1 jam 30 minit. Rancangan itu tamat pada pukul <span class="kt"><b class="lk">9:30 malam</b></span>.</p><p class="ex lk">💡 8:00 malam + 1 jam = 9:00 malam; + 30 minit = 9:30 malam.</p>
+</section>
+
+<section class="slide title" data-title="Jom berlatih">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Syabas!</p>
+      <div class="big">Jom berlatih<br><span class="nm">5.1 Waktu</span></div>
+      <p style="font-size:26px">Buka latihan, pilih subtopik <b>5.1</b>, kemudian seret jawapan. Main juga di Makmal Matematik.</p>
+      <p class="btn"><a class="cta" href="../index.html#unit5">✏️ Latihan Unit 5</a> <a class="cta b2" href="unit5-51-ulangkaji.html">🎯 Ulang Kaji 5.1</a></p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">🕒</div></div>
+  </div>
+</section>
+
+</div></div>
+<nav class="bar" aria-label="Kawalan slaid">
+  <button class="b" id="prev" aria-label="Slaid sebelum">‹</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button class="b" id="next" aria-label="Slaid seterusnya">›</button>
+  <button class="b stp" id="step" title="Tunjuk langkah seterusnya dalam slaid ini (→)">👣 Langkah</button>
+  <span class="ttl" id="ttl"></span>
+  <span class="prog" aria-hidden="true"><i id="prog"></i></span>
+  <button class="b hide-s" id="theme" title="Tukar tema">Tema</button>
+  <button class="b hide-s" id="print" title="Cetak atau simpan sebagai PDF">Cetak</button>
+  <button class="b" id="fs" title="Skrin penuh (F)" aria-label="Skrin penuh">⛶</button>
+  <a class="b hide-s" href="index.html#unit5" title="Senarai slaid semua subtopik">Semua slaid</a>
+  <a class="b" href="../index.html#unit5" title="Kembali ke latihan dan makmal">Latihan</a>
+</nav>
+<script>
+/* Unit 5: lukis jam analog [data-jam="h:mm"] dan kalendar [data-kalendar="yyyy-m"] */
+(function(){
+  const NS='http://www.w3.org/2000/svg';
+  document.querySelectorAll('[data-jam]').forEach(e=>{const [h,m]=e.dataset.jam.split(':').map(Number),sz=+e.dataset.size||300;
+    let s=`<svg xmlns="${NS}" viewBox="-120 -120 240 240" width="${sz}" height="${sz}" role="img" aria-label="Jam menunjukkan ${e.dataset.jam}"><circle r="112" class="fc"/>`;
+    for(let i=0;i<60;i++){const a=i*Math.PI/30,b=i%5===0,r1=b?91:98;s+=`<line class="tk${b?' b':''}" x1="${(Math.sin(a)*r1).toFixed(1)}" y1="${(-Math.cos(a)*r1).toFixed(1)}" x2="${(Math.sin(a)*104).toFixed(1)}" y2="${(-Math.cos(a)*104).toFixed(1)}"/>`;}
+    for(let i=1;i<=12;i++){const a=i*Math.PI/6;s+=`<text x="${(Math.sin(a)*73).toFixed(1)}" y="${(-Math.cos(a)*73+8).toFixed(1)}" text-anchor="middle">${i}</text>`;}
+    s+=`<line class="mh" x1="0" y1="16" x2="0" y2="-86" transform="rotate(${m*6})"/><line class="hh" x1="0" y1="12" x2="0" y2="-54" transform="rotate(${(h%12)*30+m*.5})"/><circle r="7" class="pin"/></svg>`;
+    e.innerHTML=s;});
+  document.querySelectorAll('[data-bar5]').forEach(e=>{const [j,m]=e.dataset.bar5.split(',').map(Number),cell=k=>'<i'+(k?'':' class="o"')+'></i>';let s='';
+    for(let i=0;i<j;i++)s+='<span class="bar5">'+Array.from({length:12},()=>cell(1)).join('')+'</span>';
+    if(m)s+='<span class="bar5 p">'+Array.from({length:12},(_,i)=>cell(i<m/5)).join('')+'</span>';e.innerHTML=s;});
+  const HARI=['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'],EV={'31-8':'H. Kebangsaan','1-5':'H. Pekerja','16-9':'H. Malaysia'};
+  document.querySelectorAll('[data-kalendar]').forEach(e=>{const [y,m]=e.dataset.kalendar.split('-').map(Number),n=new Date(y,m,0).getDate(),f=new Date(y,m-1,1).getDay();
+    const tanda=(e.dataset.tanda||'').split(',').map(Number),sas=+e.dataset.sasar||0;
+    let s='<table class="kal"><tr>'+HARI.map(h=>`<th>${h}</th>`).join('')+'</tr><tr>';
+    for(let i=0;i<f;i++)s+='<td class="e"></td>';
+    for(let d=1;d<=n;d++){const w=(f+d-1)%7;if(w===0&&d>1)s+='</tr><tr>';const c=[w===0?'sun':'',tanda.includes(d)?'hi':'',d===sas?'tg':''].join(' ');s+=`<td class="${c}">${d}${EV[d+'-'+m]?'<small>'+EV[d+'-'+m]+'</small>':''}</td>`;}
+    e.innerHTML=s+'</tr></table>';});
+})();
+</script>
+<script src="../js/21-teras-makmal.js"></script>
+<script src="slaid.js"></script>
+</body>
+</html>

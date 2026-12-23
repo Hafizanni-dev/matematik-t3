@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slaid 1.7 Pola nombor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/matematik.css">
+<link rel="stylesheet" href="slaid.css">
+<link rel="stylesheet" href="slaid-subtopik.css">
+<style>
+/* tambahan slaid unit 1 */
+.dg{display:inline-flex;gap:6px;font-family:var(--display);font-weight:700;font-size:72px;line-height:1}
+.dg span{color:var(--c);background:var(--cs);border-bottom:6px solid var(--c);border-radius:12px;padding:2px 14px}
+.dg .gp{background:none;border:0;padding:0 6px}
+.train{display:flex;align-items:flex-end;gap:6px;flex-wrap:nowrap;justify-content:center;margin:6px 0 10px}
+.train .eng{font-size:62px;line-height:1}
+.train .car{position:relative;min-width:150px;text-align:center;font-family:var(--display);font-weight:700;font-size:32px;padding:10px 8px 14px;border-radius:16px 16px 8px 8px;background:var(--cs);border:4px solid var(--c);margin-bottom:16px}
+.train .car::before,.train .car::after{content:"";position:absolute;bottom:-17px;width:24px;height:24px;border-radius:50%;background:var(--ink);border:4px solid var(--slide)}
+.train .car::before{left:16px}.train .car::after{right:16px}
+.train .car.q{background:var(--sun-soft);border:4px dashed var(--sun)}
+.train .lnk{font-family:var(--display);font-weight:700;font-size:20px;color:var(--leaf);align-self:center;margin-bottom:16px}
+.ru{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ru .card{text-align:center}
+.ru .card .n{font-size:34px}
+.big2{font-family:var(--display);font-weight:700;font-size:44px}
+.cmpt{border-collapse:separate;border-spacing:6px;font-family:var(--display);text-align:center;margin:0 auto}
+.cmpt th{color:#fff;background:var(--c);border-radius:10px;padding:4px 16px;font-size:20px}
+.cmpt td{background:var(--cs);border-radius:10px;font-size:40px;font-weight:700;padding:2px 18px}
+.cmpt td.nm{background:none;font-size:22px;color:var(--muted)}
+.cmpt td.hit{outline:4px solid var(--sun);background:var(--leaf);color:#fff}
+.jar text{font-family:var(--display);font-weight:700;fill:var(--ink)}
+.tick{color:var(--leaf);font-weight:700}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="deck" id="deck">
+
+<section class="slide title" data-title="Tajuk">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Matematik Tahun 3 · Unit 1</p>
+      <div class="big">1.7<br><span class="nm">Pola nombor</span></div>
+      <p style="font-size:28px">Kenal pasti dan lengkapkan pola nombor.</p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">🚂</div></div>
+  </div>
+</section>
+
+<section class="slide baru" data-title="Objektif">
+  <p class="kick">Hari ini kita belajar</p>
+  <h2>Saya boleh…</h2>
+  <div class="grid g3 ob3"><div class="card leaf"><h3>Kenal pola</h3><p>Nyatakan pola menaik atau menurun.</p></div><div class="card water"><h3>Cari beza</h3><p>Tolak dua nombor yang bersebelahan.</p></div><div class="card violet"><h3>Lengkapkan</h3><p>Isi nombor yang hilang.</p></div></div>
+</section>
+
+<section class="slide" data-title="Pola nombor">
+  <p class="kick">1.7 Pola nombor</p>
+  <h2>Pola menaik lima-lima</h2>
+  <div class="train">
+    <span class="eng">🚂</span>
+    <div class="car pv-ratus">7 805</div><span class="lnk">+5</span>
+    <div class="car pv-puluh">7 810</div><span class="lnk">+5</span>
+    <div class="car pv-ribu">7 815</div><span class="lnk">+5</span>
+    <div class="car pv-sa">7 820</div><span class="lnk">+5</span>
+    <div class="car pv-ratus">7 825</div>
+  </div>
+  <p>Pola <b>menaik</b>: nombor semakin besar. Pola <b>menurun</b>: nombor semakin kecil.</p>
+  <p class="lk">9 234, 9 224, 9 214, 9 204 → <b>menurun sepuluh-sepuluh</b></p>
+</section>
+
+<section class="slide" data-title="Lengkapkan pola">
+  <p class="kick">1.7 Pola nombor</p>
+  <h2>Cari gerabak yang hilang</h2>
+  <div class="train">
+    <span class="eng">🚂</span>
+    <div class="car pv-ratus">1 224</div>
+    <div class="car pv-puluh">1 230</div>
+    <div class="car pv-ribu">1 236</div>
+    <div class="car q">?</div>
+    <div class="car q">?</div>
+  </div>
+  <ol class="steps">
+    <li class="lk">Beza: 1 230 − 1 224 = <b>6</b>. Nombor semakin besar.</li>
+    <li class="lk">1 236 + 6 = <b>1 242</b>, &nbsp; 1 242 + 6 = <b>1 248</b></li>
+    <li class="lk">Pola nombor: <b>menaik enam-enam</b></li>
+  </ol>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 1">
+  <p class="kick">Soalan modul · SP 1.7.1</p>
+  <h2 class="kc">Kenal pasti pola bagi setiap siri nombor.</h2>
+  <table class="t pd"><tr><td>3 126, 3 128, 3 130, 3 132</td><td class="ar">→</td><td><b class="lk jw">menaik dua-dua</b></td></tr><tr><td>7 505, 7 605, 7 705, 7 805</td><td class="ar">→</td><td><b class="lk jw">menaik seratus-seratus</b></td></tr><tr><td>5 020, 5 015, 5 010, 5 005</td><td class="ar">→</td><td><b class="lk jw">menurun lima-lima</b></td></tr><tr><td>8 264, 8 254, 8 244, 8 234</td><td class="ar">→</td><td><b class="lk jw">menurun sepuluh-sepuluh</b></td></tr></table><p class="ex lk">💡 +2 (menaik dua-dua); +100 (menaik seratus-seratus); −5 (menurun lima-lima); −10 (menurun sepuluh-sepuluh).</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 2">
+  <p class="kick">Soalan modul · SP 1.7.2</p>
+  <h2 class="kc">Lengkapkan dan nyatakan pola nombor.</h2>
+  <p class="ms">2 315, 2 322, 2 329, <span class="kt"><b class="lk">2 336</b></span>, <span class="kt"><b class="lk">2 343</b></span>. Pola nombor: <span class="kt"><b class="lk">menaik tujuh-tujuh</b></span>.</p><p class="ex lk">💡 2 329 + 7 = 2 336; 2 336 + 7 = 2 343. Pola menaik tujuh-tujuh.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 3">
+  <p class="kick">Soalan modul · SP 1.7.2</p>
+  <h2 class="kc">Lengkapkan dan nyatakan pola nombor.</h2>
+  <p class="ms">9 046, 8 046, 7 046, <span class="kt"><b class="lk">6 046</b></span>, <span class="kt"><b class="lk">5 046</b></span>. Pola nombor: <span class="kt"><b class="lk">menurun seribu-seribu</b></span>.</p><p class="ex lk">💡 7 046 − 1 000 = 6 046; 6 046 − 1 000 = 5 046. Pola menurun seribu-seribu.</p>
+</section>
+
+<section class="slide title" data-title="Jom berlatih">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Syabas!</p>
+      <div class="big">Jom berlatih<br><span class="nm">1.7 Pola nombor</span></div>
+      <p style="font-size:26px">Buka latihan, pilih subtopik <b>1.7</b>, kemudian seret jawapan. Main juga di Makmal Matematik.</p>
+      <p class="btn"><a class="cta" href="../index.html#unit1">✏️ Latihan Unit 1</a> <a class="cta b2" href="unit1-17-ulangkaji.html">🎯 Ulang Kaji 1.7</a></p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">🚂</div></div>
+  </div>
+</section>
+
+</div></div>
+<nav class="bar" aria-label="Kawalan slaid">
+  <button class="b" id="prev" aria-label="Slaid sebelum">‹</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button class="b" id="next" aria-label="Slaid seterusnya">›</button>
+  <button class="b stp" id="step" title="Tunjuk langkah seterusnya dalam slaid ini (→)">👣 Langkah</button>
+  <span class="ttl" id="ttl"></span>
+  <span class="prog" aria-hidden="true"><i id="prog"></i></span>
+  <button class="b hide-s" id="theme" title="Tukar tema">Tema</button>
+  <button class="b hide-s" id="print" title="Cetak atau simpan sebagai PDF">Cetak</button>
+  <button class="b" id="fs" title="Skrin penuh (F)" aria-label="Skrin penuh">⛶</button>
+  <a class="b hide-s" href="index.html#unit1" title="Senarai slaid semua subtopik">Semua slaid</a>
+  <a class="b" href="../index.html#unit1" title="Kembali ke latihan dan makmal">Latihan</a>
+</nav>
+<script src="../js/21-teras-makmal.js"></script>
+<script src="slaid.js"></script>
+</body>
+</html>

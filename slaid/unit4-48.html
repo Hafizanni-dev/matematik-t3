@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slaid 4.8 Penyelesaian masalah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/matematik.css">
+<link rel="stylesheet" href="slaid.css">
+<link rel="stylesheet" href="slaid-subtopik.css">
+<style>
+/* tambahan Unit 4 (wang kertas, syiling, bentuk lazim RM) */
+.wang{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+.wang svg{display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.18))}
+.wang .w{display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--display);font-weight:700;font-size:18px;color:var(--muted)}
+.big2,.card p.big2{font-family:var(--display);font-weight:700;font-size:30px;margin:4px 0}
+.sm2{font-size:20px}
+.ex{font-family:var(--display);font-weight:700;font-size:30px;margin:0 0 8px}
+.ex .ans{color:var(--leaf)}
+.kol2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+table.t td,table.t th{font-size:21px;padding:6px 14px}
+table.t.mw td:first-child{font-weight:700}
+.pill4{display:inline-block;font-family:var(--display);font-weight:700;border-radius:999px;padding:2px 14px;color:#fff;background:var(--water);font-size:20px}
+.jar{border:4px solid var(--c);border-radius:14px 14px 34px 34px;background:var(--cs);padding:10px 16px 16px;text-align:center}
+.jar h3{color:var(--c);margin:0 0 6px}
+.jar .it{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.jar .it span{display:inline-flex;flex-direction:column;align-items:center;font-size:44px;line-height:1.1;background:var(--slide);border:2px solid var(--line);border-radius:12px;padding:4px 10px}
+.jar .it span small{font-size:15px;font-family:var(--display);font-weight:600;color:var(--ink)}
+.jar.k{--c:var(--leaf);--cs:var(--leaf-soft)}.jar.h{--c:var(--violet);--cs:var(--violet-soft)}
+.slide .kira .mk-lz{font-size:40px}
+.slide .kira .mk-lz.sm{font-size:30px}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="deck" id="deck">
+
+<section class="slide title" data-title="Tajuk">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Matematik Tahun 3 · Unit 4</p>
+      <div class="big">4.8<br><span class="nm">Penyelesaian masalah</span></div>
+      <p style="font-size:28px">Reka cerita dan selesaikan masalah wang.</p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">🧩</div></div>
+  </div>
+</section>
+
+<section class="slide baru" data-title="Objektif">
+  <p class="kick">Hari ini kita belajar</p>
+  <h2>Saya boleh…</h2>
+  <div class="grid g3 ob3"><div class="card leaf"><h3>Reka cerita</h3><p>Buat cerita jual beli daripada ayat matematik.</p></div><div class="card water"><h3>Pilih operasi</h3><p>Cari apa yang ditanya.</p></div><div class="card violet"><h3>Semak bajet</h3><p>Adakah wang mencukupi?</p></div></div>
+</section>
+
+<section class="slide" data-title="Reka cerita">
+  <p class="kick">4.8 Penyelesaian masalah</p>
+  <h2>Reka cerita daripada ayat matematik</h2>
+  <div class="grid g2" style="gap:24px">
+    <div class="card leaf">
+      <p class="ex">RM3 450 + RM2 880 = RM6 330</p>
+      <p class="lk">Simpanan Aina ialah <b>RM3 450</b>. Simpanan abangnya ialah <b>RM2 880</b>. Jumlah simpanan mereka berdua ialah <b>RM6 330</b>.</p>
+    </div>
+    <div class="card violet">
+      <p class="ex">RM8 750 ÷ 7 = RM1 250</p>
+      <p class="lk">Seorang dermawan menderma <b>RM8 750</b> sama rata kepada <b>7</b> buah rumah kebajikan. Setiap rumah menerima <b>RM1 250</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Selesaikan masalah">
+  <p class="kick">4.8 Penyelesaian masalah</p>
+  <h2>Kipas dan peti sejuk Encik Ravi <span class="pg">Pengayaan</span></h2>
+  <p>Encik Ravi ada <b>RM2 000</b>. Dia membeli <b>3</b> buah kipas berharga <b>RM189.90</b> sebuah dan sebuah peti sejuk berharga <b>RM1 365</b>. Berapakah baki wangnya?</p>
+  <ol class="steps">
+    <li class="lk"><span><b>Faham:</b> cari baki wang selepas membeli barang.</span></li>
+    <li class="lk"><span><b>Rancang:</b> darab harga kipas, tambah harga peti sejuk, kemudian tolak daripada RM2 000.</span></li>
+    <li class="lk"><span><b>Kira:</b> 3 × RM189.90 = RM569.70 → RM569.70 + RM1 365 = RM1 934.70 → RM2 000 − RM1 934.70 = <b>RM65.30</b></span></li>
+    <li class="lk"><span><b>Semak:</b> RM1 934.70 + RM65.30 = RM2 000 ✓</span></li>
+  </ol>
+</section>
+
+<section class="slide" data-title="Main dan belajar">
+  <p class="kick">Main dan belajar · KBAT</p>
+  <h2>Bajet RM3 500: TV dan mesin basuh</h2>
+  <div class="row" style="align-items:flex-start">
+    <div class="txt">
+      <table class="t">
+        <thead><tr><th>Televisyen</th><th>Mesin basuh</th></tr></thead>
+        <tbody>
+          <tr><td>📺 A: RM1 290</td><td>🧺 P: RM1 875</td></tr>
+          <tr><td>📺 B: RM2 650</td><td>🧺 Q: RM1 460</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px">Encik Ram mahu membeli <b>sebuah televisyen dan sebuah mesin basuh</b>. Jumlah harga mesti dalam lingkungan RM3 500. Pasangan mana boleh dibeli?</p>
+    </div>
+    <div class="txt">
+      <table class="t">
+        <tbody>
+          <tr class="lk"><td>A + P</td><td>RM3 165</td><td>✅</td></tr>
+          <tr class="lk"><td>A + Q</td><td>RM2 750</td><td>✅</td></tr>
+          <tr class="lk"><td>B + P</td><td>RM4 525</td><td>❌</td></tr>
+          <tr class="lk"><td>B + Q</td><td>RM4 110</td><td>❌</td></tr>
+        </tbody>
+      </table>
+      <p class="lk note">TV B terlalu mahal: walaupun dengan mesin basuh paling murah, jumlahnya melebihi RM3 500.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 1">
+  <p class="kick">Soalan modul · SP 4.8.1</p>
+  <h2 class="kc">Lengkapkan cerita berdasarkan ayat matematik.</h2>
+  <p class="ms">Ayat matematik: RM3 450 + RM2 880 = RM6 330.<br>Cerita: Simpanan Aina ialah <span class="kt"><b class="lk">RM3 450</b></span>. Simpanan abangnya ialah <span class="kt"><b class="lk">RM2 880</b></span>.<br>Jumlah simpanan mereka berdua ialah <span class="kt"><b class="lk">RM6 330</b></span>.</p><p class="ex lk">💡 RM3 450 (Aina) + RM2 880 (abang) = RM6 330 (jumlah).</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 2">
+  <p class="kick">Soalan modul · SP 4.8.2</p>
+  <h2 class="kc">Selesaikan langkah demi langkah.</h2>
+  <p class="ms">Buku cerita berharga RM15.80. Komik RM4.60 lebih murah daripada buku cerita. Majalah RM9.50 lebih mahal daripada komik. Harga komik = <span class="kt"><b class="lk">RM11.20</b></span>. Harga majalah = <span class="kt"><b class="lk">RM20.70</b></span>.<br>Beza harga buku cerita dan majalah = <span class="kt"><b class="lk">RM4.90</b></span>.</p><p class="ex lk">💡 Komik: RM15.80 − RM4.60 = RM11.20. Majalah: RM11.20 + RM9.50 = RM20.70. Beza: RM20.70 − RM15.80 = RM4.90.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 3">
+  <p class="kick">Soalan modul · SP 4.8.2</p>
+  <h2 class="kc">Encik Ram mahu membeli sebuah televisyen dan sebuah mesin basuh. Jumlah harga mesti dalam lingkungan RM3 500. TV A RM1 290, TV B RM2 650, mesin basuh P RM1 875, mesin basuh Q RM1 460. Kelaskan pasangan barang.</h2>
+  <p class="pil"><span class="nb">TV A + mesin basuh P</span> <span class="nb">TV B + mesin basuh Q</span> <span class="nb">TV A + mesin basuh Q</span> <span class="nb">TV B + mesin basuh P</span></p><div class="grid g2"><div class="card leaf"><h3>Boleh dibeli</h3><ul><li class="lk">TV A + mesin basuh P</li><li class="lk">TV A + mesin basuh Q</li></ul></div><div class="card water"><h3>Tidak boleh dibeli</h3><ul><li class="lk">TV B + mesin basuh P</li><li class="lk">TV B + mesin basuh Q</li></ul></div></div><p class="ex lk">💡 A + P = RM3 165, A + Q = RM2 750 (boleh). B + P = RM4 525, B + Q = RM4 110 (melebihi RM3 500).</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 4">
+  <p class="kick">Soalan modul · SP 4.8.2 · <span class="pg">Pengayaan</span></p>
+  <h2 class="kc">Selesaikan masalah.</h2>
+  <p class="ms">Encik Ravi ada RM2 000. Dia membeli 3 buah kipas berharga RM189.90 sebuah dan sebuah peti sejuk berharga RM1 365.<br>Jumlah harga = <span class="kt"><b class="lk">RM1 934.70</b></span>.<br>Baki wangnya = <span class="kt"><b class="lk">RM65.30</b></span>.</p><p class="ex lk">💡 3 × RM189.90 = RM569.70. RM569.70 + RM1 365 = RM1 934.70. RM2 000 − RM1 934.70 = RM65.30.</p>
+</section>
+
+<section class="slide" data-title="Kuiz pantas">
+  <p class="kick">Uji minda</p>
+  <h2>Klik soalan untuk melihat jawapan</h2>
+  <div class="grid g2" style="gap:12px">
+    <div class="qz">
+      <details><summary>RM2 315 + RM682</summary><p>RM2 997</p></details>
+      <details><summary>RM9 432 − 7 960 sen</summary><p>RM9 352.40</p></details>
+      <details><summary>RM4 000 − RM1 342.50 + RM853.35</summary><p>RM3 510.85</p></details>
+      <details><summary>Mata wang Vietnam?</summary><p>dong</p></details>
+    </div>
+    <div class="qz">
+      <details><summary>7 × RM1 285</summary><p>RM8 995</p></details>
+      <details><summary>RM3 570 ÷ 3</summary><p>RM1 190</p></details>
+      <details><summary>RM57.35 × 10</summary><p>RM573.50</p></details>
+      <details><summary>Telefon pintar: keperluan atau kehendak?</summary><p>kehendak</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Rumusan">
+  <p class="kick">Rumusan</p>
+  <h2>Apa yang kita tahu?</h2>
+  <div class="grid g2" style="gap:18px">
+    <div class="card water"><h3>💰 Tulis wang</h3><p>RM1 = 100 sen. Susun titik perpuluhan sebaris. Jawapan sentiasa ada <b>RM</b>.</p></div>
+    <div class="card leaf"><h3>➕➖ Tambah &amp; tolak</h3><p>Mula dari sen. Kumpul semula atau pinjam. Operasi bergabung: kiri ke kanan.</p></div>
+    <div class="card violet"><h3>✖️➗ Darab &amp; bahagi</h3><p>× 10, 100, 1 000: digit ke kiri. ÷ 10, 100, 1 000: digit ke kanan.</p></div>
+    <div class="card soil"><h3>🌏 Mata wang &amp; 🐷 simpanan</h3><p>Kenali mata wang ASEAN. Utamakan keperluan, kemudian simpan.</p></div>
+  </div>
+</section>
+
+<section class="slide title" data-title="Jom berlatih">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Syabas!</p>
+      <div class="big">Jom berlatih<br><span class="nm">4.8 Penyelesaian masalah</span></div>
+      <p style="font-size:26px">Buka latihan, pilih subtopik <b>4.8</b>, kemudian seret jawapan. Main juga di Makmal Matematik.</p>
+      <p class="btn"><a class="cta" href="../index.html#unit4">✏️ Latihan Unit 4</a> <a class="cta b2" href="unit4-48-ulangkaji.html">🎯 Ulang Kaji 4.8</a></p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">🧩</div></div>
+  </div>
+</section>
+
+</div></div>
+<nav class="bar" aria-label="Kawalan slaid">
+  <button class="b" id="prev" aria-label="Slaid sebelum">‹</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button class="b" id="next" aria-label="Slaid seterusnya">›</button>
+  <button class="b stp" id="step" title="Tunjuk langkah seterusnya dalam slaid ini (→)">👣 Langkah</button>
+  <span class="ttl" id="ttl"></span>
+  <span class="prog" aria-hidden="true"><i id="prog"></i></span>
+  <button class="b hide-s" id="theme" title="Tukar tema">Tema</button>
+  <button class="b hide-s" id="print" title="Cetak atau simpan sebagai PDF">Cetak</button>
+  <button class="b" id="fs" title="Skrin penuh (F)" aria-label="Skrin penuh">⛶</button>
+  <a class="b hide-s" href="index.html#unit4" title="Senarai slaid semua subtopik">Semua slaid</a>
+  <a class="b" href="../index.html#unit4" title="Kembali ke latihan dan makmal">Latihan</a>
+</nav>
+<script>
+/* Unit 4: lukis wang kertas dan syiling [data-wang="100,50,0.5"] (nilai dalam RM), [data-saiz] = lebar wang kertas (px) */
+(function(){
+  const C={100:['#7B4FBF','#4F2D8A'],50:['#1E9C9C','#11696A'],20:['#F08A24','#B35E0B'],10:['#D9443B','#99251E'],5:['#3E9B4F','#22662F'],1:['#2F6FD0','#1C4A94'],
+    0.5:['#E7B53C','#A57A12'],0.2:['#E7B53C','#A57A12'],0.1:['#C9CED6','#7D8591'],0.05:['#C9CED6','#7D8591']};
+  document.querySelectorAll('[data-wang]').forEach(e=>{const sz=+e.dataset.saiz||140;let h='';
+    e.dataset.wang.split(',').map(Number).forEach(v=>{const [c,d]=C[v]||C[1];
+      if(v>=1){h+=`<div class="w"><svg viewBox="0 0 96 48" width="${sz}" height="${sz/2}" role="img" aria-label="RM${v}"><rect x="1" y="1" width="94" height="46" rx="5" fill="${c}" stroke="${d}" stroke-width="2"/><rect x="6" y="6" width="84" height="36" rx="3" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/><circle cx="70" cy="24" r="13" fill="#fff" fill-opacity=".28"/><path d="M64 30 q6 -14 12 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><text x="10" y="19" font-size="10" fill="#fff" font-family="Fredoka,sans-serif" font-weight="700">RM</text><text x="10" y="39" font-size="${v>=100?20:23}" fill="#fff" font-family="Fredoka,sans-serif" font-weight="700">${v}</text></svg><span>RM${v}</span></div>`;}
+      else{const s=Math.round(v*100),cs=sz*.55;h+=`<div class="w"><svg viewBox="0 0 48 48" width="${cs}" height="${cs}" role="img" aria-label="${s} sen"><circle cx="24" cy="24" r="22" fill="${c}" stroke="${d}" stroke-width="2.5"/><circle cx="24" cy="24" r="17" fill="none" stroke="${d}" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="2 2"/><text x="24" y="27" text-anchor="middle" font-size="16" fill="#3a2a00" font-family="Fredoka,sans-serif" font-weight="700">${s}</text><text x="24" y="37" text-anchor="middle" font-size="7.5" fill="#3a2a00" font-family="Fredoka,sans-serif" font-weight="700">sen</text></svg><span>${s} sen</span></div>`;}});
+    e.innerHTML=h;});
+})();
+</script>
+<script src="../js/21-teras-makmal.js"></script>
+<script src="slaid.js"></script>
+</body>
+</html>

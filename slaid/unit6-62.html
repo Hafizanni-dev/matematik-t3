@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slaid 6.2 Jisim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/matematik.css">
+<link rel="stylesheet" href="slaid.css">
+<link rel="stylesheet" href="slaid-subtopik.css">
+<style>
+/* tambahan Unit 6 (pita ukur, penimbang, jag, bentuk lazim berunit) */
+.kol{border-collapse:collapse;font-family:var(--display);font-weight:700;font-size:34px}
+.kol th{font-size:17px;color:#fff;padding:3px 12px;border-radius:8px 8px 0 0}
+.kol th.b{background:var(--water)}.kol th.k{background:var(--soil)}
+.kol td{padding:2px 14px;text-align:center;min-width:70px}
+.kol td.op{color:var(--leaf);min-width:30px}.kol td.op.sub{color:var(--berry)}.kol td.op.mul{color:var(--water)}
+.kol tr.ul td:nth-child(2),.kol tr.ul td:nth-child(3){border-bottom:3px solid var(--ink)}
+.kol tr.dl td:nth-child(2),.kol tr.dl td:nth-child(3){border-bottom:6px double var(--ink);color:var(--water)}
+.kol td.nt{font-family:var(--body);font-weight:400;font-size:19px;text-align:left;color:var(--muted);min-width:0}
+.kol td.nt b{color:var(--ink)}
+.kol td.x{text-decoration:line-through;text-decoration-color:var(--berry);color:var(--muted)}
+.kol .sm{font-size:22px;color:var(--berry)}
+.kol.s{font-size:28px}.kol.s td{padding:1px 10px;min-width:56px}
+.big2,.card p.big2{font-family:var(--display);font-weight:700;font-size:30px;margin:4px 0}
+.rel{font-family:var(--display);font-weight:700;text-align:center}
+.rel .u{font-size:40px}
+.rel .ar{display:flex;justify-content:center;gap:18px;font-size:20px}
+.rel .ar span{padding:2px 12px;border-radius:999px;color:#fff}
+.zero{color:var(--berry);text-decoration:underline wavy}
+.fig svg text{font-family:var(--display);font-weight:700}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="deck" id="deck">
+
+<section class="slide title" data-title="Tajuk">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Matematik Tahun 3 · Unit 6</p>
+      <div class="big">6.2<br><span class="nm">Jisim</span></div>
+      <p style="font-size:28px">Timbang, tukar unit dan kira jisim dalam kg dan g.</p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">⚖️</div></div>
+  </div>
+</section>
+
+<section class="slide baru" data-title="Objektif">
+  <p class="kick">Hari ini kita belajar</p>
+  <h2>Saya boleh…</h2>
+  <div class="grid g3 ob3"><div class="card leaf"><h3>Timbang</h3><p>Baca dail penimbang.</p></div><div class="card water"><h3>Tukar unit</h3><p>1 kg = 1 000 g</p></div><div class="card violet"><h3>Kira</h3><p>Tambah, tolak, darab dan bahagi jisim.</p></div></div>
+</section>
+
+<section class="slide" data-title="Membaca penimbang">
+  <p class="kick">6.2 Jisim</p>
+  <h2>Membaca penimbang dail</h2>
+  <div class="row">
+    <div class="fig">
+      <svg viewBox="0 0 320 340" width="360" height="382" role="img" aria-label="Penimbang dail 5 kg menunjukkan 2 kg 300 g">
+        <text x="160" y="58" font-size="56" text-anchor="middle">🛍️</text>
+        <path d="M40 60 Q160 76 280 60 L270 72 Q160 86 50 72 Z" fill="#B8C2CC" stroke="#6B7785" stroke-width="2"/>
+        <rect x="150" y="76" width="20" height="20" fill="#9AA5B1"/>
+        <rect x="22" y="92" width="276" height="240" rx="40" fill="#E8384F"/>
+        <circle cx="160" cy="212" r="112" fill="#F2F4F7" stroke="#7A1020" stroke-width="4"/>
+        <g id="u6dial"></g>
+        <path d="M 160 136 A 76 76 0 0 1 204.7 273.5" fill="none" stroke="#2F80ED" stroke-width="12" opacity=".35"/>
+        <line x1="160" y1="230" x2="160" y2="110" stroke="#E8384F" stroke-width="5" stroke-linecap="round" transform="rotate(165.6 160 212)"/>
+        <circle cx="160" cy="212" r="9" fill="#E8384F"/>
+        <text x="160" y="322" font-size="13" fill="#fff" text-anchor="middle">setiap garis = 100 g</text>
+      </svg>
+    </div>
+    <div class="txt">
+      <ol class="steps">
+        <li class="lk"><span>Jarum melepasi <b>2 kg</b>.</span></li>
+        <li class="lk"><span>Kira garis kecil selepas 2 kg: 3 garis × 100 g = <b>300 g</b>.</span></li>
+        <li class="lk"><span>Jisim tepung = <b>2 kg 300 g</b></span></li>
+        <li class="lk"><span>= 2 000 g + 300 g = <b>2 300 g</b></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Tukar kg dan g">
+  <p class="kick">6.2 Tukar unit jisim</p>
+  <h2>kg ↔ g: awas sifar!</h2>
+  <div class="grid g2" style="gap:28px">
+    <div class="card violet">
+      <h3>kg → g (× 1 000)</h3>
+      <p class="lk">3 kg = 3 × 1 000 = <b>3 000 g</b></p>
+      <p class="lk">4 kg 560 g = 4 000 + 560 = <b>4 560 g</b></p>
+      <p class="lk">6 kg 75 g = 6 000 + 75 = <b>6 <span class="zero">0</span>75 g</b></p>
+    </div>
+    <div class="card soil">
+      <h3>g → kg (÷ 1 000)</h3>
+      <p class="lk">8 000 g = 8 000 ÷ 1 000 = <b>8 kg</b></p>
+      <p class="lk">2 345 g = <b>2 kg 345 g</b></p>
+      <p class="lk">8 090 g = <b>8 kg 90 g</b></p>
+      <p class="lk" style="font-size:20px">Petua: <b>3 digit terakhir</b> ialah g → 8 <b style="color:var(--soil)">090</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Tambah dan tolak jisim">
+  <p class="kick">6.2 Tambah dan tolak jisim</p>
+  <h2>Kumpul semula / pinjam 1 000 g</h2>
+  <div class="grid g2" style="gap:26px;align-items:start">
+    <div>
+      <h3>3 kg 162 g + 2 kg 968 g</h3>
+      <table class="kol s">
+        <tr><th></th><th class="b">kg</th><th class="k">g</th></tr>
+        <tr><td></td><td>3</td><td>162</td></tr>
+        <tr class="ul"><td class="op">+</td><td>2</td><td>968</td></tr>
+        <tr class="lk"><td></td><td>5</td><td>1 130</td></tr>
+        <tr class="lk dl"><td></td><td>6</td><td>130</td></tr>
+      </table>
+      <p class="lk" style="font-size:19px">1 130 g = 1 kg 130 g → <b>6 kg 130 g</b></p>
+    </div>
+    <div>
+      <h3>9 kg 235 g − 2 kg 486 g</h3>
+      <table class="kol s">
+        <tr><th></th><th class="b">kg</th><th class="k">g</th></tr>
+        <tr><td></td><td>9</td><td>235</td></tr>
+        <tr class="ul"><td class="op sub">−</td><td>2</td><td>486</td></tr>
+        <tr class="lk"><td></td><td class="sm">8</td><td class="sm">1 235</td></tr>
+        <tr class="lk dl"><td></td><td>6</td><td>749</td></tr>
+      </table>
+      <p class="lk" style="font-size:19px">Pinjam 1 kg = 1 000 g → <b>6 kg 749 g</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Darab dan bahagi jisim">
+  <p class="kick">6.2 Darab dan bahagi jisim</p>
+  <h2>Dengan nombor satu digit</h2>
+  <div class="grid g2" style="gap:28px;align-items:start">
+    <div>
+      <h3>6 × 530 g</h3>
+      <div data-lazim="*" data-a="530" data-b="6" data-kecil="1" data-teks="0"></div>
+      <p class="lk" style="font-size:21px">3 180 g = 3 000 g + 180 g = <b>3 kg 180 g</b></p>
+    </div>
+    <div>
+      <h3>8 kg 350 g ÷ 5</h3>
+      <ol class="steps">
+        <li class="lk"><span>kg: 8 ÷ 5 = <b>1</b> baki <b>3 kg</b></span></li>
+        <li class="lk"><span>Baki 3 kg = 3 000 g. 3 000 + 350 = <b>3 350 g</b></span></li>
+        <li class="lk"><span>g: 3 350 ÷ 5 = <b>670</b></span></li>
+        <li class="lk"><span>Jawapan: <b>1 kg 670 g</b></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 1">
+  <p class="kick">Soalan modul · SP 6.2.1</p>
+  <h2 class="kc">Tukar unit jisim.</h2>
+  <p class="ms">3 kg = <span class="kt"><b class="lk">3 000</b></span> g.   8 000 g = <span class="kt"><b class="lk">8</b></span> kg.</p><p class="ex lk">💡 3 × 1 000 = 3 000 g. 8 000 ÷ 1 000 = 8 kg.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 2">
+  <p class="kick">Soalan modul · SP 6.2.1</p>
+  <h2 class="kc">Kelaskan jisim berikut.</h2>
+  <p class="pil"><span class="nb">4 560 g</span> <span class="nb">4 000 g + 56 g</span> <span class="nb">4 000 g + 560 g</span> <span class="nb">4 056 g</span></p><div class="grid g2"><div class="card leaf"><h3>Sama dengan 4 kg 560 g</h3><ul><li class="lk">4 560 g</li><li class="lk">4 000 g + 560 g</li></ul></div><div class="card water"><h3>Sama dengan 4 kg 56 g</h3><ul><li class="lk">4 056 g</li><li class="lk">4 000 g + 56 g</li></ul></div></div><p class="ex lk">💡 4 kg 560 g = 4 000 + 560 = 4 560 g. 4 kg 56 g = 4 000 + 56 = 4 056 g.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 3">
+  <p class="kick">Soalan modul · SP 6.2.1</p>
+  <h2 class="kc">Baca penimbang dan tukar unit.</h2>
+  <p class="ms">Jarum penimbang menunjuk 2 kg 300 g. Jisim tepung itu ialah <span class="kt"><b class="lk">2 300</b></span> g.</p><p class="ex lk">💡 2 kg 300 g = 2 000 g + 300 g = 2 300 g.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 4">
+  <p class="kick">Soalan modul · SP 6.2.2</p>
+  <h2 class="kc">Tambah tiga ukuran jisim.</h2>
+  <p class="ms">Ibu membeli 2 kg 450 g ayam, 1 kg 800 g ikan dan 625 g udang.<br>Langkah 1: 2 kg 450 g + 1 kg 800 g = <span class="kt"><b class="lk">4 kg 250 g</b></span>.<br>Langkah 2: tambah 625 g = <span class="kt"><b class="lk">4 kg 875 g</b></span>.</p><p class="ex lk">💡 450 + 800 = 1 250 g = 1 kg 250 g, jadi 2 + 1 + 1 = 4 kg 250 g. 4 kg 250 g + 625 g = 4 kg 875 g.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 5">
+  <p class="kick">Soalan modul · SP 6.2.3</p>
+  <h2 class="kc">Tolak jisim.</h2>
+  <p class="ms">9 kg 235 g − 2 kg 486 g = <span class="kt"><b class="lk">6 kg 749 g</b></span></p><p class="ex lk">💡 Pinjam 1 kg: 8 kg 1 235 g. 1 235 − 486 = 749 g; 8 − 2 = 6 kg. Jawapan: 6 kg 749 g.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 6">
+  <p class="kick">Soalan modul · SP 6.2.3</p>
+  <h2 class="kc">Tolak dua nilai jisim daripada satu nilai jisim.</h2>
+  <p class="ms">Sekampit beras berjisim 10 kg. Ibu menggunakan 2 kg 350 g pada minggu pertama dan 3 kg 800 g pada minggu kedua. Selepas minggu pertama, baki beras ialah <span class="kt"><b class="lk">7 kg 650 g</b></span>. Selepas minggu kedua, baki beras ialah <span class="kt"><b class="lk">3 kg 850 g</b></span>.</p><p class="ex lk">💡 9 kg 1 000 g − 2 kg 350 g = 7 kg 650 g. Pinjam 1 kg: 6 kg 1 650 g − 3 kg 800 g = 3 kg 850 g.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 7">
+  <p class="kick">Soalan modul · SP 6.2.5</p>
+  <h2 class="kc">Bahagi jisim.</h2>
+  <p class="ms">8 kg 350 g ÷ 5 = <span class="kt"><b class="lk">1 kg 670 g</b></span></p><p class="ex lk">💡 8 ÷ 5 = 1 baki 3. 3 000 + 350 = 3 350 g; 3 350 ÷ 5 = 670 g. Jawapan: 1 kg 670 g.</p>
+</section>
+
+<section class="slide title" data-title="Jom berlatih">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Syabas!</p>
+      <div class="big">Jom berlatih<br><span class="nm">6.2 Jisim</span></div>
+      <p style="font-size:26px">Buka latihan, pilih subtopik <b>6.2</b>, kemudian seret jawapan. Main juga di Makmal Matematik.</p>
+      <p class="btn"><a class="cta" href="../index.html#unit6">✏️ Latihan Unit 6</a> <a class="cta b2" href="unit6-62-ulangkaji.html">🎯 Ulang Kaji 6.2</a></p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">⚖️</div></div>
+  </div>
+</section>
+
+</div></div>
+<nav class="bar" aria-label="Kawalan slaid">
+  <button class="b" id="prev" aria-label="Slaid sebelum">‹</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button class="b" id="next" aria-label="Slaid seterusnya">›</button>
+  <button class="b stp" id="step" title="Tunjuk langkah seterusnya dalam slaid ini (→)">👣 Langkah</button>
+  <span class="ttl" id="ttl"></span>
+  <span class="prog" aria-hidden="true"><i id="prog"></i></span>
+  <button class="b hide-s" id="theme" title="Tukar tema">Tema</button>
+  <button class="b hide-s" id="print" title="Cetak atau simpan sebagai PDF">Cetak</button>
+  <button class="b" id="fs" title="Skrin penuh (F)" aria-label="Skrin penuh">⛶</button>
+  <a class="b hide-s" href="index.html#unit6" title="Senarai slaid semua subtopik">Semua slaid</a>
+  <a class="b" href="../index.html#unit6" title="Kembali ke latihan dan makmal">Latihan</a>
+</nav>
+<script>
+/* Unit 6: lukis garis skala penimbang dail 5 kg (#u6dial) */
+(function(){
+  const g=document.getElementById('u6dial');if(!g)return;const NS='http://www.w3.org/2000/svg',cx=160,cy=212,R=106;let s='';
+  for(let i=0;i<50;i++){const a=i/50*2*Math.PI,big=i%10===0,mid=i%5===0,r2=R-(big?18:mid?12:7);
+    s+=`<line x1="${(cx+Math.sin(a)*R).toFixed(1)}" y1="${(cy-Math.cos(a)*R).toFixed(1)}" x2="${(cx+Math.sin(a)*r2).toFixed(1)}" y2="${(cy-Math.cos(a)*r2).toFixed(1)}" stroke="#1A2433" stroke-width="${big?3:mid?2:1}"/>`;
+    if(big)s+=`<text x="${(cx+Math.sin(a)*(R-36)).toFixed(1)}" y="${(cy-Math.cos(a)*(R-36)+6).toFixed(1)}" text-anchor="middle" font-size="17" fill="#1A2433">${i?i/10+' kg':'0'}</text>`;}
+  g.innerHTML=s;void NS;
+})();
+</script>
+<script src="../js/21-teras-makmal.js"></script>
+<script src="slaid.js"></script>
+</body>
+</html>

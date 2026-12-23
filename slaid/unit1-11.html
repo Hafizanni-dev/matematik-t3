@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slaid 1.1 Nilai nombor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/matematik.css">
+<link rel="stylesheet" href="slaid.css">
+<link rel="stylesheet" href="slaid-subtopik.css">
+<style>
+/* tambahan slaid unit 1 */
+.dg{display:inline-flex;gap:6px;font-family:var(--display);font-weight:700;font-size:72px;line-height:1}
+.dg span{color:var(--c);background:var(--cs);border-bottom:6px solid var(--c);border-radius:12px;padding:2px 14px}
+.dg .gp{background:none;border:0;padding:0 6px}
+.train{display:flex;align-items:flex-end;gap:6px;flex-wrap:nowrap;justify-content:center;margin:6px 0 10px}
+.train .eng{font-size:62px;line-height:1}
+.train .car{position:relative;min-width:150px;text-align:center;font-family:var(--display);font-weight:700;font-size:32px;padding:10px 8px 14px;border-radius:16px 16px 8px 8px;background:var(--cs);border:4px solid var(--c);margin-bottom:16px}
+.train .car::before,.train .car::after{content:"";position:absolute;bottom:-17px;width:24px;height:24px;border-radius:50%;background:var(--ink);border:4px solid var(--slide)}
+.train .car::before{left:16px}.train .car::after{right:16px}
+.train .car.q{background:var(--sun-soft);border:4px dashed var(--sun)}
+.train .lnk{font-family:var(--display);font-weight:700;font-size:20px;color:var(--leaf);align-self:center;margin-bottom:16px}
+.ru{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ru .card{text-align:center}
+.ru .card .n{font-size:34px}
+.big2{font-family:var(--display);font-weight:700;font-size:44px}
+.cmpt{border-collapse:separate;border-spacing:6px;font-family:var(--display);text-align:center;margin:0 auto}
+.cmpt th{color:#fff;background:var(--c);border-radius:10px;padding:4px 16px;font-size:20px}
+.cmpt td{background:var(--cs);border-radius:10px;font-size:40px;font-weight:700;padding:2px 18px}
+.cmpt td.nm{background:none;font-size:22px;color:var(--muted)}
+.cmpt td.hit{outline:4px solid var(--sun);background:var(--leaf);color:#fff}
+.jar text{font-family:var(--display);font-weight:700;fill:var(--ink)}
+.tick{color:var(--leaf);font-weight:700}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="deck" id="deck">
+
+<section class="slide title" data-title="Tajuk">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Matematik Tahun 3 · Unit 1</p>
+      <div class="big">1.1<br><span class="nm">Nilai nombor</span></div>
+      <p style="font-size:28px">Baca, banding dan susun nombor hingga 10 000.</p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">🔢</div></div>
+  </div>
+</section>
+
+<section class="slide baru" data-title="Objektif">
+  <p class="kick">Hari ini kita belajar</p>
+  <h2>Saya boleh…</h2>
+  <div class="grid g3 ob3"><div class="card leaf"><h3>Membaca</h3><p>Baca dan sebut nombor hingga 10 000.</p></div><div class="card water"><h3>Membanding</h3><p>Cari nombor yang lebih besar atau lebih kecil.</p></div><div class="card violet"><h3>Menyusun</h3><p>Susun nombor secara menaik dan menurun.</p></div></div>
+</section>
+
+<section class="slide" data-title="Membaca nombor">
+  <p class="kick">1.1 Nilai nombor</p>
+  <h2>Mari baca nombor</h2>
+  <div class="row">
+    <div class="txt">
+      <p>Baca dari kiri: <b class="pv-ribu pvc">ribu</b>, <b class="pv-ratus pvc">ratus</b>, <b class="pv-puluh pvc">puluh</b>, <b class="pv-sa pvc">sa</b>.</p>
+      <table class="t">
+        <tr class="lk"><td><span class="n">2 641</span></td><td>dua ribu enam ratus empat puluh satu</td></tr>
+        <tr class="lk"><td><span class="n">7 018</span></td><td>tujuh ribu lapan belas</td></tr>
+        <tr class="lk"><td><span class="n">6 002</span></td><td>enam ribu dua <span class="muted">(0 tidak disebut)</span></td></tr>
+        <tr class="lk"><td><span class="n">10 000</span></td><td>sepuluh ribu</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Blok dan abakus">
+  <p class="kick">1.1 Nilai nombor</p>
+  <h2>2 356: <span data-perkataan="2356"></span></h2>
+  <div class="grid g2" style="align-items:center">
+    <div data-blok="2356"></div>
+    <div>
+      <svg viewBox="0 0 330 220" width="420" role="img" aria-label="Abakus 2 356">
+        <rect x="6" y="176" width="318" height="34" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/>
+        <g stroke="var(--ink)" stroke-width="5" stroke-linecap="round"><line x1="50" y1="20" x2="50" y2="176"/><line x1="125" y1="20" x2="125" y2="176"/><line x1="200" y1="20" x2="200" y2="176"/><line x1="275" y1="20" x2="275" y2="176"/></g>
+        <g fill="var(--pv-ribu)"><ellipse cx="50" cy="166" rx="26" ry="9"/><ellipse cx="50" cy="148" rx="26" ry="9"/></g>
+        <g fill="var(--pv-ratus)"><ellipse cx="125" cy="166" rx="26" ry="9"/><ellipse cx="125" cy="148" rx="26" ry="9"/><ellipse cx="125" cy="130" rx="26" ry="9"/></g>
+        <g fill="var(--pv-puluh)"><ellipse cx="200" cy="166" rx="26" ry="9"/><ellipse cx="200" cy="148" rx="26" ry="9"/><ellipse cx="200" cy="130" rx="26" ry="9"/><ellipse cx="200" cy="112" rx="26" ry="9"/><ellipse cx="200" cy="94" rx="26" ry="9"/></g>
+        <g fill="var(--pv-sa)"><ellipse cx="275" cy="166" rx="26" ry="9"/><ellipse cx="275" cy="148" rx="26" ry="9"/><ellipse cx="275" cy="130" rx="26" ry="9"/><ellipse cx="275" cy="112" rx="26" ry="9"/><ellipse cx="275" cy="94" rx="26" ry="9"/><ellipse cx="275" cy="76" rx="26" ry="9"/></g>
+        <g font-family="Fredoka" font-weight="700" font-size="20" text-anchor="middle"><text x="50" y="200" fill="var(--pv-ribu)">ri</text><text x="125" y="200" fill="var(--pv-ratus)">ra</text><text x="200" y="200" fill="var(--pv-puluh)">pu</text><text x="275" y="200" fill="var(--pv-sa)">sa</text></g>
+      </svg>
+      <p class="lk" style="margin-top:8px">2 ribu + 3 ratus + 5 puluh + 6 sa = <b>2 356</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Membanding nombor">
+  <p class="kick">1.1 Nilai nombor</p>
+  <h2>Nombor mana lebih besar?</h2>
+  <table class="cmpt">
+    <tr><th class="nm" style="background:none"></th><th class="pv-ribu">ribu</th><th class="pv-ratus">ratus</th><th class="pv-puluh">puluh</th><th class="pv-sa">sa</th></tr>
+    <tr><td class="nm">A</td><td class="pv-ribu">4</td><td class="pv-ratus">7</td><td class="pv-puluh">9</td><td class="pv-sa">3</td></tr>
+    <tr><td class="nm">B</td><td class="pv-ribu">4</td><td class="pv-ratus">2</td><td class="pv-puluh">5</td><td class="pv-sa">6</td></tr>
+  </table>
+  <ul style="margin-top:14px">
+    <li class="lk">Mula dari kiri. Digit <b>ribu</b>: 4 dan 4 sama.</li>
+    <li class="lk">Digit <b>ratus</b>: 7 lebih besar daripada 2.</li>
+  </ul>
+  <div class="math lk"><span class="nb">4 793</span><span class="op add">&gt;</span><span class="nb">4 256</span></div>
+  <p class="lk" style="text-align:center">4 793 <b>lebih besar daripada</b> 4 256. &nbsp; Simbol: &gt; lebih besar, &lt; lebih kecil.</p>
+</section>
+
+<section class="slide" data-title="Menyusun nombor">
+  <p class="kick">1.1 Nilai nombor</p>
+  <h2>Susun mengikut tertib</h2>
+  <p>Nombor: <span class="nb">2 351</span> <span class="nb">2 513</span> <span class="nb">2 135</span> <span class="nb">2 531</span></p>
+  <div class="card leaf lk" style="margin-bottom:16px"><h3>Tertib menaik (kecil → besar)</h3><p class="big2" style="margin:0">2 135 → 2 351 → 2 513 → 2 531</p></div>
+  <div class="card berry lk"><h3>Tertib menurun (besar → kecil)</h3><p class="big2" style="margin:0">2 531 → 2 513 → 2 351 → 2 135</p></div>
+  <p class="note">Tip: digit ribu sama, jadi bandingkan digit ratus, kemudian digit puluh.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 1">
+  <p class="kick">Soalan modul · SP 1.1.1</p>
+  <h2 class="kc">Sebut dan padankan nombor dengan perkataannya.</h2>
+  <table class="t pd"><tr><td>3 452</td><td class="ar">→</td><td><b class="lk jw">tiga ribu empat ratus lima puluh dua</b></td></tr><tr><td>6 019</td><td class="ar">→</td><td><b class="lk jw">enam ribu sembilan belas</b></td></tr><tr><td>8 300</td><td class="ar">→</td><td><b class="lk jw">lapan ribu tiga ratus</b></td></tr><tr><td>5 004</td><td class="ar">→</td><td><b class="lk jw">lima ribu empat</b></td></tr></table><p class="ex lk">💡 3 452 = tiga ribu empat ratus lima puluh dua; 6 019 = enam ribu sembilan belas; 8 300 = lapan ribu tiga ratus; 5 004 = lima ribu empat.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 2">
+  <p class="kick">Soalan modul · SP 1.1.2</p>
+  <h2 class="kc">Tulis nombor yang ditunjukkan oleh blok asas sepuluh.</h2>
+  <p class="ms">3 blok ribu, 4 blok ratus, 8 blok puluh dan 4 blok sa = <span class="kt"><b class="lk">3 484</b></span></p><p class="ex lk">💡 3 ribu + 4 ratus + 8 puluh + 4 sa = 3 000 + 400 + 80 + 4 = 3 484.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 3">
+  <p class="kick">Soalan modul · SP 1.1.2</p>
+  <h2 class="kc">Cikgu memberi teka-teki nombor. Lengkapkan.</h2>
+  <p class="ms">Nombor 36_7 lebih besar daripada 3 650 tetapi lebih kecil daripada 3 660. Digit yang hilang ialah <span class="kt"><b class="lk">5</b></span>, jadi nombor itu ialah <span class="kt"><b class="lk">3 657</b></span>.</p><p class="ex lk">💡 Nombor antara 3 650 dan 3 660 mempunyai digit puluh 5. Jadi 3 657 (3 650 < 3 657 < 3 660).</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 4">
+  <p class="kick">Soalan modul · SP 1.1.2</p>
+  <h2 class="kc">Bandingkan setiap nombor dengan 5 000.</h2>
+  <p class="pil"><span class="nb">5 001</span> <span class="nb">5 100</span> <span class="nb">4 095</span> <span class="nb">7 450</span> <span class="nb">4 999</span> <span class="nb">950</span></p><div class="grid g2"><div class="card leaf"><h3>Lebih besar daripada 5 000</h3><ul><li class="lk">5 001</li><li class="lk">7 450</li><li class="lk">5 100</li></ul></div><div class="card water"><h3>Lebih kecil daripada 5 000</h3><ul><li class="lk">4 999</li><li class="lk">4 095</li><li class="lk">950</li></ul></div></div><p class="ex lk">💡 5 001, 7 450 dan 5 100 > 5 000. 4 999, 4 095 dan 950 < 5 000.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 5">
+  <p class="kick">Soalan modul · SP 1.1.2</p>
+  <h2 class="kc">Susun nombor mengikut tertib menaik.</h2>
+  <p class="pil"><span class="nb">2 351</span> <span class="nb">2 135</span> <span class="nb">2 531</span> <span class="nb">2 513</span></p><ol class="steps"><li class="lk"><span>2 135</span></li><li class="lk"><span>2 351</span></li><li class="lk"><span>2 513</span></li><li class="lk"><span>2 531</span></li></ol>
+</section>
+
+<section class="slide title" data-title="Jom berlatih">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Syabas!</p>
+      <div class="big">Jom berlatih<br><span class="nm">1.1 Nilai nombor</span></div>
+      <p style="font-size:26px">Buka latihan, pilih subtopik <b>1.1</b>, kemudian seret jawapan. Main juga di Makmal Matematik.</p>
+      <p class="btn"><a class="cta" href="../index.html#unit1">✏️ Latihan Unit 1</a> <a class="cta b2" href="unit1-11-ulangkaji.html">🎯 Ulang Kaji 1.1</a></p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">🔢</div></div>
+  </div>
+</section>
+
+</div></div>
+<nav class="bar" aria-label="Kawalan slaid">
+  <button class="b" id="prev" aria-label="Slaid sebelum">‹</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button class="b" id="next" aria-label="Slaid seterusnya">›</button>
+  <button class="b stp" id="step" title="Tunjuk langkah seterusnya dalam slaid ini (→)">👣 Langkah</button>
+  <span class="ttl" id="ttl"></span>
+  <span class="prog" aria-hidden="true"><i id="prog"></i></span>
+  <button class="b hide-s" id="theme" title="Tukar tema">Tema</button>
+  <button class="b hide-s" id="print" title="Cetak atau simpan sebagai PDF">Cetak</button>
+  <button class="b" id="fs" title="Skrin penuh (F)" aria-label="Skrin penuh">⛶</button>
+  <a class="b hide-s" href="index.html#unit1" title="Senarai slaid semua subtopik">Semua slaid</a>
+  <a class="b" href="../index.html#unit1" title="Kembali ke latihan dan makmal">Latihan</a>
+</nav>
+<script src="../js/21-teras-makmal.js"></script>
+<script src="slaid.js"></script>
+</body>
+</html>

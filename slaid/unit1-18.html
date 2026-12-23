@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slaid 1.8 Penyelesaian masalah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/matematik.css">
+<link rel="stylesheet" href="slaid.css">
+<link rel="stylesheet" href="slaid-subtopik.css">
+<style>
+/* tambahan slaid unit 1 */
+.dg{display:inline-flex;gap:6px;font-family:var(--display);font-weight:700;font-size:72px;line-height:1}
+.dg span{color:var(--c);background:var(--cs);border-bottom:6px solid var(--c);border-radius:12px;padding:2px 14px}
+.dg .gp{background:none;border:0;padding:0 6px}
+.train{display:flex;align-items:flex-end;gap:6px;flex-wrap:nowrap;justify-content:center;margin:6px 0 10px}
+.train .eng{font-size:62px;line-height:1}
+.train .car{position:relative;min-width:150px;text-align:center;font-family:var(--display);font-weight:700;font-size:32px;padding:10px 8px 14px;border-radius:16px 16px 8px 8px;background:var(--cs);border:4px solid var(--c);margin-bottom:16px}
+.train .car::before,.train .car::after{content:"";position:absolute;bottom:-17px;width:24px;height:24px;border-radius:50%;background:var(--ink);border:4px solid var(--slide)}
+.train .car::before{left:16px}.train .car::after{right:16px}
+.train .car.q{background:var(--sun-soft);border:4px dashed var(--sun)}
+.train .lnk{font-family:var(--display);font-weight:700;font-size:20px;color:var(--leaf);align-self:center;margin-bottom:16px}
+.ru{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ru .card{text-align:center}
+.ru .card .n{font-size:34px}
+.big2{font-family:var(--display);font-weight:700;font-size:44px}
+.cmpt{border-collapse:separate;border-spacing:6px;font-family:var(--display);text-align:center;margin:0 auto}
+.cmpt th{color:#fff;background:var(--c);border-radius:10px;padding:4px 16px;font-size:20px}
+.cmpt td{background:var(--cs);border-radius:10px;font-size:40px;font-weight:700;padding:2px 18px}
+.cmpt td.nm{background:none;font-size:22px;color:var(--muted)}
+.cmpt td.hit{outline:4px solid var(--sun);background:var(--leaf);color:#fff}
+.jar text{font-family:var(--display);font-weight:700;fill:var(--ink)}
+.tick{color:var(--leaf);font-weight:700}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="deck" id="deck">
+
+<section class="slide title" data-title="Tajuk">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Matematik Tahun 3 · Unit 1</p>
+      <div class="big">1.8<br><span class="nm">Penyelesaian masalah</span></div>
+      <p style="font-size:28px">Guna nombor hingga 10 000 dalam masalah harian.</p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">🧩</div></div>
+  </div>
+</section>
+
+<section class="slide baru" data-title="Objektif">
+  <p class="kick">Hari ini kita belajar</p>
+  <h2>Saya boleh…</h2>
+  <div class="grid g3 ob3"><div class="card leaf"><h3>Faham</h3><p>Baca soalan. Gariskan maklumat penting.</p></div><div class="card water"><h3>Rancang</h3><p>Pilih cara: banding, pola, cerakin atau bundar.</p></div><div class="card violet"><h3>Semak</h3><p>Adakah jawapan munasabah?</p></div></div>
+</section>
+
+<section class="slide baru" data-title="Empat langkah">
+  <p class="kick">1.8 Penyelesaian masalah</p>
+  <h2>Empat langkah menyelesaikan masalah</h2>
+  <ol class="steps"><li class="lk"><span><b>Fahami:</b> Apakah yang diberi? Apakah yang dicari?</span></li><li class="lk"><span><b>Rancang:</b> Perlukah banding, cari pola, cerakin atau bundar?</span></li><li class="lk"><span><b>Laksana:</b> Kira dengan kemas.</span></li><li class="lk"><span><b>Semak:</b> Baca semula soalan. Munasabahkah jawapan itu?</span></li></ol>
+</section>
+
+<section class="slide" data-title="Main dan belajar">
+  <p class="kick">1.8 Penyelesaian masalah · Main dan belajar</p>
+  <h2>Isi kertas warna ke dalam kotak</h2>
+  <div class="row">
+    <div class="txt">
+      <p>Imran ada <b>7 593</b> helai kertas warna. Kotak <b>E</b> = 1 000 helai, kotak <b>F</b> = 100 helai, kotak <b>G</b> = 10 helai.</p>
+      <ol class="steps">
+        <li class="lk">Cerakinkan: 7 593 = 7 ribu + 5 ratus + 9 puluh + 3 sa</li>
+        <li class="lk"><b>7</b> kotak E, <b>5</b> kotak F, <b>9</b> kotak G</li>
+        <li class="lk">Baki <b>3</b> helai kertas warna</li>
+      </ol>
+    </div>
+    <div class="fig"><div data-pv="7593"></div></div>
+  </div>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 1">
+  <p class="kick">Soalan modul · SP 1.8.1</p>
+  <h2 class="kc">Tiga murid mengumpul surat khabar lama untuk kitar semula. Jawab soalan.</h2>
+  <p class="ms">Aina 3 425 g, Bala 3 452 g, Chong 3 245 g. Yang paling berat ialah <span class="kt"><b class="lk">Bala</b></span> dan yang paling ringan ialah <span class="kt"><b class="lk">Chong</b></span>.</p><p class="ex lk">💡 Ratus: Chong 2 paling kecil. Aina dan Bala 4: puluh 5 > 2, jadi Bala paling berat. 3 452 > 3 425 > 3 245.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 2">
+  <p class="kick">Soalan modul · SP 1.8.1</p>
+  <h2 class="kc">Pak Ali mengisi guli ke dalam bekas mengikut pola yang sama. Hitung bilangan guli dalam bekas ke-6.</h2>
+  <p class="ms">Bekas 1: 2 105 biji, bekas 2: 2 110 biji, bekas 3: 2 115 biji … Bekas ke-6 berisi <span class="kt"><b class="lk">2 130</b></span> biji guli.</p><p class="ex lk">💡 2 105, 2 110, 2 115, 2 120, 2 125, 2 130. Bekas ke-6 berisi 2 130 biji.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 3">
+  <p class="kick">Soalan modul · SP 1.8.1</p>
+  <h2 class="kc">Puan Siti mengasingkan 6 485 helai kertas warna ke dalam kotak 1 000 helai, 100 helai dan 10 helai. Gunakan kotak besar dahulu.</h2>
+  <p class="ms">Kotak merah (1 000 helai): <span class="kt"><b class="lk">6</b></span> kotak.<br>Kotak biru (100 helai): <span class="kt"><b class="lk">4</b></span> kotak.<br>Kotak hijau (10 helai): <span class="kt"><b class="lk">8</b></span> kotak.<br>Baki: <span class="kt"><b class="lk">5</b></span> helai.</p><p class="ex lk">💡 6 485 = 6 ribu + 4 ratus + 8 puluh + 5 sa → 6 kotak merah, 4 kotak biru, 8 kotak hijau, baki 5 helai.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 4">
+  <p class="kick">Soalan modul · SP 1.8.1 · <span class="pg">Pengayaan</span></p>
+  <h2 class="kc">Seramai 4 652 orang menonton Hari Sukan sekolah. Padankan.</h2>
+  <table class="t pd"><tr><td>Dibundarkan kepada ratus terdekat</td><td class="ar">→</td><td><b class="lk jw">4 700</b></td></tr><tr><td>Dibundarkan kepada ribu terdekat</td><td class="ar">→</td><td><b class="lk jw">5 000</b></td></tr><tr><td>Nilai digit bagi digit 6</td><td class="ar">→</td><td><b class="lk jw">600</b></td></tr></table><p class="ex lk">💡 4 652 → 4 700 (puluh 5). 4 652 → 5 000 (ratus 6). Digit 6 di tempat ratus = 600.</p>
+</section>
+
+<section class="slide kc2" data-title="Kuiz pantas">
+  <p class="kick">Uji minda</p>
+  <h2>Klik soalan untuk melihat jawapan</h2>
+  <div class="qz">
+    <details><summary>Tulis 5 080 dalam perkataan.</summary><p>lima ribu lapan puluh</p></details>
+    <details><summary>Nilai digit bagi digit 7 dalam 3 792?</summary><p>700</p></details>
+    <details><summary>Bundarkan 4 652 kepada ribu terdekat.</summary><p>5 000</p></details>
+    <details><summary>Lengkapkan: 4 470, 4 480, ___, 4 500</summary><p>4 490 (menaik sepuluh-sepuluh)</p></details>
+    <details><summary>Banding: 3 425 ☐ 3 452</summary><p>3 425 &lt; 3 452</p></details>
+  </div>
+</section>
+
+<section class="slide" data-title="Rumusan">
+  <p class="kick">Ingat!</p>
+  <h2>Rumusan Unit 1</h2>
+  <div class="grid g2">
+    <div class="card leaf"><ul><li>Baca nombor dari kiri: ribu, ratus, puluh, sa.</li><li>Tulis 0 bagi tempat yang kosong: enam ribu dua = 6 002.</li><li>Bandingkan digit dari kiri.</li></ul></div>
+    <div class="card water"><ul><li>Nilai digit = digit × nilai tempat.</li><li>Cerakin: 4 826 = 4 000 + 800 + 20 + 6.</li><li>Anggar dengan set rujukan.</li></ul></div>
+    <div class="card violet"><ul><li>Bundar: lihat digit di sebelah kanan. 5 atau lebih → tambah 1.</li></ul></div>
+    <div class="card berry"><ul><li>Pola menaik semakin besar, pola menurun semakin kecil.</li></ul></div>
+  </div>
+</section>
+
+<section class="slide title" data-title="Jom berlatih">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Syabas!</p>
+      <div class="big">Jom berlatih<br><span class="nm">1.8 Penyelesaian masalah</span></div>
+      <p style="font-size:26px">Buka latihan, pilih subtopik <b>1.8</b>, kemudian seret jawapan. Main juga di Makmal Matematik.</p>
+      <p class="btn"><a class="cta" href="../index.html#unit1">✏️ Latihan Unit 1</a> <a class="cta b2" href="unit1-18-ulangkaji.html">🎯 Ulang Kaji 1.8</a></p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">🧩</div></div>
+  </div>
+</section>
+
+</div></div>
+<nav class="bar" aria-label="Kawalan slaid">
+  <button class="b" id="prev" aria-label="Slaid sebelum">‹</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button class="b" id="next" aria-label="Slaid seterusnya">›</button>
+  <button class="b stp" id="step" title="Tunjuk langkah seterusnya dalam slaid ini (→)">👣 Langkah</button>
+  <span class="ttl" id="ttl"></span>
+  <span class="prog" aria-hidden="true"><i id="prog"></i></span>
+  <button class="b hide-s" id="theme" title="Tukar tema">Tema</button>
+  <button class="b hide-s" id="print" title="Cetak atau simpan sebagai PDF">Cetak</button>
+  <button class="b" id="fs" title="Skrin penuh (F)" aria-label="Skrin penuh">⛶</button>
+  <a class="b hide-s" href="index.html#unit1" title="Senarai slaid semua subtopik">Semua slaid</a>
+  <a class="b" href="../index.html#unit1" title="Kembali ke latihan dan makmal">Latihan</a>
+</nav>
+<script src="../js/21-teras-makmal.js"></script>
+<script src="slaid.js"></script>
+</body>
+</html>

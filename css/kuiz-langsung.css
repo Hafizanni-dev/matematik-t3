@@ -25,6 +25,7 @@ body.kl{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-fam
 .kl-tag.t-pilih{background:#E5EEFF;border-color:#9DBCF2;color:#1C4FA0}
 .kl-tag.t-isi{background:#E3F5E8;border-color:#8FD0A5;color:#14602A}
 .kl-tag.t-padan{background:#F1E9FF;border-color:#C4AAF2;color:#5A34A8}
+.kl-tag.pg{margin-left:auto;background:#FDEBDD;border-color:#E8A372;color:#8A3A0C}
 .kl-tag.t-garis{background:#FFF1D6;border-color:#EBC57A;color:#7A4D00}
 .kl-text{font-size:1.12rem;font-weight:700;margin:.2rem 0 .7rem}
 .kl-text p{margin:.3rem 0}

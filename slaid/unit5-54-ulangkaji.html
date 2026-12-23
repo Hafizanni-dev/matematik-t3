@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ulang Kaji 5.4 Tambah masa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/matematik.css">
+<link rel="stylesheet" href="slaid.css">
+<link rel="stylesheet" href="slaid-subtopik.css">
+<style>
+/* tambahan Unit 5 (jam, kalendar, bentuk lazim berunit) */
+.jam svg{display:block}
+.jam .fc{fill:var(--slide);stroke:var(--water);stroke-width:8}
+.jam .tk{stroke:var(--muted);stroke-width:1.6}.jam .tk.b{stroke:var(--ink);stroke-width:3.6}
+.jam text{font-family:var(--display);font-weight:700;font-size:23px;fill:var(--ink)}
+.jam .hh{stroke:var(--soil);stroke-width:10;stroke-linecap:round}.jam .mh{stroke:var(--water);stroke-width:6.5;stroke-linecap:round}
+.jam .pin{fill:var(--ink)}
+.dig{display:inline-flex;align-items:baseline;gap:10px;background:#132033;color:#7CFFB2;font-family:var(--display);font-weight:700;border-radius:14px;padding:4px 18px;border:3px solid #33476B}
+.dig b{font-size:46px}.dig i{font-style:normal;color:#FFE08A;font-size:22px}
+.kal{border-collapse:separate;border-spacing:4px;font-family:var(--display);font-weight:700}
+.kal th{background:var(--water);color:#fff;font-size:15px;padding:4px 6px;border-radius:8px}
+.kal th:first-child{background:var(--berry)}
+.kal td{width:62px;height:44px;background:var(--panel);border:2px solid var(--line);border-radius:10px;font-size:20px;vertical-align:top;padding:2px 7px;position:relative}
+.kal td.e{background:none;border:none}
+.kal td.sun{color:var(--berry)}
+.kal td.hi{background:var(--leaf-soft);border-color:var(--leaf)}
+.kal td.tg{background:var(--sun-soft);border-color:var(--sun);box-shadow:0 0 0 3px var(--sun)}
+.kal td small{display:block;font-size:10px;line-height:1;color:var(--berry)}
+.kol{border-collapse:collapse;font-family:var(--display);font-weight:700;font-size:34px}
+.kol th{font-size:17px;color:#fff;padding:3px 12px;border-radius:8px 8px 0 0}
+.kol th.j{background:var(--water)}.kol th.m{background:var(--soil)}
+.kol td{padding:2px 14px;text-align:center;min-width:70px}
+.kol td.op{color:var(--leaf);min-width:30px}.kol td.op.sub{color:var(--berry)}.kol td.op.mul{color:var(--water)}
+.kol tr.ul td:nth-child(2),.kol tr.ul td:nth-child(3){border-bottom:3px solid var(--ink)}
+.kol tr.dl td:nth-child(2),.kol tr.dl td:nth-child(3){border-bottom:6px double var(--ink);color:var(--water)}
+.kol td.nt{font-family:var(--body);font-weight:400;font-size:20px;text-align:left;color:var(--muted);min-width:0}
+.kol td.nt b{color:var(--ink)}
+.kol td.x{text-decoration:line-through;text-decoration-color:var(--berry);color:var(--muted)}
+.kol .sm{font-size:22px;color:var(--berry)}
+.pill5{display:inline-block;font-family:var(--display);font-weight:700;border-radius:999px;padding:2px 14px;color:#fff}
+.bar5{display:flex;gap:3px;padding:3px;border:3px solid var(--water);border-radius:10px;width:fit-content}
+.bar5 i{display:block;width:9px;height:34px;border-radius:3px;background:var(--water)}
+.bar5.p{border-color:var(--soil)}.bar5.p i{background:var(--soil)}.bar5.p i.o{background:var(--soil-soft)}
+.big2,.card p.big2{font-family:var(--display);font-weight:700;font-size:30px;margin:4px 0}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="deck" id="deck">
+
+<section class="slide title" data-title="Pek Ulang Kaji">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Matematik Tahun 3 · Pek Ulang Kaji</p>
+      <div class="big">5.4<br><span class="nm">Tambah masa</span></div>
+      <p style="font-size:28px">Cuba jawab dahulu. Kemudian semak jawapan.</p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">🎯</div></div>
+  </div>
+</section>
+
+<section class="slide baru" data-title="Nota pantas">
+  <p class="kick">Nota pantas</p>
+  <h2>Empat perkara wajib ingat</h2>
+  <div class="grid g2 nt"><div class="card leaf"><h3>Susun</h3><p>Unit sama dalam lajur sama.</p></div><div class="card water"><h3>Mula kanan</h3><p>Tambah unit kecil dahulu.</p></div><div class="card violet"><h3>60 atau lebih?</h3><p>Tolak 60, bawa 1 ke unit besar.</p></div><div class="card sun"><h3>Hari dan jam</h3><p><span class="pg">Pengayaan</span> 24 jam menjadi 1 hari.</p></div></div>
+</section>
+
+<section class="slide baru" data-title="Elakkan silap">
+  <p class="kick">Petua dan kesilapan</p>
+  <h2>Petua mudah ingat</h2>
+  <div class="eq mn"><span>Cukup 60, bawa 1!</span><small>Bukan 100. Masa berkumpul setiap 60.</small></div><table class="t"><tr><th>✗ Silap</th><th>✓ Betul</th><th>Sebab</th></tr><tr><td>1 jam 50 minit + 30 minit: 1 jam 80 minit</td><td><b class="lk jw">2 jam 20 minit</b></td><td><span class="lk">80 minit = 1 jam 20 minit</span></td></tr><tr><td>75 saat ialah 1 minit 75 saat</td><td><b class="lk jw">1 minit 15 saat</b></td><td><span class="lk">Tolak 60 daripada 75.</span></td></tr><tr><td>Tambah jam dengan minit</td><td><b class="lk jw">Tambah unit yang sama</b></td><td><span class="lk">Jam dengan jam, minit dengan minit.</span></td></tr></table>
+</section>
+
+<section class="slide baru" data-title="Latihan objektif">
+  <p class="kick">Latihan · 1–5</p>
+  <h2>Pilih jawapan yang betul</h2>
+  <ol class="obj"><li>2 jam 10 minit + 3 jam 25 minit = ?<br><span class="pl"><span><b>A</b> 5 jam 35 minit</span><span><b>B</b> 5 jam 15 minit</span><span><b>C</b> 6 jam 35 minit</span><span><b>D</b> 1 jam 15 minit</span></span><span class="ans lk">A</span></li><li>45 minit + 35 minit = ?<br><span class="pl"><span><b>A</b> 80 jam</span><span><b>B</b> 1 jam 10 minit</span><span><b>C</b> 1 jam 20 minit</span><span><b>D</b> 1 jam 80 minit</span></span><span class="ans lk">C</span></li><li>1 jam 40 minit + 2 jam 30 minit = ?<br><span class="pl"><span><b>A</b> 3 jam 10 minit</span><span><b>B</b> 4 jam 10 minit</span><span><b>C</b> 3 jam 50 minit</span><span><b>D</b> 4 jam 70 minit</span></span><span class="ans lk">B</span></li><li>20 saat + 55 saat = ?<br><span class="pl"><span><b>A</b> 1 minit 5 saat</span><span><b>B</b> 75 minit</span><span><b>C</b> 1 minit 75 saat</span><span><b>D</b> 1 minit 15 saat</span></span><span class="ans lk">D</span></li><li>6 minit 30 saat + 30 saat = ?<br><span class="pl"><span><b>A</b> 7 minit</span><span><b>B</b> 6 minit</span><span><b>C</b> 6 minit 33 saat</span><span><b>D</b> 7 minit 30 saat</span></span><span class="ans lk">A</span></li></ol>
+</section>
+
+<section class="slide baru" data-title="Latihan klik jawapan">
+  <p class="kick">Latihan · 6–10</p>
+  <h2>Klik soalan untuk melihat jawapan</h2>
+  <div class="qz"><details><summary>4 jam 15 minit + 45 minit = ?</summary><p>5 jam</p></details><details><summary>3 jam 50 minit + 1 jam 25 minit = ?</summary><p>5 jam 15 minit</p></details><details><summary>8 minit 48 saat + 5 minit 20 saat = ?</summary><p>14 minit 8 saat</p></details><details><summary>1 jam + 25 minit + 40 minit = ?</summary><p>2 jam 5 minit</p></details><details><summary><span class="pg">Pengayaan</span> 15 jam + 12 jam ialah berapa hari dan jam?</summary><p>27 jam, iaitu 1 hari 3 jam</p></details></div>
+</section>
+
+<section class="slide baru" data-title="Fikir dan selesaikan">
+  <p class="kick">KBAT · Selesaikan masalah</p>
+  <h2>Hari Gotong-royong</h2>
+  <p class="sit">Murid menyapu selama 1 jam 35 minit. Kemudian mereka mengecat pagar selama 2 jam 40 minit.</p><ol class="steps"><li><span>Tambah minit dahulu. <b class="lk jw">35 + 40 = 75 minit</b></span></li><li><span>Kumpul semula 75 minit. <b class="lk jw">75 minit = 1 jam 15 minit</b></span></li><li><span>Berapakah jumlah masa? <b class="lk jw">1 jam 35 minit + 2 jam 40 minit = 4 jam 15 minit</b></span></li></ol>
+</section>
+
+<section class="slide title" data-title="Penutup">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Syabas!</p>
+      <div class="big">Tamat ulang kaji<br><span class="nm">5.4 Tambah masa</span></div>
+      <p class="btn"><a class="cta" href="../index.html#unit5">✏️ Latihan Unit 5</a> <a class="cta b2" href="unit5-55.html">Seterusnya: 5.5 ›</a></p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">🏆</div></div>
+  </div>
+</section>
+
+</div></div>
+<nav class="bar" aria-label="Kawalan slaid">
+  <button class="b" id="prev" aria-label="Slaid sebelum">‹</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button class="b" id="next" aria-label="Slaid seterusnya">›</button>
+  <button class="b stp" id="step" title="Tunjuk langkah seterusnya dalam slaid ini (→)">👣 Langkah</button>
+  <span class="ttl" id="ttl"></span>
+  <span class="prog" aria-hidden="true"><i id="prog"></i></span>
+  <button class="b hide-s" id="theme" title="Tukar tema">Tema</button>
+  <button class="b hide-s" id="print" title="Cetak atau simpan sebagai PDF">Cetak</button>
+  <button class="b" id="fs" title="Skrin penuh (F)" aria-label="Skrin penuh">⛶</button>
+  <a class="b hide-s" href="index.html#unit5" title="Senarai slaid semua subtopik">Semua slaid</a>
+  <a class="b" href="../index.html#unit5" title="Kembali ke latihan dan makmal">Latihan</a>
+</nav>
+<script>
+/* Unit 5: lukis jam analog [data-jam="h:mm"] dan kalendar [data-kalendar="yyyy-m"] */
+(function(){
+  const NS='http://www.w3.org/2000/svg';
+  document.querySelectorAll('[data-jam]').forEach(e=>{const [h,m]=e.dataset.jam.split(':').map(Number),sz=+e.dataset.size||300;
+    let s=`<svg xmlns="${NS}" viewBox="-120 -120 240 240" width="${sz}" height="${sz}" role="img" aria-label="Jam menunjukkan ${e.dataset.jam}"><circle r="112" class="fc"/>`;
+    for(let i=0;i<60;i++){const a=i*Math.PI/30,b=i%5===0,r1=b?91:98;s+=`<line class="tk${b?' b':''}" x1="${(Math.sin(a)*r1).toFixed(1)}" y1="${(-Math.cos(a)*r1).toFixed(1)}" x2="${(Math.sin(a)*104).toFixed(1)}" y2="${(-Math.cos(a)*104).toFixed(1)}"/>`;}
+    for(let i=1;i<=12;i++){const a=i*Math.PI/6;s+=`<text x="${(Math.sin(a)*73).toFixed(1)}" y="${(-Math.cos(a)*73+8).toFixed(1)}" text-anchor="middle">${i}</text>`;}
+    s+=`<line class="mh" x1="0" y1="16" x2="0" y2="-86" transform="rotate(${m*6})"/><line class="hh" x1="0" y1="12" x2="0" y2="-54" transform="rotate(${(h%12)*30+m*.5})"/><circle r="7" class="pin"/></svg>`;
+    e.innerHTML=s;});
+  document.querySelectorAll('[data-bar5]').forEach(e=>{const [j,m]=e.dataset.bar5.split(',').map(Number),cell=k=>'<i'+(k?'':' class="o"')+'></i>';let s='';
+    for(let i=0;i<j;i++)s+='<span class="bar5">'+Array.from({length:12},()=>cell(1)).join('')+'</span>';
+    if(m)s+='<span class="bar5 p">'+Array.from({length:12},(_,i)=>cell(i<m/5)).join('')+'</span>';e.innerHTML=s;});
+  const HARI=['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'],EV={'31-8':'H. Kebangsaan','1-5':'H. Pekerja','16-9':'H. Malaysia'};
+  document.querySelectorAll('[data-kalendar]').forEach(e=>{const [y,m]=e.dataset.kalendar.split('-').map(Number),n=new Date(y,m,0).getDate(),f=new Date(y,m-1,1).getDay();
+    const tanda=(e.dataset.tanda||'').split(',').map(Number),sas=+e.dataset.sasar||0;
+    let s='<table class="kal"><tr>'+HARI.map(h=>`<th>${h}</th>`).join('')+'</tr><tr>';
+    for(let i=0;i<f;i++)s+='<td class="e"></td>';
+    for(let d=1;d<=n;d++){const w=(f+d-1)%7;if(w===0&&d>1)s+='</tr><tr>';const c=[w===0?'sun':'',tanda.includes(d)?'hi':'',d===sas?'tg':''].join(' ');s+=`<td class="${c}">${d}${EV[d+'-'+m]?'<small>'+EV[d+'-'+m]+'</small>':''}</td>`;}
+    e.innerHTML=s+'</tr></table>';});
+})();
+</script>
+<script src="../js/21-teras-makmal.js"></script>
+<script src="slaid.js"></script>
+</body>
+</html>

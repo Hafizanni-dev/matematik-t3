@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slaid 2.2 Tolak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/matematik.css">
+<link rel="stylesheet" href="slaid.css">
+<link rel="stylesheet" href="slaid-subtopik.css">
+<style>
+/* tambahan slaid unit 2 */
+.u2ops{display:grid;grid-template-columns:repeat(2,130px);gap:18px}
+.u2ops span{display:flex;align-items:center;justify-content:center;height:130px;border-radius:30px;font-family:var(--display);font-weight:700;font-size:84px;color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.u2two{display:flex;gap:26px;align-items:flex-start;justify-content:center}
+.u2arr{font-family:var(--display);font-weight:700;font-size:44px;color:var(--ac);align-self:center}
+.u2cap{font-family:var(--display);font-weight:700;font-size:22px;text-align:center;margin:0 0 6px}
+.u2res{font-family:var(--display);font-weight:700;font-size:34px;text-align:center}
+.u2tb{border-collapse:separate;border-spacing:6px;font-family:var(--display);font-weight:700;text-align:center;margin:0 auto}
+.u2tb td{background:var(--panel);border:3px solid var(--line);border-radius:12px;font-size:30px;padding:4px 18px}
+.u2tb td.h{background:var(--violet-soft);border-color:var(--violet)}
+.u2tb td.x{color:var(--op-mul);background:none;border:0}
+table.t.u2anu td{font-size:22px;vertical-align:middle;padding:16px 12px}
+table.t.u2anu td.m{font-family:var(--display);font-weight:700;font-size:30px;white-space:nowrap}
+.u2bar text{font-family:var(--display);font-weight:700;fill:var(--ink)}
+.card .u2story{font-size:21px;margin:0;flex:1}
+.u2rc{display:flex;gap:24px;align-items:center;padding:14px 22px}
+.u2rc .u2res{flex:0 0 430px;text-align:left;font-size:32px;margin:0;white-space:nowrap}
+.slide .kira .mk-steps{font-size:18px}
+table.t.u2b td{font-size:24px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="deck" id="deck">
+
+<section class="slide title" data-title="Tajuk">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Matematik Tahun 3 · Unit 2</p>
+      <div class="big">2.2<br><span class="nm">Tolak</span></div>
+      <p style="font-size:28px">Tolak dua nombor dan tolak berturut-turut.</p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">➖</div></div>
+  </div>
+</section>
+
+<section class="slide baru" data-title="Objektif">
+  <p class="kick">Hari ini kita belajar</p>
+  <h2>Saya boleh…</h2>
+  <div class="grid g3 ob3"><div class="card leaf"><h3>Dua nombor</h3><p>Tolak dalam bentuk lazim.</p></div><div class="card water"><h3>Ada sifar</h3><p>Pinjam dari tempat di sebelah kiri.</p></div><div class="card violet"><h3>Berturut-turut</h3><p>Tolak satu demi satu dari kiri.</p></div></div>
+</section>
+
+<section class="slide" data-title="Tolak dua nombor">
+  <p class="kick">2.2 Tolak · SP 2.2.1</p>
+  <h2>7&nbsp;896 − 3&nbsp;989 = ?</h2>
+  <div class="row">
+    <div class="txt">
+      <ul>
+        <li>Mula dari lajur <b class="pv-sa pvc">sa</b>.</li>
+        <li>Digit atas lebih kecil? <b>Pinjam 1</b> dari lajur di sebelah kiri. 1 puluh = 10 sa.</li>
+        <li>Semak dengan tambah: 3&nbsp;907 + 3&nbsp;989 = 7&nbsp;896.</li>
+      </ul>
+    </div>
+    <div class="fig"><div data-lazim="-" data-a="7896" data-b="3989"></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Tolak dengan sifar">
+  <p class="kick">2.2 Tolak · SP 2.2.1</p>
+  <h2>4&nbsp;000 − 789 = ?</h2>
+  <div class="row">
+    <div class="txt">
+      <p>Lajur sa, puluh dan ratus ialah <b>0</b>. Tidak boleh pinjam dari 0!</p>
+      <ul>
+        <li>Pinjam terus dari lajur <b class="pv-ribu pvc">ribu</b>: 4 jadi 3.</li>
+        <li>Ratus dan puluh menjadi <b>9</b>, sa menjadi <b>10</b>.</li>
+        <li>Kemudian tolak seperti biasa.</li>
+      </ul>
+    </div>
+    <div class="fig"><div data-lazim="-" data-a="4000" data-b="789"></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Tolak berturut-turut">
+  <p class="kick">2.2 Tolak · SP 2.2.2</p>
+  <h2>6&nbsp;093 − 109 − 2&nbsp;462 = ?</h2>
+  <p>Tolak dari kiri ke kanan: tolak nombor kedua dahulu, kemudian nombor ketiga.</p>
+  <div class="u2two">
+    <div><p class="u2cap">Langkah 1</p><div data-lazim="-" data-a="6093" data-b="109" data-teks="0"></div></div>
+    <div class="u2arr lk">→</div>
+    <div><p class="u2cap">Langkah 2</p><div data-lazim="-" data-a="5984" data-b="2462" data-teks="0"></div></div>
+  </div>
+  <p class="u2res lk">6&nbsp;093 − 109 − 2&nbsp;462 = <b style="color:var(--op-sub)">3&nbsp;522</b></p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 1">
+  <p class="kick">Soalan modul · SP 2.2.1</p>
+  <h2 class="kc">Kelaskan ayat matematik tolak berikut.</h2>
+  <p class="pil"><span class="nb">9 568 − 2 134</span> <span class="nb">5 680 − 230</span> <span class="nb">8 002 − 5 128</span> <span class="nb">7 426 − 6 215</span> <span class="nb">5 416 − 627</span> <span class="nb">4 000 − 789</span></p><div class="grid g2"><div class="card leaf"><h3>Perlu pinjam (kumpul semula)</h3><ul><li class="lk">5 416 − 627</li><li class="lk">8 002 − 5 128</li><li class="lk">4 000 − 789</li></ul></div><div class="card water"><h3>Tidak perlu pinjam</h3><ul><li class="lk">9 568 − 2 134</li><li class="lk">7 426 − 6 215</li><li class="lk">5 680 − 230</li></ul></div></div><p class="ex lk">💡 5 416 − 627 (6 < 7), 8 002 − 5 128 (2 < 8) dan 4 000 − 789 (0 < 9) perlu pinjam. Yang lain tidak perlu pinjam.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 2">
+  <p class="kick">Soalan modul · SP 2.2.1</p>
+  <h2 class="kc">Hitung beza.</h2>
+  <p class="ms">7 003 − 4 128 = <span class="kt"><b class="lk">2 875</b></span></p><p class="ex lk">💡 Pinjam 1 ribu: ribu 6, ratus 9, puluh 9, sa 13. 13 − 8 = 5; 9 − 2 = 7; 9 − 1 = 8; 6 − 4 = 2. Jawapan 2 875.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 3">
+  <p class="kick">Soalan modul · SP 2.2.2</p>
+  <h2 class="kc">Selesaikan tolak berturut-turut.</h2>
+  <p class="ms">8 205 − 1 976 − 2 548.<br>Langkah 1: 8 205 − 1 976 = <span class="kt"><b class="lk">6 229</b></span>.<br>Langkah 2: hasil langkah 1 − 2 548 = <span class="kt"><b class="lk">3 681</b></span>.</p><p class="ex lk">💡 8 205 − 1 976 = 6 229. 6 229 − 2 548 = 3 681.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 4">
+  <p class="kick">Soalan modul · SP 2.2.2</p>
+  <h2 class="kc">Cari nombor yang hilang dalam tolak berturut-turut.</h2>
+  <p class="ms">7 530 − □ − 1 215 = 2 846.<br>Nilai □ ialah <span class="kt"><b class="lk">3 469</b></span>.</p><p class="ex lk">💡 7 530 − 1 215 = 6 315. 6 315 − 2 846 = 3 469. Semak: 7 530 − 3 469 − 1 215 = 2 846.</p>
+</section>
+
+<section class="slide title" data-title="Jom berlatih">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Syabas!</p>
+      <div class="big">Jom berlatih<br><span class="nm">2.2 Tolak</span></div>
+      <p style="font-size:26px">Buka latihan, pilih subtopik <b>2.2</b>, kemudian seret jawapan. Main juga di Makmal Matematik.</p>
+      <p class="btn"><a class="cta" href="../index.html#unit2">✏️ Latihan Unit 2</a> <a class="cta b2" href="unit2-22-ulangkaji.html">🎯 Ulang Kaji 2.2</a></p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">➖</div></div>
+  </div>
+</section>
+
+</div></div>
+<nav class="bar" aria-label="Kawalan slaid">
+  <button class="b" id="prev" aria-label="Slaid sebelum">‹</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button class="b" id="next" aria-label="Slaid seterusnya">›</button>
+  <button class="b stp" id="step" title="Tunjuk langkah seterusnya dalam slaid ini (→)">👣 Langkah</button>
+  <span class="ttl" id="ttl"></span>
+  <span class="prog" aria-hidden="true"><i id="prog"></i></span>
+  <button class="b hide-s" id="theme" title="Tukar tema">Tema</button>
+  <button class="b hide-s" id="print" title="Cetak atau simpan sebagai PDF">Cetak</button>
+  <button class="b" id="fs" title="Skrin penuh (F)" aria-label="Skrin penuh">⛶</button>
+  <a class="b hide-s" href="index.html#unit2" title="Senarai slaid semua subtopik">Semua slaid</a>
+  <a class="b" href="../index.html#unit2" title="Kembali ke latihan dan makmal">Latihan</a>
+</nav>
+<script src="../js/21-teras-makmal.js"></script>
+<script src="slaid.js"></script>
+</body>
+</html>

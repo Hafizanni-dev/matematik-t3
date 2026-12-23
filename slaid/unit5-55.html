@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slaid 5.5 Tolak masa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/matematik.css">
+<link rel="stylesheet" href="slaid.css">
+<link rel="stylesheet" href="slaid-subtopik.css">
+<style>
+/* tambahan Unit 5 (jam, kalendar, bentuk lazim berunit) */
+.jam svg{display:block}
+.jam .fc{fill:var(--slide);stroke:var(--water);stroke-width:8}
+.jam .tk{stroke:var(--muted);stroke-width:1.6}.jam .tk.b{stroke:var(--ink);stroke-width:3.6}
+.jam text{font-family:var(--display);font-weight:700;font-size:23px;fill:var(--ink)}
+.jam .hh{stroke:var(--soil);stroke-width:10;stroke-linecap:round}.jam .mh{stroke:var(--water);stroke-width:6.5;stroke-linecap:round}
+.jam .pin{fill:var(--ink)}
+.dig{display:inline-flex;align-items:baseline;gap:10px;background:#132033;color:#7CFFB2;font-family:var(--display);font-weight:700;border-radius:14px;padding:4px 18px;border:3px solid #33476B}
+.dig b{font-size:46px}.dig i{font-style:normal;color:#FFE08A;font-size:22px}
+.kal{border-collapse:separate;border-spacing:4px;font-family:var(--display);font-weight:700}
+.kal th{background:var(--water);color:#fff;font-size:15px;padding:4px 6px;border-radius:8px}
+.kal th:first-child{background:var(--berry)}
+.kal td{width:62px;height:44px;background:var(--panel);border:2px solid var(--line);border-radius:10px;font-size:20px;vertical-align:top;padding:2px 7px;position:relative}
+.kal td.e{background:none;border:none}
+.kal td.sun{color:var(--berry)}
+.kal td.hi{background:var(--leaf-soft);border-color:var(--leaf)}
+.kal td.tg{background:var(--sun-soft);border-color:var(--sun);box-shadow:0 0 0 3px var(--sun)}
+.kal td small{display:block;font-size:10px;line-height:1;color:var(--berry)}
+.kol{border-collapse:collapse;font-family:var(--display);font-weight:700;font-size:34px}
+.kol th{font-size:17px;color:#fff;padding:3px 12px;border-radius:8px 8px 0 0}
+.kol th.j{background:var(--water)}.kol th.m{background:var(--soil)}
+.kol td{padding:2px 14px;text-align:center;min-width:70px}
+.kol td.op{color:var(--leaf);min-width:30px}.kol td.op.sub{color:var(--berry)}.kol td.op.mul{color:var(--water)}
+.kol tr.ul td:nth-child(2),.kol tr.ul td:nth-child(3){border-bottom:3px solid var(--ink)}
+.kol tr.dl td:nth-child(2),.kol tr.dl td:nth-child(3){border-bottom:6px double var(--ink);color:var(--water)}
+.kol td.nt{font-family:var(--body);font-weight:400;font-size:20px;text-align:left;color:var(--muted);min-width:0}
+.kol td.nt b{color:var(--ink)}
+.kol td.x{text-decoration:line-through;text-decoration-color:var(--berry);color:var(--muted)}
+.kol .sm{font-size:22px;color:var(--berry)}
+.pill5{display:inline-block;font-family:var(--display);font-weight:700;border-radius:999px;padding:2px 14px;color:#fff}
+.bar5{display:flex;gap:3px;padding:3px;border:3px solid var(--water);border-radius:10px;width:fit-content}
+.bar5 i{display:block;width:9px;height:34px;border-radius:3px;background:var(--water)}
+.bar5.p{border-color:var(--soil)}.bar5.p i{background:var(--soil)}.bar5.p i.o{background:var(--soil-soft)}
+.big2,.card p.big2{font-family:var(--display);font-weight:700;font-size:30px;margin:4px 0}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="deck" id="deck">
+
+<section class="slide title" data-title="Tajuk">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Matematik Tahun 3 · Unit 5</p>
+      <div class="big">5.5<br><span class="nm">Tolak masa</span></div>
+      <p style="font-size:28px">Tolak masa dengan pinjam 60.</p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">➖</div></div>
+  </div>
+</section>
+
+<section class="slide baru" data-title="Objektif">
+  <p class="kick">Hari ini kita belajar</p>
+  <h2>Saya boleh…</h2>
+  <div class="grid g3 ob3"><div class="card leaf"><h3>Susun</h3><p>Masa yang lebih lama di atas.</p></div><div class="card water"><h3>Pinjam</h3><p>Pinjam 1 jam menjadi 60 minit.</p></div><div class="card violet"><h3>Semak</h3><p>Tambah semula untuk menyemak.</p></div></div>
+</section>
+
+<section class="slide" data-title="Tolak masa">
+  <p class="kick">5.5 Tolak masa</p>
+  <h2>6 jam 10 minit − 2 jam 35 minit</h2>
+  <table class="kol">
+    <tr><th></th><th class="j">jam</th><th class="m">minit</th><th></th></tr>
+    <tr><td></td><td>6</td><td>10</td><td></td></tr>
+    <tr class="ul"><td class="op sub">−</td><td>2</td><td>35</td><td></td></tr>
+    <tr class="lk"><td></td><td class="sm">5</td><td class="sm">70</td><td class="nt">10 minit tidak cukup. <b>Pinjam 1 jam = 60 minit</b>: 60 + 10 = 70</td></tr>
+    <tr class="lk"><td></td><td></td><td>35</td><td class="nt">minit: 70 − 35 = <b>35</b></td></tr>
+    <tr class="lk dl"><td></td><td>3</td><td>35</td><td class="nt">jam: 5 − 2 = <b>3</b>. Jawapan: <b>3 jam 35 minit</b></td></tr>
+  </table>
+  <p class="lk" style="font-size:22px;margin-top:14px">Satu unit: <b>51 minit − 24 minit = 27 minit</b> · <b>43 saat − 39 saat = 4 saat</b></p>
+</section>
+
+<section class="slide baru" data-title="Pinjam 1 minit">
+  <p class="kick">5.5 Tolak masa</p>
+  <h2>14 minit 20 saat − 6 minit 45 saat</h2>
+  <ol class="steps"><li class="lk"><span>20 saat tidak cukup untuk tolak 45 saat.</span></li><li class="lk"><span>Pinjam 1 minit: 14 minit 20 saat = 13 minit 80 saat</span></li><li class="lk"><span>Tolak saat: 80 − 45 = 35 saat</span></li><li class="lk"><span>Tolak minit: 13 − 6 = 7 minit</span></li><li class="lk"><span>Jawapan: <b>7 minit 35 saat</b></span></li></ol>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 1">
+  <p class="kick">Soalan modul · SP 5.5.1</p>
+  <h2 class="kc">Tolak masa dengan pinjam.</h2>
+  <p class="ms">6 jam 10 minit − 2 jam 35 minit. Pinjam 1 jam: 6 jam 10 minit = 5 jam <span class="kt"><b class="lk">70</b></span> minit. Jawapannya ialah <span class="kt"><b class="lk">3 jam 35 minit</b></span>.</p><p class="ex lk">💡 60 + 10 = 70 minit. 70 − 35 = 35 minit. 5 − 2 = 3 jam. Jawapan: 3 jam 35 minit.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 2">
+  <p class="kick">Soalan modul · SP 5.5.1</p>
+  <h2 class="kc">Susun langkah untuk mengira 36 minit 16 saat − 18 minit 45 saat.</h2>
+  <p class="pil"><span class="nb">76 saat − 45 saat = 31 saat</span> <span class="nb">16 saat kurang daripada 45 saat. Pinjam 1 minit = 60 saat.</span> <span class="nb">Jawapan: 17 minit 31 saat</span> <span class="nb">35 minit − 18 minit = 17 minit</span></p><ol class="steps"><li class="lk"><span>16 saat kurang daripada 45 saat. Pinjam 1 minit = 60 saat.</span></li><li class="lk"><span>76 saat − 45 saat = 31 saat</span></li><li class="lk"><span>35 minit − 18 minit = 17 minit</span></li><li class="lk"><span>Jawapan: 17 minit 31 saat</span></li></ol>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 3">
+  <p class="kick">Soalan modul · SP 5.5.1</p>
+  <h2 class="kc">Tolak dua nilai masa daripada satu nilai masa.</h2>
+  <p class="ms">5 jam 10 minit − 1 jam 45 minit − 2 jam 15 minit.<br>Langkah 1: 5 jam 10 minit − 1 jam 45 minit = <span class="kt"><b class="lk">3 jam 25 minit</b></span>.<br>Langkah 2: tolak 2 jam 15 minit = <span class="kt"><b class="lk">1 jam 10 minit</b></span>.</p><p class="ex lk">💡 Pinjam 1 jam: 4 jam 70 minit − 1 jam 45 minit = 3 jam 25 minit. 3 jam 25 minit − 2 jam 15 minit = 1 jam 10 minit.</p>
+</section>
+
+<section class="slide baru" data-title="Soalan modul 4">
+  <p class="kick">Soalan modul · SP 5.5.1</p>
+  <h2 class="kc">Selesaikan masalah.</h2>
+  <p class="ms">Sebuah rakaman cerita berdurasi 9 minit 20 saat. Aina mendengar 2 minit 45 saat semasa rehat dan 3 minit 50 saat selepas sekolah. Selepas rehat, baki rakaman ialah <span class="kt"><b class="lk">6 minit 35 saat</b></span>.<br>Baki rakaman yang belum didengar ialah <span class="kt"><b class="lk">2 minit 45 saat</b></span>.</p><p class="ex lk">💡 Pinjam 1 minit: 8 minit 80 saat − 2 minit 45 saat = 6 minit 35 saat. Pinjam lagi: 5 minit 95 saat − 3 minit 50 saat = 2 minit 45 saat.</p>
+</section>
+
+<section class="slide title" data-title="Jom berlatih">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Syabas!</p>
+      <div class="big">Jom berlatih<br><span class="nm">5.5 Tolak masa</span></div>
+      <p style="font-size:26px">Buka latihan, pilih subtopik <b>5.5</b>, kemudian seret jawapan. Main juga di Makmal Matematik.</p>
+      <p class="btn"><a class="cta" href="../index.html#unit5">✏️ Latihan Unit 5</a> <a class="cta b2" href="unit5-55-ulangkaji.html">🎯 Ulang Kaji 5.5</a></p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">➖</div></div>
+  </div>
+</section>
+
+</div></div>
+<nav class="bar" aria-label="Kawalan slaid">
+  <button class="b" id="prev" aria-label="Slaid sebelum">‹</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button class="b" id="next" aria-label="Slaid seterusnya">›</button>
+  <button class="b stp" id="step" title="Tunjuk langkah seterusnya dalam slaid ini (→)">👣 Langkah</button>
+  <span class="ttl" id="ttl"></span>
+  <span class="prog" aria-hidden="true"><i id="prog"></i></span>
+  <button class="b hide-s" id="theme" title="Tukar tema">Tema</button>
+  <button class="b hide-s" id="print" title="Cetak atau simpan sebagai PDF">Cetak</button>
+  <button class="b" id="fs" title="Skrin penuh (F)" aria-label="Skrin penuh">⛶</button>
+  <a class="b hide-s" href="index.html#unit5" title="Senarai slaid semua subtopik">Semua slaid</a>
+  <a class="b" href="../index.html#unit5" title="Kembali ke latihan dan makmal">Latihan</a>
+</nav>
+<script>
+/* Unit 5: lukis jam analog [data-jam="h:mm"] dan kalendar [data-kalendar="yyyy-m"] */
+(function(){
+  const NS='http://www.w3.org/2000/svg';
+  document.querySelectorAll('[data-jam]').forEach(e=>{const [h,m]=e.dataset.jam.split(':').map(Number),sz=+e.dataset.size||300;
+    let s=`<svg xmlns="${NS}" viewBox="-120 -120 240 240" width="${sz}" height="${sz}" role="img" aria-label="Jam menunjukkan ${e.dataset.jam}"><circle r="112" class="fc"/>`;
+    for(let i=0;i<60;i++){const a=i*Math.PI/30,b=i%5===0,r1=b?91:98;s+=`<line class="tk${b?' b':''}" x1="${(Math.sin(a)*r1).toFixed(1)}" y1="${(-Math.cos(a)*r1).toFixed(1)}" x2="${(Math.sin(a)*104).toFixed(1)}" y2="${(-Math.cos(a)*104).toFixed(1)}"/>`;}
+    for(let i=1;i<=12;i++){const a=i*Math.PI/6;s+=`<text x="${(Math.sin(a)*73).toFixed(1)}" y="${(-Math.cos(a)*73+8).toFixed(1)}" text-anchor="middle">${i}</text>`;}
+    s+=`<line class="mh" x1="0" y1="16" x2="0" y2="-86" transform="rotate(${m*6})"/><line class="hh" x1="0" y1="12" x2="0" y2="-54" transform="rotate(${(h%12)*30+m*.5})"/><circle r="7" class="pin"/></svg>`;
+    e.innerHTML=s;});
+  document.querySelectorAll('[data-bar5]').forEach(e=>{const [j,m]=e.dataset.bar5.split(',').map(Number),cell=k=>'<i'+(k?'':' class="o"')+'></i>';let s='';
+    for(let i=0;i<j;i++)s+='<span class="bar5">'+Array.from({length:12},()=>cell(1)).join('')+'</span>';
+    if(m)s+='<span class="bar5 p">'+Array.from({length:12},(_,i)=>cell(i<m/5)).join('')+'</span>';e.innerHTML=s;});
+  const HARI=['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'],EV={'31-8':'H. Kebangsaan','1-5':'H. Pekerja','16-9':'H. Malaysia'};
+  document.querySelectorAll('[data-kalendar]').forEach(e=>{const [y,m]=e.dataset.kalendar.split('-').map(Number),n=new Date(y,m,0).getDate(),f=new Date(y,m-1,1).getDay();
+    const tanda=(e.dataset.tanda||'').split(',').map(Number),sas=+e.dataset.sasar||0;
+    let s='<table class="kal"><tr>'+HARI.map(h=>`<th>${h}</th>`).join('')+'</tr><tr>';
+    for(let i=0;i<f;i++)s+='<td class="e"></td>';
+    for(let d=1;d<=n;d++){const w=(f+d-1)%7;if(w===0&&d>1)s+='</tr><tr>';const c=[w===0?'sun':'',tanda.includes(d)?'hi':'',d===sas?'tg':''].join(' ');s+=`<td class="${c}">${d}${EV[d+'-'+m]?'<small>'+EV[d+'-'+m]+'</small>':''}</td>`;}
+    e.innerHTML=s+'</tr></table>';});
+})();
+</script>
+<script src="../js/21-teras-makmal.js"></script>
+<script src="slaid.js"></script>
+</body>
+</html>

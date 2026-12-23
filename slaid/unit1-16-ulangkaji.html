@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ulang Kaji 1.6 Membundarkan nombor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/matematik.css">
+<link rel="stylesheet" href="slaid.css">
+<link rel="stylesheet" href="slaid-subtopik.css">
+<style>
+/* tambahan slaid unit 1 */
+.dg{display:inline-flex;gap:6px;font-family:var(--display);font-weight:700;font-size:72px;line-height:1}
+.dg span{color:var(--c);background:var(--cs);border-bottom:6px solid var(--c);border-radius:12px;padding:2px 14px}
+.dg .gp{background:none;border:0;padding:0 6px}
+.train{display:flex;align-items:flex-end;gap:6px;flex-wrap:nowrap;justify-content:center;margin:6px 0 10px}
+.train .eng{font-size:62px;line-height:1}
+.train .car{position:relative;min-width:150px;text-align:center;font-family:var(--display);font-weight:700;font-size:32px;padding:10px 8px 14px;border-radius:16px 16px 8px 8px;background:var(--cs);border:4px solid var(--c);margin-bottom:16px}
+.train .car::before,.train .car::after{content:"";position:absolute;bottom:-17px;width:24px;height:24px;border-radius:50%;background:var(--ink);border:4px solid var(--slide)}
+.train .car::before{left:16px}.train .car::after{right:16px}
+.train .car.q{background:var(--sun-soft);border:4px dashed var(--sun)}
+.train .lnk{font-family:var(--display);font-weight:700;font-size:20px;color:var(--leaf);align-self:center;margin-bottom:16px}
+.ru{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ru .card{text-align:center}
+.ru .card .n{font-size:34px}
+.big2{font-family:var(--display);font-weight:700;font-size:44px}
+.cmpt{border-collapse:separate;border-spacing:6px;font-family:var(--display);text-align:center;margin:0 auto}
+.cmpt th{color:#fff;background:var(--c);border-radius:10px;padding:4px 16px;font-size:20px}
+.cmpt td{background:var(--cs);border-radius:10px;font-size:40px;font-weight:700;padding:2px 18px}
+.cmpt td.nm{background:none;font-size:22px;color:var(--muted)}
+.cmpt td.hit{outline:4px solid var(--sun);background:var(--leaf);color:#fff}
+.jar text{font-family:var(--display);font-weight:700;fill:var(--ink)}
+.tick{color:var(--leaf);font-weight:700}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="deck" id="deck">
+
+<section class="slide title" data-title="Pek Ulang Kaji">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Matematik Tahun 3 · Pek Ulang Kaji</p>
+      <div class="big">1.6<br><span class="nm">Membundarkan nombor</span></div>
+      <p style="font-size:28px">Cuba jawab dahulu. Kemudian semak jawapan.</p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">🎯</div></div>
+  </div>
+</section>
+
+<section class="slide baru" data-title="Nota pantas">
+  <p class="kick">Nota pantas</p>
+  <h2>Empat perkara wajib ingat</h2>
+  <div class="grid g2 nt"><div class="card leaf"><h3>Lihat digit ratus</h3><p>Untuk ribu terdekat, lihat digit <b>ratus</b>.</p></div><div class="card water"><h3>0–4 kekal, 5–9 naik</h3><p>0–4: <b>kekalkan</b> digit ribu.<br>5–9: <b>tambah 1</b> kepada digit ribu.</p></div><div class="card violet"><h3>Contoh: 3 682</h3><p>Digit ratus 6 (5 atau lebih) → <b>4 000</b>.</p></div><div class="card sun"><h3><span class="pg">Pengayaan</span> Puluh dan ratus</h3><p>Puluh: lihat digit sa (3 682 → 3 680).<br>Ratus: lihat digit puluh (3 682 → 3 700).</p></div></div>
+</section>
+
+<section class="slide baru" data-title="Elakkan silap">
+  <p class="kick">Petua dan kesilapan</p>
+  <h2>Petua mudah ingat</h2>
+  <div class="eq mn"><span>4 ke bawah kekal, 5 ke atas naik!</span><small>Untuk ribu terdekat, lihat digit ratus.</small></div><table class="t"><tr><th>✗ Silap</th><th>✓ Betul</th><th>Sebab</th></tr><tr><td>2 348, ribu terdekat: 3 000</td><td><b class="lk jw">2 000</b></td><td><span class="lk">Digit ratus 3, jadi kekalkan 2.</span></td></tr><tr><td>5 750, ribu terdekat: 5 000</td><td><b class="lk jw">6 000</b></td><td><span class="lk">Digit ratus 7, jadi tambah 1.</span></td></tr><tr><td>9 600, ribu terdekat: 9 000</td><td><b class="lk jw">10 000</b></td><td><span class="lk">Digit ratus 6, jadi 9 ribu menjadi 10 ribu.</span></td></tr></table>
+</section>
+
+<section class="slide baru" data-title="Latihan objektif">
+  <p class="kick">Latihan · 1–5</p>
+  <h2>Pilih jawapan yang betul</h2>
+  <ol class="obj"><li>4 263 kepada ribu terdekat ialah<br><span class="pl"><span><b>A</b> 5 000</span><span><b>B</b> 4 000</span><span><b>C</b> 4 300</span><span><b>D</b> 4 260</span></span><span class="ans lk">B</span></li><li>8 571 kepada ribu terdekat ialah<br><span class="pl"><span><b>A</b> 8 000</span><span><b>B</b> 8 600</span><span><b>C</b> 8 500</span><span><b>D</b> 9 000</span></span><span class="ans lk">D</span></li><li>6 499 kepada ribu terdekat ialah<br><span class="pl"><span><b>A</b> 6 000</span><span><b>B</b> 7 000</span><span><b>C</b> 6 500</span><span><b>D</b> 6 490</span></span><span class="ans lk">A</span></li><li>Untuk membundar kepada ribu terdekat, lihat digit<br><span class="pl"><span><b>A</b> sa</span><span><b>B</b> puluh</span><span><b>C</b> ratus</span><span><b>D</b> ribu</span></span><span class="ans lk">C</span></li><li>Nombor manakah menjadi 3 000 apabila dibundarkan kepada ribu terdekat?<br><span class="pl"><span><b>A</b> 2 415</span><span><b>B</b> 2 815</span><span><b>C</b> 3 615</span><span><b>D</b> 3 500</span></span><span class="ans lk">B</span></li></ol>
+</section>
+
+<section class="slide baru" data-title="Latihan klik jawapan">
+  <p class="kick">Latihan · 6–10</p>
+  <h2>Klik soalan untuk melihat jawapan</h2>
+  <div class="qz"><details><summary>Bundarkan 7 125 kepada ribu terdekat.</summary><p>7 000 (digit ratus 1)</p></details><details><summary>Bundarkan 1 949 kepada ribu terdekat.</summary><p>2 000 (digit ratus 9)</p></details><details><summary>Bundarkan 3 500 kepada ribu terdekat.</summary><p>4 000 (digit ratus 5)</p></details><details><summary>Bundarkan 9 560 kepada ribu terdekat.</summary><p>10 000 (digit ratus 5)</p></details><details><summary><span class="pg">Pengayaan</span> Bundarkan 1 949 kepada ratus terdekat.</summary><p>1 900 (digit puluh 4)</p></details></div>
+</section>
+
+<section class="slide baru" data-title="Fikir dan selesaikan">
+  <p class="kick">KBAT · Selesaikan masalah</p>
+  <h2>Berita Hari Sukan</h2>
+  <p class="sit">Seramai 3 468 orang hadir ke Hari Sukan. Wartawan mahu menulis bilangan yang dibundarkan.</p><ol class="steps"><li><span>Bundarkan kepada ribu terdekat. <b class="lk jw">3 000 (digit ratus 4)</b></span></li><li><span><span class="pg">Pengayaan</span> Bundarkan kepada ratus terdekat. <b class="lk jw">3 500</b></span></li><li><span><span class="pg">Pengayaan</span> Jawapan manakah lebih hampir dengan 3 468? <b class="lk jw">3 500. Bezanya kecil: 3 500 − 3 468 = 32</b></span></li></ol>
+</section>
+
+<section class="slide title" data-title="Penutup">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Syabas!</p>
+      <div class="big">Tamat ulang kaji<br><span class="nm">1.6 Membundarkan nombor</span></div>
+      <p class="btn"><a class="cta" href="../index.html#unit1">✏️ Latihan Unit 1</a> <a class="cta b2" href="unit1-17.html">Seterusnya: 1.7 ›</a></p>
+    </div>
+    <div class="fig"><div style="font-size:150px;line-height:1">🏆</div></div>
+  </div>
+</section>
+
+</div></div>
+<nav class="bar" aria-label="Kawalan slaid">
+  <button class="b" id="prev" aria-label="Slaid sebelum">‹</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button class="b" id="next" aria-label="Slaid seterusnya">›</button>
+  <button class="b stp" id="step" title="Tunjuk langkah seterusnya dalam slaid ini (→)">👣 Langkah</button>
+  <span class="ttl" id="ttl"></span>
+  <span class="prog" aria-hidden="true"><i id="prog"></i></span>
+  <button class="b hide-s" id="theme" title="Tukar tema">Tema</button>
+  <button class="b hide-s" id="print" title="Cetak atau simpan sebagai PDF">Cetak</button>
+  <button class="b" id="fs" title="Skrin penuh (F)" aria-label="Skrin penuh">⛶</button>
+  <a class="b hide-s" href="index.html#unit1" title="Senarai slaid semua subtopik">Semua slaid</a>
+  <a class="b" href="../index.html#unit1" title="Kembali ke latihan dan makmal">Latihan</a>
+</nav>
+<script src="../js/21-teras-makmal.js"></script>
+<script src="slaid.js"></script>
+</body>
+</html>

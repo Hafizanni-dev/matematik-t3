@@ -8,11 +8,11 @@ const META={
  1:{title:'Nombor hingga 10 000',bidang:'Nombor dan Operasi',pages:{pdf:[3,14],hlm:'1–12',jaw:[93,93]}},
  2:{title:'Tambah, Tolak, Darab dan Bahagi',bidang:'Nombor dan Operasi',pages:{pdf:[15,32],hlm:'13–30',jaw:[94,95]}},
  3:{title:'Pecahan, Perpuluhan dan Peratus',bidang:'Nombor dan Operasi',pages:{pdf:[35,44],hlm:'33–42',jaw:[95,96]}},
- 4:{title:'Wang',bidang:'Sukatan dan Geometri',pages:{pdf:[45,52],hlm:'43–50',jaw:[96,97]}},
+ 4:{title:'Wang',bidang:'Nombor dan Operasi',pages:{pdf:[45,52],hlm:'43–50',jaw:[96,97]}},
  5:{title:'Masa dan Waktu',bidang:'Sukatan dan Geometri',pages:{pdf:[56,63],hlm:'54–61',jaw:[97,98]}},
  6:{title:'Panjang, Jisim dan Isi Padu Cecair',bidang:'Sukatan dan Geometri',pages:{pdf:[64,71],hlm:'62–69',jaw:[98,99]}},
  7:{title:'Bentuk',bidang:'Sukatan dan Geometri',pages:{pdf:[74,78],hlm:'72–76',jaw:[99,99]}},
- 8:{title:'Kedudukan',bidang:'Sukatan dan Geometri',pages:{pdf:[79,82],hlm:'77–80',jaw:[99,100]}},
+ 8:{title:'Kedudukan',bidang:'Perkaitan dan Algebra',pages:{pdf:[79,82],hlm:'77–80',jaw:[99,100]}},
  9:{title:'Data',bidang:'Statistik dan Kebarangkalian',pages:{pdf:[83,89],hlm:'81–87',jaw:[100,100]}}
 };
 /* Ujian Progresif 1–4 dan Jawapan: dipaparkan sebagai pilihan tambahan dalam paparan modul sahaja. */
@@ -48,7 +48,7 @@ const sel=document.getElementById('chSel');
 const ONE=window.__SATU_UNIT; /* versi satu unit (unit/drag-drop-unitN.html) */
 Object.keys(META).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent='Unit '+k+': '+META[k].title;if(+k===ch)o.selected=true;if(!ONE&&!avail.includes(+k)){o.disabled=true;o.textContent+=' (belum tersedia)';}sel.appendChild(o);});
 sel.onchange=()=>{try{localStorage.setItem(LS,sel.value);}catch(e){}if(ONE){location.href='drag-drop-unit'+sel.value+'.html';return;}location.hash='unit'+sel.value;location.reload();};
-const sl=document.getElementById('slaidBtn');if(sl){sl.href=(ONE?'../slaid/':'slaid/')+'unit'+ch+'.html';sl.title='Buka slaid pengajaran Unit '+ch;}
+const sl=document.getElementById('slaidBtn');if(sl){sl.href=(ONE?'../slaid/':'slaid/')+'index.html#unit'+ch;sl.title='Buka slaid pengajaran Unit '+ch;}
 const fs=document.getElementById('fSub');fs.innerHTML='<option value="all">Semua subtopik</option>'+window.SUBS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')+'<option value="UASA">Gaya UASA</option>';
 const cnt={};Q.forEach(q=>cnt[q.tp]=(cnt[q.tp]||0)+1);
 const TPD=[['TP1','Mengetahui perkara asas'],['TP2','Menunjukkan kefahaman'],['TP3','Mengaplikasikan kefahaman untuk melaksanakan tugasan mudah'],['TP4','Mengaplikasikan pengetahuan dan kemahiran dalam situasi rutin yang mudah'],['TP5','Menyelesaikan masalah dalam situasi rutin yang kompleks'],['TP6','Menyelesaikan masalah bukan rutin secara kreatif']];

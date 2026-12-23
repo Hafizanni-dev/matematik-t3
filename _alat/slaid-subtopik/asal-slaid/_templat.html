@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slaid Templat Matematik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/matematik.css">
+<link rel="stylesheet" href="slaid.css">
+</head>
+<body>
+<!-- TEMPLAT: salin fail ini sebagai unitN.html. Setiap <section class="slide"> ialah satu slaid 1280×720.
+     data-title = tajuk pendek dalam bar bawah. Widget dan kelas: lihat komen di atas slaid/slaid.js. -->
+<div class="stage" id="stage"><div class="deck" id="deck">
+
+<section class="slide title" data-title="Tajuk">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Matematik Tahun 3 · KSSR Semakan · Nombor dan Operasi</p>
+      <div class="big">Unit 2<br><span>Tambah, Tolak, Darab dan Bahagi</span></div>
+      <p style="font-size:26px">Templat contoh untuk semua widget slaid.</p>
+    </div>
+    <div class="fig"><div class="math"><span class="nb">2 487</span><span class="op add">+</span><span class="nb">3 643</span><span>=</span><span class="box">?</span></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Bentuk lazim">
+  <p class="kick">2.1 Tambah</p>
+  <h2>Tambah dengan kumpul semula</h2>
+  <div class="row">
+    <div class="txt"><ul><li>Mula dari lajur <b class="pv-sa pvc">sa</b>.</li><li>Jika hasil tambah 10 atau lebih, <b>kumpul semula</b> 1 ke lajur seterusnya.</li></ul></div>
+    <div class="fig"><div data-lazim="+" data-a="2487" data-b="3643"></div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Blok dan nilai tempat">
+  <p class="kick">Nilai tempat</p>
+  <h2><span data-perkataan="2356"></span></h2>
+  <div class="grid g2" style="align-items:center">
+    <div data-blok="2356"></div>
+    <div data-pv="2356"></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Garis nombor">
+  <p class="kick">Strategi</p>
+  <h2>Lompat pada garis nombor</h2>
+  <div data-garis='{"min":2400,"max":3500,"tick":100,"label":100,"w":1000,"h":150,"marks":[[2400,"2 400"]],"hops":[[2400,3400,"+1 000"],[3400,3460,"+60"],[3460,3463,"+3"]]}'></div>
+  <p class="lk">2 400 + 1 063 = <b>3 463</b></p>
+</section>
+
+<section class="slide" data-title="Kumpulan">
+  <p class="kick">2.4 Bahagi</p>
+  <h2>14 ÷ 3 = 4 baki 2</h2>
+  <div data-kumpulan="3,4,🍎,2"></div>
+  <p class="lk note">Setiap kumpulan dapat 4 biji epal. Baki 2 biji.</p>
+</section>
+
+<section class="slide" data-title="Kuiz pantas">
+  <p class="kick">Uji minda</p>
+  <h2>Klik soalan untuk melihat jawapan</h2>
+  <div class="qz">
+    <details><summary>1 207 + 3 896 = ?</summary><p>5 103</p></details>
+    <details><summary>945 ÷ 5 = ?</summary><p>189</p></details>
+  </div>
+</section>
+
+</div></div>
+<nav class="bar" aria-label="Kawalan slaid">
+  <button class="b" id="prev" aria-label="Slaid sebelum">‹</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button class="b" id="next" aria-label="Slaid seterusnya">›</button>
+  <button class="b stp" id="step" title="Tunjuk langkah seterusnya dalam slaid ini (→)">👣 Langkah</button>
+  <span class="ttl" id="ttl"></span>
+  <span class="prog" aria-hidden="true"><i id="prog"></i></span>
+  <button class="b hide-s" id="theme" title="Tukar tema">Tema</button>
+  <button class="b hide-s" id="print" title="Cetak atau simpan sebagai PDF">Cetak</button>
+  <button class="b" id="fs" title="Skrin penuh (F)">⛶</button>
+  <a class="b hide-s" href="index.html" title="Senarai slaid semua unit">Semua unit</a>
+  <a class="b" href="../index.html" title="Kembali ke latihan dan makmal">Latihan</a>
+</nav>
+<script src="../js/21-teras-makmal.js"></script>
+<script src="slaid.js"></script>
+</body>
+</html>

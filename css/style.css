@@ -243,7 +243,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 /* ================= PENAMBAHBAIKAN REKA BENTUK v3 ================= */
 :root{
   --bg:#E9EDF3; --surface-2:#F4F6FA; --line:#CDD5E0;
-  --accent:#1F8A86; --accent-soft:#DDF2F0; --dso:#6B4FC8; --dso-soft:#ECE6FB;
+  --accent:#1F8A86; --accent-soft:#DDF2F0; --dso:#6B4FC8; --dso-soft:#ECE6FB; --pg:#B4531A; --pg-soft:#FDEBDD;
   --r:9px; --r-lg:14px;
   --shadow-1:0 1px 2px rgba(20,35,58,.06),0 2px 8px rgba(20,35,58,.05);
   --shadow-2:0 2px 4px rgba(20,35,58,.06),0 10px 28px rgba(20,35,58,.10);
@@ -251,12 +251,12 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){ --bg:#0B111A; --surface-2:#18243A; --line:#273650;
-  --accent:#56C7C0; --accent-soft:#12302E; --dso:#B39CFF; --dso-soft:#261E43;
+  --accent:#56C7C0; --accent-soft:#12302E; --dso:#B39CFF; --dso-soft:#261E43; --pg:#FFB27A; --pg-soft:#3A2414;
   --shadow-1:0 1px 2px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.25);
   --shadow-2:0 2px 6px rgba(0,0,0,.4),0 12px 30px rgba(0,0,0,.35); }
 }
 :root[data-theme="dark"]{ --bg:#0B111A; --surface-2:#18243A; --line:#273650;
-  --accent:#56C7C0; --accent-soft:#12302E; --dso:#B39CFF; --dso-soft:#261E43;
+  --accent:#56C7C0; --accent-soft:#12302E; --dso:#B39CFF; --dso-soft:#261E43; --pg:#FFB27A; --pg-soft:#3A2414;
   --shadow-1:0 1px 2px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.25);
   --shadow-2:0 2px 6px rgba(0,0,0,.4),0 12px 30px rgba(0,0,0,.35); }
 
@@ -308,6 +308,8 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .tag.kbat{background:var(--foil-soft)}
 .tag.spm{background:var(--ok-soft)}
 .tag.dso{border-color:var(--dso);color:var(--dso);background:var(--dso-soft);font-weight:700;letter-spacing:.03em}
+.tag.pg{border-color:var(--pg);color:var(--pg);background:var(--pg-soft);font-weight:700;letter-spacing:.03em}
+.nc.pg::after{content:"";position:absolute;top:3px;left:3px;width:6px;height:6px;border-radius:50%;background:var(--pg)}
 .tosim{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--ink);font-weight:600}
 .tosim:hover{border-color:var(--accent);transform:translateY(-1px)}
 .tosim::before{content:"▶ ";color:var(--accent);font-size:.7em}

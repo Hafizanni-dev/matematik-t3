@@ -1,0 +1,46 @@
+/* Slaid setiap subtopik + Pek Ulang Kaji. Skop .baru supaya slaid asal tidak berubah. Saiz besar untuk dilihat dari belakang kelas. */
+.title .big .nm{white-space:normal}
+/* label Pengayaan: isi melebihi DSKP Tahun 3 */
+.pg{display:inline-block;vertical-align:middle;font:700 .55em/1.2 Fredoka,sans-serif;letter-spacing:.03em;text-transform:none;padding:.15em .6em;border-radius:999px;background:#FDEBDD;color:#8A3A0C;border:2px solid #E8A372;margin:0 .3em}
+.kick .pg{font-size:.9em}
+/* slaid asal: teks dibesarkan sedikit (kelas .kc2 = kekal saiz asal kerana isinya padat) */
+.slide:not(.baru):not(.title):not(.kc2) p:not(.kick):not(.note):not(.hint),.slide:not(.baru):not(.title):not(.kc2) li{font-size:25px}
+.slide:not(.baru):not(.title):not(.kc2) .card p,.slide:not(.baru):not(.title):not(.kc2) .card li{font-size:22px}
+.slide:not(.baru):not(.title):not(.kc2) table.t{font-size:24px}
+.slide:not(.baru):not(.title):not(.kc2) p.big2{font-size:40px}
+.slide p.note{font-size:19px}
+.jw,.kt b{color:var(--berry)}
+.baru p,.baru li{font-size:27px}
+.baru p.kick{font-size:17px}.baru p.hint{font-size:15px}
+.baru h2.kc{font-size:34px;line-height:1.2;background:none;padding:0}
+.baru .card p,.baru .card li{font-size:26px}
+.baru .card h3{font-size:28px}
+.baru .ob3 .card{min-height:260px;padding:26px 24px}
+.baru .nt .card{min-height:205px;padding:20px 24px}
+.baru table.t{font-size:26px}.baru table.t th{font-size:17px}.baru table.t td{vertical-align:middle;padding:13px 12px}
+.baru table.pd{width:auto;min-width:70%}.baru table.pd .ar{color:var(--muted);width:60px;text-align:center}
+.baru .rg table.pd{min-width:100%}
+.baru .steps li{font-size:26px;align-items:center}
+.baru .ms{font-size:31px;line-height:1.95;background:var(--panel);border:3px solid var(--line);border-radius:22px;padding:18px 28px;margin:0 0 16px}
+.baru .rg .ms{font-size:27px}
+.kt{display:inline-flex;align-items:center;justify-content:center;min-width:96px;line-height:1.25;padding:2px 14px;border:3px dashed var(--sun);background:var(--sun-soft);border-radius:14px;vertical-align:middle;margin:0 2px}
+.kt b{font-family:var(--display)}
+.baru .ex{font-size:24px;background:var(--leaf-soft);border-radius:16px;padding:12px 20px;margin:14px 0 0}
+.baru .pil{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}.baru .pil .nb{font-size:24px;white-space:normal}
+.baru .eq.mn{flex-direction:column;gap:4px;font-size:38px;padding:16px 26px;text-align:center}.eq.mn small{font-family:var(--body);font-weight:400;font-size:24px}
+.baru .sit{font-size:28px;background:var(--sun-soft);border:3px solid var(--sun);border-radius:20px;padding:16px 24px;margin:0 0 20px}
+.baru .qz{gap:9px}.baru .qz summary,.baru .qz p{font-size:25px;line-height:1.3}.baru .qz details{padding:7px 18px}.baru .qz details p{margin:3px 0 0 42px}
+.obj{list-style:none;counter-reset:q;padding:0;margin:0;display:grid;gap:10px}
+.baru .obj>li{counter-increment:q;font-size:25px;line-height:1.32;padding-left:50px;position:relative;margin:0}
+.obj>li::before{content:counter(q);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--ac);color:#fff;font-family:var(--display);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:19px}
+.obj .pl{display:inline-flex;flex-wrap:wrap;gap:2px 30px;font-size:25px;color:var(--muted)}.obj .pl b:first-child{font-family:var(--display);color:var(--ac)}
+.obj .ans{margin-left:18px;font-family:var(--display);font-weight:700;color:#fff;background:var(--leaf);border-radius:999px;padding:0 16px}
+:root[data-theme="dark"] .obj>li::before,:root[data-theme="dark"] .obj .ans,:root[data-theme="dark"] a.cta{color:#101A2C}
+.baru .obj .fr,.baru .qz .fr,.baru .pil .fr,.baru .card .fr{font-size:.74em}
+.sisi .kira{flex-direction:row;align-items:flex-start;gap:40px}.sisi .kira>*:last-child{flex:1;font-size:26px}
+svg.ch{overflow:visible}
+.kc2 .qz{gap:8px}.kc2 .qz details{padding:6px 16px}.kc2 .qz summary,.kc2 .qz details p{font-size:20px;line-height:1.3}.kc2 .qz details p{margin:2px 0 0 42px}.kc2 h2{margin-bottom:12px}
+.baru .qz .fr{font-size:.62em}
+.baru b.lk,.baru span.lk{display:inline-block}
+.btn{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px}.btn .cta{font-size:23px}
+a.cta.b2{background:var(--water);box-shadow:0 6px 0 #125595}

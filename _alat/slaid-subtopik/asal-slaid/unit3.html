@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slaid Unit 3 Pecahan, Perpuluhan dan Peratus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/matematik.css">
+<link rel="stylesheet" href="slaid.css">
+<style>
+/* pecahan bertingkat: <b class="f">3/4</b> ditukar kepada pengangka di atas penyebut */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.04;font-family:var(--display);font-weight:700;margin:0 .08em;font-variant-numeric:tabular-nums}
+.fr>i{font-style:normal;padding:0 .18em;white-space:nowrap}
+.fr>i:first-child{border-bottom:.09em solid currentColor}
+.mx{display:inline-flex;align-items:center;gap:.04em;font-family:var(--display);font-weight:700}
+.math .fr{font-size:.95em}
+.u3big{font-family:var(--display);font-weight:700;font-size:56px;display:flex;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap}
+.u3row{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}
+.u3col{display:flex;flex-direction:column;gap:8px;align-items:center}
+.u3cap{font-family:var(--display);font-weight:700;font-size:24px;text-align:center}
+.u3sm{font-size:18px;color:var(--muted)}
+.pz{width:190px;height:190px}
+.pz.s{width:140px;height:140px}
+.jl{width:440px;height:auto;display:block}
+.pt{width:250px;height:250px}
+.pt.s{width:180px;height:180px}
+.fig svg.pz,.fig svg.pt,.fig svg.jl,.slide svg.pz,.slide svg.pt,.slide svg.jl{animation:none}
+.lbl{font-family:var(--display);font-weight:700;font-size:20px;color:#fff;border-radius:999px;padding:2px 12px}
+.ico{font-size:46px;letter-spacing:4px}
+.ico .off{opacity:.25;filter:grayscale(1)}
+table.t td,table.t th{text-align:center}
+table.t td.l{text-align:left;font-weight:700;font-family:var(--display)}
+.dpv{border-collapse:separate;border-spacing:5px;font-family:var(--display);text-align:center}
+.dpv th{font-size:18px;color:#fff;border-radius:10px 10px 4px 4px;padding:4px 14px}
+.dpv td{font-size:40px;font-weight:700;border-radius:4px 4px 10px 10px;padding:2px 18px}
+.chip{display:inline-block;font-family:var(--display);font-weight:700;font-size:20px;border-radius:999px;padding:3px 14px;background:var(--sun-soft);border:2px solid var(--sun)}
+.cmp{font-family:var(--display);font-weight:700;font-size:44px;display:flex;gap:18px;align-items:center;justify-content:center}
+.cmp .sym{color:var(--violet);font-size:56px}
+.steps li{font-size:23px}
+.u3row>.u3col .jl{width:290px}
+.card .steps li{font-size:21px}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide title" data-title="Tajuk">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Matematik Tahun 3 · KSSR Semakan · Nombor dan Operasi</p>
+      <div class="big">Unit 3<br><span>Pecahan, Perpuluhan</span><br><span>dan Peratus</span></div>
+      <p style="font-size:26px">Piza, jalur dan petak seratus membantu kita faham <b>sebahagian</b> daripada satu keseluruhan.</p>
+    </div>
+    <div class="fig u3col"><div data-piza="3,4"></div><div class="u3big" style="font-size:40px"><b class="f">3/4</b> <span>·</span> <span>0.75</span> <span>·</span> <span>75%</span></div></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-title="Objektif">
+  <p class="kick">Apa yang kita belajar</p>
+  <h2>Objektif pembelajaran</h2>
+  <div class="grid g3">
+    <div class="card leaf"><h3>3.1 Pecahan</h3><p>Pecahan wajar, pecahan setara, bentuk termudah, pecahan tak wajar, nombor bercampur, tambah dan tolak pecahan.</p></div>
+    <div class="card water"><h3>3.2 Perpuluhan</h3><p>0.01 hingga 0.99 dalam angka dan perkataan, petak seratus, membanding, tambah dan tolak.</p></div>
+    <div class="card violet"><h3>3.3 Peratus</h3><p>Simbol %, menyebut dan menulis 1% hingga 100%, petak seratus.</p></div>
+    <div class="card berry"><h3>3.4 Perkaitan</h3><p>Pecahan perseratus ⇄ perpuluhan ⇄ peratus.</p></div>
+    <div class="card sun"><h3>3.5 Penyelesaian masalah</h3><p>Mereka cerita dan menyelesaikan masalah harian.</p></div>
+    <div class="card soil"><h3>Alat bantu</h3><p>🍕 piza · ▬ jalur · ▦ petak seratus · ↔ garis nombor</p></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="Pecahan wajar">
+  <p class="kick">3.1 Pecahan</p>
+  <h2>Pecahan wajar</h2>
+  <div class="row">
+    <div class="txt">
+      <ul>
+        <li>Piza dipotong kepada <b>5</b> bahagian <b>sama besar</b>.</li>
+        <li class="lk">3 bahagian berwarna → pecahan <b class="f">3/5</b>, dibaca <b>tiga perlima</b>.</li>
+        <li class="lk"><b style="color:var(--berry)">Pengangka</b> (atas) = bahagian yang diambil.</li>
+        <li class="lk"><b style="color:var(--water)">Penyebut</b> (bawah) = semua bahagian sama besar.</li>
+        <li class="lk"><b>Pecahan wajar</b>: pengangka <b>lebih kecil</b> daripada penyebut.</li>
+      </ul>
+    </div>
+    <div class="fig u3row"><div data-piza="3,5"></div><div class="u3col"><span class="lbl" style="background:var(--berry)">pengangka 3</span><span style="font-family:var(--display);font-weight:700;font-size:80px;line-height:1"><b class="f">3/5</b></span><span class="lbl" style="background:var(--water)">penyebut 5</span></div></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="Pecahan sekumpulan objek">
+  <p class="kick">3.1 Pecahan</p>
+  <h2>Pecahan sebahagian daripada satu kumpulan</h2>
+  <div class="grid g2" style="align-items:start">
+    <div class="card water">
+      <h3>Ada 4 biji bola. 3 biji berwarna.</h3>
+      <p class="ico">⚽⚽⚽<span class="off">⚽</span></p>
+      <p class="lk" style="font-size:28px">Pecahan bola berwarna = <b class="f">3/4</b> (tiga perempat)</p>
+    </div>
+    <div class="card leaf">
+      <h3>Ada 9 biji kuih. 4 biji kuih lapis.</h3>
+      <p class="ico" style="font-size:40px">🍰🍰🍰🍰<span class="off">🍰🍰🍰🍰🍰</span></p>
+      <p class="lk" style="font-size:28px">Pecahan kuih lapis = <b class="f">4/9</b> (empat persembilan)</p>
+    </div>
+  </div>
+  <p class="lk" style="margin-top:22px;font-size:24px">💡 Penyebut = <b>bilangan semua objek</b>. Pengangka = <b>objek yang dipilih</b>.</p>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title="Pecahan setara">
+  <p class="kick">3.1 Pecahan</p>
+  <h2>Pecahan setara: nilai sama</h2>
+  <div class="row">
+    <div class="fig u3col" style="gap:10px">
+      <div class="u3row"><b class="f" style="font-size:30px">1/2</b><div data-jalur="1,2"></div></div>
+      <div class="u3row"><b class="f" style="font-size:30px">2/4</b><div data-jalur="2,4,water"></div></div>
+      <div class="u3row"><b class="f" style="font-size:30px">3/6</b><div data-jalur="3,6,violet"></div></div>
+      <div class="u3row"><b class="f" style="font-size:30px">4/8</b><div data-jalur="4,8,berry"></div></div>
+    </div>
+    <div class="txt">
+      <p>Panjang bahagian berwarna <b>sama</b>, jadi <span class="math" style="display:inline-flex;font-size:30px;margin:0"><b class="f">1/2</b>=<b class="f">2/4</b>=<b class="f">3/6</b>=<b class="f">4/8</b></span></p>
+      <p class="lk"><b>Darab</b> pengangka dan penyebut dengan nombor yang <b>sama</b>:</p>
+      <div class="math lk" style="font-size:36px"><b class="f">2/3</b> = <b class="f">2 × 3/3 × 3</b> = <b class="f">6/9</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-title="Bentuk termudah">
+  <p class="kick">3.1 Pecahan</p>
+  <h2>Pecahan dalam bentuk termudah</h2>
+  <div class="row">
+    <div class="txt">
+      <p><b>Bahagi</b> pengangka dan penyebut dengan nombor yang sama sehingga tidak boleh dibahagi lagi.</p>
+      <div class="math lk"><b class="f">6/9</b> = <b class="f">6 ÷ 3/9 ÷ 3</b> = <b class="f">2/3</b></div>
+      <div class="math lk"><b class="f">6/10</b> = <b class="f">6 ÷ 2/10 ÷ 2</b> = <b class="f">3/5</b></div>
+      <div class="math lk"><b class="f">4/8</b> = <b class="f">4 ÷ 4/8 ÷ 4</b> = <b class="f">1/2</b></div>
+    </div>
+    <div class="fig u3col">
+      <div class="u3row"><b class="f" style="font-size:30px">6/9</b><div data-jalur="6,9"></div></div>
+      <div class="u3row"><b class="f" style="font-size:30px">2/3</b><div data-jalur="2,3,water"></div></div>
+      <p class="u3sm">Panjang sama → nilai sama</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-title="Tak wajar & bercampur">
+  <p class="kick">3.1 Pecahan</p>
+  <h2>Pecahan tak wajar dan nombor bercampur</h2>
+  <div class="u3row" style="gap:28px">
+    <div data-piza="4,4,s"></div><div data-piza="3,4,s"></div>
+    <div class="u3big" style="font-size:52px"><span>7 bahagian</span> <b class="f">1/4</b> = <b class="f">7/4</b> <span class="lk">= <span class="mx">1<b class="f">3/4</b></span></span></div>
+  </div>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card violet lk"><h3>Pecahan tak wajar</h3><p>Pengangka <b>sama atau lebih besar</b> daripada penyebut: <b class="f">7/4</b>, <b class="f">5/3</b>, <b class="f">10/10</b></p></div>
+    <div class="card sun lk"><h3>Nombor bercampur</h3><p>Nombor bulat + pecahan wajar: <span class="mx">2<b class="f">1/3</b></span> = <b class="f">2 × 3 + 1/3</b> = <b class="f">7/3</b></p></div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-title="Tambah pecahan">
+  <p class="kick">3.1 Pecahan</p>
+  <h2>Tambah dua pecahan</h2>
+  <div class="grid g2" style="align-items:start">
+    <div class="card leaf">
+      <h3>Penyebut sama</h3>
+      <div class="math" style="font-size:34px"><b class="f">5/9</b><span class="op add">+</span><b class="f">2/9</b> = <span class="lk"><b class="f">7/9</b></span></div>
+      <p class="lk">Tambah pengangka sahaja: 5 + 2 = 7. Penyebut <b>kekal</b> 9.</p>
+    </div>
+    <div class="card water">
+      <h3>Penyebut berbeza: <b class="f">1/3</b> + <b class="f">3/9</b></h3>
+      <ol class="steps">
+        <li class="lk">Samakan penyebut: <b class="f">1/3</b> = <b class="f">1 × 3/3 × 3</b> = <b class="f">3/9</b></li>
+        <li class="lk">Tambah: <b class="f">3/9</b> + <b class="f">3/9</b> = <b class="f">6/9</b></li>
+        <li class="lk">Permudahkan: <b class="f">6/9</b> = <b class="f">2/3</b></li>
+      </ol>
+    </div>
+  </div>
+  <div class="u3row lk" style="margin-top:22px;gap:14px"><div class="u3col"><div data-jalur="3,9"></div><b class="u3cap"><b class="f">3/9</b></b></div><span class="op add" style="font-size:44px">+</span><div class="u3col"><div data-jalur="3,9,water"></div><b class="u3cap"><b class="f">3/9</b></b></div><span style="font-size:44px;font-family:var(--display);font-weight:700">=</span><div class="u3col"><div data-jalur="6,9,violet"></div><b class="u3cap"><b class="f">6/9</b> = <b class="f">2/3</b></b></div></div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-title="Tolak pecahan">
+  <p class="kick">3.1 Pecahan</p>
+  <h2>Tolak dua pecahan</h2>
+  <div class="row">
+    <div class="txt">
+      <div class="math" style="font-size:36px;justify-content:flex-start"><b class="f">3/4</b><span class="op sub">−</span><b class="f">2/8</b> = ?</div>
+      <ol class="steps">
+        <li class="lk">Samakan penyebut: <b class="f">3/4</b> = <b class="f">6/8</b></li>
+        <li class="lk">Tolak pengangka: 6 − 2 = 4 → <b class="f">4/8</b></li>
+        <li class="lk">Permudahkan: <b class="f">4/8</b> = <b class="f">1/2</b></li>
+      </ol>
+    </div>
+    <div class="fig u3col">
+      <div data-jalur="6,8"></div>
+      <p class="u3cap">Keluarkan 2 bahagian ✕</p>
+      <div data-jalur="6,8,soil,2"></div>
+      <p class="u3cap">Tinggal <b class="f">4/8</b> = <b class="f">1/2</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title="Pecahan perseratus">
+  <p class="kick">3.1 Pecahan</p>
+  <h2>Pecahan perseratus</h2>
+  <div class="row">
+    <div class="fig"><div data-petak="43"></div></div>
+    <div class="txt">
+      <p>Petak seratus ada <b>100</b> petak sama besar.</p>
+      <p class="lk">43 petak berwarna → <b class="f">43/100</b></p>
+      <p class="lk">Dibaca: <b>empat puluh tiga perseratus</b>.</p>
+      <p class="lk">Petak tidak berwarna: 100 − 43 = 57 → <b class="f">57/100</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-title="Perpuluhan">
+  <p class="kick">3.2 Perpuluhan</p>
+  <h2>Perpuluhan: 0.28</h2>
+  <div class="row">
+    <div class="fig u3col"><div data-petak="28,water"></div></div>
+    <div class="txt">
+      <p>28 petak daripada 100 = <b class="f">28/100</b> = <b style="font-size:34px">0.28</b></p>
+      <table class="dpv lk"><tr><th style="background:var(--pv-sa)">sa</th><th style="background:none;color:var(--ink)">.</th><th style="background:var(--pv-pt)">persepuluh</th><th style="background:var(--pv-ratus)">perseratus</th></tr>
+        <tr><td style="background:var(--pv-sa-s)">0</td><td>.</td><td style="background:var(--pv-pt-s)">2</td><td style="background:var(--pv-ratus-s)">8</td></tr></table>
+      <p class="lk">Dibaca: <b>sifar perpuluhan dua lapan</b></p>
+      <p class="lk">0.07 = sifar perpuluhan <b>sifar</b> tujuh · 0.6 = sifar perpuluhan enam</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-title="Banding perpuluhan">
+  <p class="kick">3.2 Perpuluhan</p>
+  <h2>Membanding dua perpuluhan</h2>
+  <div class="row" style="align-items:flex-start">
+    <div class="fig u3row"><div class="u3col"><div data-petak="58,soil,s"></div><b class="u3cap">0.58</b></div><div class="u3col"><div data-petak="64,water,s"></div><b class="u3cap">0.64</b></div></div>
+    <div class="txt">
+      <ol class="steps">
+        <li class="lk">Banding digit <b>persepuluh</b>: 5 dan 6.</li>
+        <li class="lk">6 lebih besar, jadi 0.64 lebih besar.</li>
+        <li class="lk">Jika digit persepuluh sama, banding digit <b>perseratus</b>: 0.36 &gt; 0.35.</li>
+      </ol>
+      <div class="cmp lk" style="margin-top:14px">0.58 <span class="sym">&lt;</span> 0.64</div>
+    </div>
+  </div>
+  <div data-garis='{"min":0.5,"max":0.7,"tick":0.01,"label":0.05,"w":1100,"h":120,"marks":[[0.58,"0.58","#C0661E"],[0.64,"0.64","#1E80E0"]]}'></div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-title="Tambah perpuluhan">
+  <p class="kick">3.2 Perpuluhan</p>
+  <h2>Tambah perpuluhan: 0.4 + 0.23</h2>
+  <div class="row">
+    <div class="txt">
+      <ul>
+        <li>Tulis 0.4 sebagai <b>0.40</b>.</li>
+        <li>Jajarkan <b>titik perpuluhan</b>.</li>
+        <li>Mula dari lajur <b>perseratus</b>.</li>
+      </ul>
+      <p class="muted" style="margin-top:14px">Main dan belajar: 0.06 + 0.4 = 0.46 · 0.06 + 0.23 = 0.29</p>
+    </div>
+    <div class="fig"><div data-lazim="+" data-a="0.4" data-b="0.23" data-dp="2"></div></div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-title="Tolak perpuluhan">
+  <p class="kick">3.2 Perpuluhan</p>
+  <h2>Tolak perpuluhan: 0.62 − 0.23</h2>
+  <div class="row">
+    <div class="txt">
+      <ul>
+        <li>Jajarkan titik perpuluhan.</li>
+        <li>2 kurang daripada 3: <b>pinjam</b> 1 persepuluh = 10 perseratus.</li>
+        <li>12 − 3 = 9, 5 − 2 = 3.</li>
+      </ul>
+      <p class="muted" style="margin-top:14px">Semak: 0.39 + 0.23 = 0.62 ✓</p>
+    </div>
+    <div class="fig"><div data-lazim="-" data-a="0.62" data-b="0.23" data-dp="2"></div></div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-title="Peratus">
+  <p class="kick">3.3 Peratus</p>
+  <h2>Peratus (%) bermaksud "per seratus"</h2>
+  <div class="row">
+    <div class="fig u3col"><div data-petak="36,leaf"></div></div>
+    <div class="txt">
+      <p>36 petak daripada 100 berwarna = <b style="font-size:40px">36%</b></p>
+      <p class="lk">Dibaca: <b>tiga puluh enam peratus</b>.</p>
+      <p class="lk">Tidak berwarna: 100% − 36% = <b>64%</b></p>
+      <table class="t lk"><tr><th>Angka</th><th>Perkataan</th></tr><tr><td>5%</td><td>lima peratus</td></tr><tr><td>18%</td><td>lapan belas peratus</td></tr><tr><td>100%</td><td>seratus peratus (semua)</td></tr></table>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-title="Perkaitan">
+  <p class="kick">3.4 Perkaitan</p>
+  <h2>Pecahan perseratus, perpuluhan dan peratus</h2>
+  <div class="u3row" style="gap:40px;margin-bottom:12px"><div data-petak="9,soil,s"></div><div data-petak="35,water,s"></div><div data-petak="70,leaf,s"></div></div>
+  <table class="t">
+    <tr><th></th><th>9 petak</th><th>35 petak</th><th>70 petak</th></tr>
+    <tr><td class="l">Pecahan</td><td><b class="f">9/100</b></td><td><b class="f">35/100</b></td><td><b class="f">70/100</b></td></tr>
+    <tr class="lk"><td class="l">Perpuluhan</td><td>0.09</td><td>0.35</td><td>0.7</td></tr>
+    <tr class="lk"><td class="l">Peratus</td><td>9%</td><td>35%</td><td>70%</td></tr>
+  </table>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-title="Penyelesaian masalah">
+  <p class="kick">3.5 Penyelesaian masalah</p>
+  <h2>Main dan belajar: balang guli</h2>
+  <div class="row">
+    <div class="txt">
+      <p>Ada <b>100</b> biji guli. <b>0.35</b> daripadanya biru, <b>29</b> biji merah dan selebihnya hijau. Guli warna apakah paling banyak?</p>
+      <ol class="steps">
+        <li class="lk">Biru: 0.35 = <b class="f">35/100</b> → 35 biji</li>
+        <li class="lk">Hijau: 100 − 35 − 29 = <b>36</b> biji</li>
+        <li class="lk">36 &gt; 35 &gt; 29 → <b>hijau</b> paling banyak 🟢</li>
+      </ol>
+    </div>
+    <div class="fig"><div data-petak="35,water,,29"></div></div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-title="Kuiz pantas">
+  <p class="kick">Uji minda</p>
+  <h2>Klik soalan untuk melihat jawapan</h2>
+  <div class="grid g2">
+    <div class="qz">
+      <details><summary>1/2 = ?/8</summary><p>4/8</p></details>
+      <details><summary>Permudahkan 6/10</summary><p>3/5</p></details>
+      <details><summary>5/6 − 1/3 = ?</summary><p>5/6 − 2/6 = 3/6 = 1/2</p></details>
+      <details><summary>2 1/4 dalam pecahan tak wajar?</summary><p>9/4</p></details>
+    </div>
+    <div class="qz">
+      <details><summary>0.15 + 0.58 = ?</summary><p>0.73</p></details>
+      <details><summary>0.87 − 0.25 = ?</summary><p>0.62</p></details>
+      <details><summary>8% dalam perpuluhan?</summary><p>0.08</p></details>
+      <details><summary>Susun menaik: 62%, 0.6, 6/100</summary><p>6/100, 0.6, 62%</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-title="Rumusan">
+  <p class="kick">Ingat!</p>
+  <h2>Rumusan</h2>
+  <div class="grid g2">
+    <div class="card leaf"><ul><li>Pecahan: <b>pengangka</b> di atas, <b>penyebut</b> di bawah.</li><li>Pecahan setara: darab atau bahagi atas dan bawah dengan nombor yang sama.</li><li>Tambah/tolak: samakan penyebut, kemudian kira pengangka. Permudahkan!</li></ul></div>
+    <div class="card water"><ul><li><b class="f">n/100</b> = 0.nn = n%</li><li>Banding perpuluhan: persepuluh dahulu, kemudian perseratus.</li><li>Tambah/tolak perpuluhan: jajarkan titik perpuluhan.</li></ul></div>
+  </div>
+  <div class="math lk" style="margin-top:20px"><b class="f">1/4</b> = <b class="f">25/100</b> = 0.25 = 25%</div>
+</section>
+
+<!-- 20 -->
+<section class="slide title" data-title="Penutup">
+  <div class="row">
+    <div class="txt">
+      <p class="kick">Syabas!</p>
+      <div class="big">Jom cuba<br><span>latihan &amp; makmal</span></div>
+      <p style="font-size:24px">Piza Pecahan, Pecahan Setara, Tambah &amp; Tolak Pecahan, Petak Seratus dan Kira Perpuluhan menanti anda.</p>
+      <a class="cta" href="../index.html#unit3">Buka latihan &amp; makmal Unit 3</a>
+    </div>
+    <div class="fig u3col"><div data-petak="75,leaf"></div><div class="u3big" style="font-size:36px"><b class="f">3/4</b> = 0.75 = 75%</div></div>
+  </div>
+</section>
+
+</div></div>
+<nav class="bar" aria-label="Kawalan slaid">
+  <button class="b" id="prev" aria-label="Slaid sebelum">‹</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button class="b" id="next" aria-label="Slaid seterusnya">›</button>
+  <button class="b stp" id="step" title="Tunjuk langkah seterusnya dalam slaid ini (→)">👣 Langkah</button>
+  <span class="ttl" id="ttl"></span>
+  <span class="prog" aria-hidden="true"><i id="prog"></i></span>
+  <button class="b hide-s" id="theme" title="Tukar tema">Tema</button>
+  <button class="b hide-s" id="print" title="Cetak atau simpan sebagai PDF">Cetak</button>
+  <button class="b" id="fs" title="Skrin penuh (F)">⛶</button>
+  <a class="b hide-s" href="index.html" title="Senarai slaid semua unit">Semua unit</a>
+  <a class="b" href="../index.html" title="Kembali ke latihan dan makmal">Latihan</a>
+</nav>
+<script src="../js/21-teras-makmal.js"></script>
+<script src="slaid.js"></script>
+<script>
+/* Lukisan Unit 3: piza, jalur, petak seratus dan pecahan bertingkat (fail ini sahaja). */
+(function(){
+const NS='http://www.w3.org/2000/svg';
+const S=(t,a,...k)=>{const e=document.createElementNS(NS,t);for(const x in a)if(a[x]!=null)e.setAttribute(x,a[x]);k.forEach(c=>c&&e.append(c));return e;};
+const COL={leaf:'var(--leaf)',water:'var(--water)',violet:'var(--violet)',berry:'var(--berry)',soil:'var(--soil)',sun:'var(--sun)'};
+/* .steps li ialah flex: bungkus kandungan dalam satu span supaya teks tidak terpecah */
+document.querySelectorAll(".steps li").forEach(li=>{const s=document.createElement("span");while(li.firstChild)s.append(li.firstChild);li.append(s);});
+/* <b class="f">3/4</b> → pecahan bertingkat */
+document.querySelectorAll('.f').forEach(e=>{const i=e.textContent.indexOf('/');if(i<0)return;const n=e.textContent.slice(0,i).trim(),d=e.textContent.slice(i+1).trim();e.classList.add('fr');e.innerHTML='<i></i><i></i>';e.firstChild.textContent=n;e.lastChild.textContent=d;});
+/* data-piza="n,d[,s]" : piza dengan d kepingan, n berwarna */
+document.querySelectorAll('[data-piza]').forEach(e=>{const [n,d,sz]=e.dataset.piza.split(',');const N=+n,Dn=+d,R=50;
+  const svg=S('svg',{class:'pz'+(sz?' '+sz:''),viewBox:'-58 -58 116 116',role:'img','aria-label':'Piza '+N+' daripada '+Dn+' bahagian'});
+  svg.append(S('circle',{r:R+6,fill:'#D98A3D'}),S('circle',{r:R+1.5,fill:'#B86B26'}));
+  for(let i=0;i<Dn;i++){const a0=(-90+i*360/Dn)*Math.PI/180,a1=(-90+(i+1)*360/Dn)*Math.PI/180,am=(a0+a1)/2,on=i<N;
+    const p=Dn===1?S('circle',{r:R}):S('path',{d:`M0 0 L${R*Math.cos(a0)} ${R*Math.sin(a0)} A${R} ${R} 0 0 1 ${R*Math.cos(a1)} ${R*Math.sin(a1)}Z`});
+    p.setAttribute('fill',on?'#F6C445':'var(--slide)');p.setAttribute('stroke','#8A4B16');p.setAttribute('stroke-width','1.2');svg.append(p);
+    if(on){const rr=Dn<=2?R*.48:R*.6;svg.append(S('circle',{cx:rr*Math.cos(am),cy:rr*Math.sin(am),r:Dn>7?4:6,fill:'#D8432E'}));}}
+  e.replaceChildren(svg);});
+/* data-jalur="n,d[,warna[,pangkah]]" : jalur d bahagian; pangkah = bilangan bahagian terakhir yang dipangkah */
+document.querySelectorAll('[data-jalur]').forEach(e=>{const [n,d,c,x]=e.dataset.jalur.split(',');const N=+n,Dn=+d,X=+x||0,W=300,H=44;
+  const svg=S('svg',{class:'jl',viewBox:`-2 -2 ${W+4} ${H+4}`,role:'img','aria-label':'Jalur '+N+' daripada '+Dn});
+  for(let i=0;i<Dn;i++){const xx=i*W/Dn,w=W/Dn;svg.append(S('rect',{x:xx,y:0,width:w,height:H,fill:i<N?(COL[c]||'var(--soil)'):'var(--slide)',stroke:'var(--ink)','stroke-width':1.6,opacity:i>=N-X&&i<N?.35:1}));
+    if(i>=N-X&&i<N){const q=12,cx=xx+w/2,cy=H/2;svg.append(S('path',{d:`M${cx-q} ${cy-q}L${cx+q} ${cy+q}M${cx-q} ${cy+q}L${cx+q} ${cy-q}`,stroke:'var(--berry)','stroke-width':4,'stroke-linecap':'round'}));}}
+  e.replaceChildren(svg);});
+/* data-petak="n[,warna[,s[,m]]]" : petak seratus, n petak berwarna ikut lajur; m petak seterusnya warna kedua (merah) */
+document.querySelectorAll('[data-petak]').forEach(e=>{const [n,c,sz,m]=e.dataset.petak.split(',');const N=+n,Mx=+m||0,C=20,M=3;
+  const svg=S('svg',{class:'pt'+(sz?' '+sz:''),viewBox:`0 0 ${C*10+M*2} ${C*10+M*2}`,role:'img','aria-label':'Petak seratus, '+N+' berwarna'});
+  for(let i=0;i<100;i++){const col=Math.floor(i/10),row=i%10;svg.append(S('rect',{x:M+col*C,y:M+row*C,width:C,height:C,fill:i<N?(COL[c]||'var(--soil)'):i<N+Mx?'var(--berry)':'var(--slide)',stroke:'var(--muted)','stroke-opacity':.5}));}
+  for(let k=1;k<10;k++)svg.append(S('line',{x1:M+k*C,y1:M,x2:M+k*C,y2:M+10*C,stroke:'var(--ink)','stroke-opacity':.35,'stroke-width':1.4}));
+  svg.append(S('rect',{x:M,y:M,width:C*10,height:C*10,fill:'none',stroke:'var(--ink)','stroke-width':2.4}));
+  e.replaceChildren(svg);});
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Brief for unit workers (Matematik Tahun 3: drag & drop quiz + Makmal Matematik + slides)
 
-Project root: `C:\Users\User\Project\Matematik Simulasi Tahun 3\matematik-t3` (call it ROOT).
+Project root: `C:\Users\User\Project\Matematik\Sekolah Rendah\Tahun 3\matematik-t3` (call it ROOT).
 Malay-language (Bahasa Melayu) KSSR **Matematik Tahun 3** app for 8–9 year-old children, built from the teacher's
 earlier science projects (same quiz engine). Unlike the science projects, the simulation panel is a **2D "Makmal
 Matematik"** (HTML + SVG, no three.js): big friendly number controls, a + − × ÷ picker where relevant, random new
@@ -52,7 +52,7 @@ const INFO='Standard Kandungan: ... (one short paragraph for the Info panel)';
 Q.forEach(q=>{ q.zones=q.z.map(([l,ok,cap])=>({l,ok,cap:cap||(q.t==='bucket'?ok.length:1)})); });
 return {Q:Q,SUBS:SUBS,SCENE_NAMES:SCENE_NAMES,INFO:INFO};};
 ```
-- Reference for the format: `C:\Users\User\Project\Sains Simulasi Tahun 4\drag-drop-sains-t4-tumbuhan\js\01-data-soalan-unit4.js`
+- Reference for the format: `C:\Users\User\Project\Sains\Sekolah Rendah\Tahun 4\drag-drop-sains-t4-tumbuhan\js\01-data-soalan-unit4.js`
   and its README (types `match`, `seq`, `fill`, `bucket`; distractor cards `x`,`y`,`w` – max 3).
 - **About 36 questions per unit** (units 7 and 8 may have ~28): ~26 subtopic questions covering every subtopic/SP of the
   module in proportion to its pages, ordered by subtopic, then **10 "Gaya UASA"** at the end (`s:'UASA'`): 5 with
@@ -110,7 +110,7 @@ SC.uNkunci=function(opt,K){
 ### 3. Slides (`ROOT\slaid\unitN.html`)
 Copy `ROOT\slaid\_templat.html` (it demonstrates every widget; `slaid/slaid.js` top comment lists them; base styles come
 from `slaid/slaid.css`, the same deck style as the teacher's Sains Tahun 4 slides at
-`C:\Users\User\Project\Sains Simulasi Tahun 4\drag-drop-sains-t4-tumbuhan\slaid\index.html` – look at it for slide
+`C:\Users\User\Project\Sains\Sekolah Rendah\Tahun 4\drag-drop-sains-t4-tumbuhan\slaid\index.html` – look at it for slide
 types: title, objectives grid of `.card`s, `.row` text+figure, `.steps`, `table.t`, `.qz` quiz, closing CTA).
 - **14–20 slides per unit**: title; objectives (the SPs of the unit); 1–3 teaching slides per subtopic with worked
   examples (use `data-lazim` for column working so the teacher presses → to reveal each step; `.lk` items to reveal

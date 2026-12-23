@@ -253,7 +253,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 /* ================= PENAMBAHBAIKAN REKA BENTUK v3 ================= */
 :root{
   --bg:#E9EDF3; --surface-2:#F4F6FA; --line:#CDD5E0;
-  --accent:#1F8A86; --accent-soft:#DDF2F0; --dso:#6B4FC8; --dso-soft:#ECE6FB;
+  --accent:#1F8A86; --accent-soft:#DDF2F0; --dso:#6B4FC8; --dso-soft:#ECE6FB; --pg:#B4531A; --pg-soft:#FDEBDD;
   --r:9px; --r-lg:14px;
   --shadow-1:0 1px 2px rgba(20,35,58,.06),0 2px 8px rgba(20,35,58,.05);
   --shadow-2:0 2px 4px rgba(20,35,58,.06),0 10px 28px rgba(20,35,58,.10);
@@ -261,12 +261,12 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){ --bg:#0B111A; --surface-2:#18243A; --line:#273650;
-  --accent:#56C7C0; --accent-soft:#12302E; --dso:#B39CFF; --dso-soft:#261E43;
+  --accent:#56C7C0; --accent-soft:#12302E; --dso:#B39CFF; --dso-soft:#261E43; --pg:#FFB27A; --pg-soft:#3A2414;
   --shadow-1:0 1px 2px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.25);
   --shadow-2:0 2px 6px rgba(0,0,0,.4),0 12px 30px rgba(0,0,0,.35); }
 }
 :root[data-theme="dark"]{ --bg:#0B111A; --surface-2:#18243A; --line:#273650;
-  --accent:#56C7C0; --accent-soft:#12302E; --dso:#B39CFF; --dso-soft:#261E43;
+  --accent:#56C7C0; --accent-soft:#12302E; --dso:#B39CFF; --dso-soft:#261E43; --pg:#FFB27A; --pg-soft:#3A2414;
   --shadow-1:0 1px 2px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.25);
   --shadow-2:0 2px 6px rgba(0,0,0,.4),0 12px 30px rgba(0,0,0,.35); }
 
@@ -318,6 +318,8 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .tag.kbat{background:var(--foil-soft)}
 .tag.spm{background:var(--ok-soft)}
 .tag.dso{border-color:var(--dso);color:var(--dso);background:var(--dso-soft);font-weight:700;letter-spacing:.03em}
+.tag.pg{border-color:var(--pg);color:var(--pg);background:var(--pg-soft);font-weight:700;letter-spacing:.03em}
+.nc.pg::after{content:"";position:absolute;top:3px;left:3px;width:6px;height:6px;border-radius:50%;background:var(--pg)}
 .tosim{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--ink);font-weight:600}
 .tosim:hover{border-color:var(--accent);transform:translateY(-1px)}
 .tosim::before{content:"▶ ";color:var(--accent);font-size:.7em}
@@ -664,6 +666,7 @@ body.kl{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-fam
 .kl-tag.t-pilih{background:#E5EEFF;border-color:#9DBCF2;color:#1C4FA0}
 .kl-tag.t-isi{background:#E3F5E8;border-color:#8FD0A5;color:#14602A}
 .kl-tag.t-padan{background:#F1E9FF;border-color:#C4AAF2;color:#5A34A8}
+.kl-tag.pg{margin-left:auto;background:#FDEBDD;border-color:#E8A372;color:#8A3A0C}
 .kl-tag.t-garis{background:#FFF1D6;border-color:#EBC57A;color:#7A4D00}
 .kl-text{font-size:1.12rem;font-weight:700;margin:.2rem 0 .7rem}
 .kl-text p{margin:.3rem 0}
@@ -1272,8 +1275,8 @@ Q:[
 {s:'1.5',t:'pilih',q:'Kotak kecil berisi <b>300</b> batang pensel. Kotak besar boleh memuatkan 3 kotak kecil. Anggaran bilangan pensel di dalam kotak besar ialah …',v:'<svg class="klv" viewBox="0 0 300 140" width="300"><rect x="20" y="62" width="60" height="50" rx="4" fill="#fde68a" stroke="#92400e" stroke-width="2"/><text x="50" y="92" text-anchor="middle" font-size="14" fill="#92400e">300</text><text x="50" y="132" text-anchor="middle" font-size="13">kotak kecil</text><rect x="120" y="22" width="170" height="90" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="2"/><rect x="128" y="62" width="50" height="44" rx="3" fill="none" stroke="#d97706" stroke-dasharray="4 3"/><rect x="180" y="62" width="50" height="44" rx="3" fill="none" stroke="#d97706" stroke-dasharray="4 3"/><rect x="232" y="62" width="50" height="44" rx="3" fill="none" stroke="#d97706" stroke-dasharray="4 3"/><text x="205" y="48" text-anchor="middle" font-size="16" font-weight="bold" fill="#92400e">?</text><text x="205" y="132" text-anchor="middle" font-size="13">kotak besar</text></svg>',o:['lebih kurang 900 batang','lebih kurang 300 batang','kurang daripada 300 batang','lebih kurang 9 000 batang'],a:0,ex:'Kotak besar ≈ 3 kotak kecil: 300 + 300 + 300 = 900. Anggaran: lebih kurang 900 batang.'},
 {s:'1.5',t:'garis',q:'Bekas P separuh penuh berisi 500 biji manik. Bekas Q sama besar. Gariskan anggaran yang munasabah.',v:'<svg class="klv" viewBox="0 0 260 150" width="260"><rect x="30" y="15" width="70" height="105" rx="8" fill="#fff" stroke="#334155" stroke-width="2"/><rect x="32" y="68" width="66" height="50" rx="6" fill="#93c5fd"/><text x="65" y="138" text-anchor="middle" font-size="13">P: 500 biji</text><rect x="160" y="15" width="70" height="105" rx="8" fill="#fff" stroke="#334155" stroke-width="2"/><rect x="162" y="104" width="66" height="14" rx="5" fill="#93c5fd"/><text x="195" y="138" text-anchor="middle" font-size="13">Q</text></svg>',text:'Bilangan manik di dalam bekas Q {lebih daripada|*kurang daripada|lebih kurang} 500 biji.',ex:'Bekas Q diisi lebih rendah daripada bekas P (separuh penuh), jadi kurang daripada 500 biji.'},
 /* ---------- 1.6 Membundarkan ---------- */
-{s:'1.6',t:'padan',q:'Bundarkan setiap nombor kepada <b>ratus terdekat</b>.',p:[['3 271','3 300'],['5 849','5 800'],['6 950','7 000'],['1 408','1 400']],x:['3 200'],ex:'Lihat digit puluh: 3 271 (7 ≥ 5) → 3 300; 5 849 (4 < 5) → 5 800; 6 950 (5 ≥ 5) → 7 000; 1 408 (0 < 5) → 1 400.'},
-{s:'1.6',t:'isi',q:'Bundarkan nombor <b>8 465</b>.',text:'Kepada puluh terdekat: {0}<br>Kepada ribu terdekat: {1}',a:['8 470','8 000'],ex:'Puluh terdekat: digit sa 5 ≥ 5 → 8 470. Ribu terdekat: digit ratus 4 < 5 → 8 000.'},
+{s:'1.6',pg:1,t:'padan',q:'Bundarkan setiap nombor kepada <b>ratus terdekat</b>.',p:[['3 271','3 300'],['5 849','5 800'],['6 950','7 000'],['1 408','1 400']],x:['3 200'],ex:'Lihat digit puluh: 3 271 (7 ≥ 5) → 3 300; 5 849 (4 < 5) → 5 800; 6 950 (5 ≥ 5) → 7 000; 1 408 (0 < 5) → 1 400.'},
+{s:'1.6',pg:1,t:'isi',q:'Bundarkan nombor <b>8 465</b>.',text:'Kepada puluh terdekat: {0}<br>Kepada ribu terdekat: {1}',a:['8 470','8 000'],ex:'Puluh terdekat: digit sa 5 ≥ 5 → 8 470. Ribu terdekat: digit ratus 4 < 5 → 8 000.'},
 {s:'1.6',t:'garis',q:'Gariskan <b>semua</b> nombor yang menjadi <b>4 000</b> apabila dibundarkan kepada ribu terdekat.',w:['3 499','3 500','4 280','4 501','3 960','4 499'],a:[1,2,4,5],ex:'Nombor dari 3 500 hingga 4 499 dibundarkan kepada 4 000. 3 499 → 3 000; 4 501 → 5 000.'},
 /* ---------- 1.7 Pola nombor ---------- */
 {s:'1.7',t:'padan',q:'Padankan siri nombor dengan polanya.',p:[['4 512, 4 515, 4 518','menaik tiga-tiga'],['7 340, 7 330, 7 320','menurun sepuluh-sepuluh'],['2 908, 3 008, 3 108','menaik seratus-seratus'],['9 700, 8 700, 7 700','menurun seribu-seribu']],x:['menaik sepuluh-sepuluh'],ex:'Cari beza dua nombor bersebelahan: +3, −10, +100, −1 000.'},
@@ -1319,9 +1322,10 @@ Q:[
 {s:'2.6',t:'pilih',q:'□ ÷ 6 = 425<br>Apakah nilai anu □?',o:['2 550','2 450','2 500','431'],a:0,ex:'□ = 425 × 6 = 2 550. Semak: 2 550 ÷ 6 = 425.'},
 {s:'2.6',t:'garis',q:'Mei Ling membahagikan 96 biji guli sama banyak kepada beberapa orang kawan. Setiap kawan mendapat 8 biji. Gariskan jawapan yang betul.',text:'Anu: {*bilangan kawan|bilangan guli|guli setiap kawan}<br>Ayat matematik: {*96 ÷ □ = 8|□ ÷ 8 = 96|96 × 8 = □}<br>Nilai anu: {*12|88|768}',ex:'Bilangan kawan tidak diketahui (anu). 96 ÷ □ = 8, maka □ = 96 ÷ 8 = 12 orang.'},
 /* ---------- 2.7 Penyelesaian masalah ---------- */
+{s:'2.7',k:'2.7.2',t:'pilih',q:'Cerita manakah sesuai dengan ayat matematik <b>2 350 + 1 200 − 875</b>?',o:['Ada 2 350 biji durian. 1 200 biji lagi dipetik. Kemudian 875 biji dijual.','Ada 2 350 biji durian. 1 200 biji dijual. Kemudian 875 biji lagi dipetik.','Ada 2 350 biji durian. 1 200 biji dijual pagi dan 875 biji dijual petang.','Ada 2 350 biji durian. 1 200 biji dan 875 biji lagi dipetik.'],a:0,ex:'+ 1 200 bermaksud durian bertambah (dipetik), − 875 bermaksud durian berkurang (dijual). 2 350 + 1 200 − 875 = 2 675 biji.'},
 {s:'2.7',t:'isi',q:'Jadual menunjukkan bilangan botol air mineral yang dijual di dua buah kedai. Berapakah jumlah botol yang dijual oleh kedua-dua kedai?',v:KLV.jadual([['Kedai','Bilangan botol'],['A','3 420'],['B','865 kurang daripada kedai A']]),a:'5 975',suf:'botol',ex:'Kedai B: 3 420 − 865 = 2 555. Jumlah: 3 420 + 2 555 = 5 975 botol.'},
-{s:'2.7',t:'pilih',q:'Puan Kavitha membeli 4 kotak manik. Setiap kotak ada 1 350 biji. Dia menggunakan 2 875 biji untuk membuat gelang. Berapakah bilangan manik yang tinggal?',o:['2 525','5 400','2 625','3 525'],a:0,ex:'4 × 1 350 = 5 400. 5 400 − 2 875 = 2 525 biji.'},
-{s:'2.7',t:'isi',q:'Pak Hassan memetik 1 000 biji rambutan. Dia memberi 136 biji kepada jirannya. Bakinya dimasukkan sama banyak ke dalam 8 buah bakul. Berapakah bilangan rambutan dalam setiap bakul?',a:'108',suf:'biji',ex:'1 000 − 136 = 864. 864 ÷ 8 = 108 biji.'}
+{s:'2.7',pg:1,t:'pilih',q:'Puan Kavitha membeli 4 kotak manik. Setiap kotak ada 1 350 biji. Dia menggunakan 2 875 biji untuk membuat gelang. Berapakah bilangan manik yang tinggal?',o:['2 525','5 400','2 625','3 525'],a:0,ex:'4 × 1 350 = 5 400. 5 400 − 2 875 = 2 525 biji.'},
+{s:'2.7',pg:1,t:'isi',q:'Pak Hassan memetik 1 000 biji rambutan. Dia memberi 136 biji kepada jirannya. Bakinya dimasukkan sama banyak ke dalam 8 buah bakul. Berapakah bilangan rambutan dalam setiap bakul?',a:'108',suf:'biji',ex:'1 000 − 136 = 864. 864 ÷ 8 = 108 biji.'}
 ]};
 
 </script>
@@ -1359,6 +1363,7 @@ Q:[
 {s:'3.3',t:'pilih',q:'Berapakah peratus petak yang <b>berwarna</b>?',v:ratus(73,{warna:'#1FA37A'}),o:['73%','27%','7.3%','0.73%'],a:0,ex:'73 daripada 100 petak berwarna = 73%.'},
 {s:'3.3',t:'padan',q:'Padankan peratus dengan cara menyebutnya.',p:[['9%','sembilan peratus'],['90%','sembilan puluh peratus'],['19%','sembilan belas peratus'],['100%','seratus peratus']],x:['sembilan perseratus'],ex:'% dibaca "peratus": 9% sembilan peratus, 90% sembilan puluh peratus, 19% sembilan belas peratus, 100% seratus peratus.'},
 {s:'3.3',t:'isi',q:'Berapakah peratus petak yang <b>tidak</b> berwarna?',v:ratus(42,{warna:'#E8563A'}),a:'58',suf:'%',ex:'42 petak berwarna. Tidak berwarna = 100 − 42 = 58 petak = 58%.'},
+{s:'3.3',k:'3.3.2',t:'pilih',q:'<b>Enam puluh lima peratus</b> ditulis menggunakan simbol sebagai …',o:['65%','6.5%','56%','65/10'],a:0,ex:'Tulis nombor 65, kemudian simbol % (dibaca peratus): 65%.'},
 /* ---------- 3.4 Perkaitan ---------- */
 {s:'3.4',t:'padan',q:'Padankan pecahan perseratus dengan perpuluhan yang sama nilai.',p:[['3/100','0.03'],['30/100','0.3'],['33/100','0.33'],['13/100','0.13']],x:['3.0'],ex:'3/100 = 0.03; 30/100 = 0.30 = 0.3; 33/100 = 0.33; 13/100 = 0.13.'},
 {s:'3.4',t:'isi',q:'Lengkapkan.',text:'0.6 = {0}%<br>27% = {1} (perpuluhan)',a:['60','0.27'],ex:'0.6 = 0.60 = 60/100 = 60%. 27% = 27/100 = 0.27.'},
@@ -1399,14 +1404,17 @@ Q:[
 {s:'4.6',t:'padan',q:'Padankan negara ASEAN dengan mata wangnya.',p:[['Laos','kip'],['Kemboja','riel'],['Myanmar','kyat'],['Brunei','dolar']],x:['rupiah'],ex:'Laos – kip, Kemboja – riel, Myanmar – kyat, Brunei – dolar. Rupiah ialah mata wang Indonesia.'},
 {s:'4.6',t:'pilih',q:'Antara berikut, yang manakah <b>bukan</b> mata wang negara ASEAN?',o:['won','kip','riel','peso'],a:0,ex:'Won ialah mata wang Korea. Kip (Laos), riel (Kemboja) dan peso (Filipina) ialah mata wang negara ASEAN.'},
 {s:'4.6',t:'garis',q:'Gariskan jawapan yang betul.',text:'Mata wang Malaysia ialah {dolar|*ringgit|rupiah}.<br>Nilai RM1 berbanding mata wang negara lain {*boleh berubah|tidak pernah berubah} dari hari ke hari.',ex:'Mata wang Malaysia ialah ringgit (RM). Nilai RM1 berbanding mata wang asing berubah mengikut kadar pertukaran semasa.'},
+{s:'4.6',k:'4.6.2',t:'isi',q:'Katakan pada hari ini <b>RM1 ≈ 3 800 rupiah</b> (contoh sahaja). Berapakah nilai RM2 dalam rupiah?',a:'7 600',suf:'rupiah',ex:'RM2 ≈ 2 × 3 800 = 7 600 rupiah. Kadar sebenar berubah setiap hari.'},
 /* ---------- 4.7 Simpanan dan pelaburan ---------- */
 {s:'4.7',t:'garis',q:'Gariskan <b>semua</b> barang <b>keperluan</b>.',w:['beras','ubat','baju sekolah','anak patung','gula-gula','topi berjenama'],a:[0,1,2],ex:'Keperluan ialah barang yang mesti ada: beras, ubat dan baju sekolah. Anak patung, gula-gula dan topi berjenama ialah kehendak.'},
 {s:'4.7',t:'isi',q:'Aiman menyimpan RM3.50 setiap minggu di dalam tabung. Berapakah simpanannya selepas 6 minggu?',a:'21',pre:'RM',ex:'6 × RM3.50 = RM21.00. Simpanan Aiman ialah RM21.'},
+{s:'4.7',k:'4.7.2',t:'pilih',q:'Hana mendapat duit raya RM150. Apakah tindakan yang <b>paling bijak</b>?',o:['Simpan sebahagian di dalam akaun bank','Belanjakan semua untuk gula-gula','Simpan di bawah bantal','Beri pinjam kepada orang yang tidak dikenali'],a:0,ex:'Wang di dalam akaun bank selamat dan boleh digunakan untuk masa depan atau kecemasan.'},
+{s:'4.7',k:'4.7.2',t:'garis',q:'Gariskan <b>semua</b> sebab kita perlu menyimpan wang.',w:['untuk kecemasan','untuk kegunaan masa depan','supaya wang cepat habis','untuk membeli barang yang diperlukan kelak','supaya boleh membazir'],a:[0,1,3],ex:'Kita menyimpan wang untuk kecemasan, kegunaan masa depan dan barang yang diperlukan kelak. Membazir bukan sebab menyimpan.'},
 /* ---------- 4.8 Penyelesaian masalah ---------- */
 {s:'4.8',t:'pilih',q:'Cerita manakah yang sesuai dengan ayat matematik <b>RM1 840 ÷ 4 = RM460</b>?',o:['Ayah membahagikan RM1 840 sama rata kepada 4 orang anak. Setiap anak mendapat RM460.','Ayah memberi RM1 840 kepada setiap 4 orang anak. Jumlahnya RM460.','Ayah ada RM1 840. Dia membelanjakan RM4. Bakinya RM460.'],a:0,ex:'Bahagi bermaksud kongsi sama rata. RM1 840 dikongsi sama rata oleh 4 orang: RM1 840 ÷ 4 = RM460 seorang.'},
 {s:'4.8',t:'isi',q:'Berdasarkan jadual, berapakah jumlah harga sehelai baju dan sehelai seluar?',v:KLV.jadual([['Barang','Harga'],['Kasut','RM89.90'],['Baju','RM45.50 lebih murah daripada kasut'],['Seluar','RM12.30 lebih mahal daripada baju']]),a:'101.10',pre:'RM',ex:'Baju = RM89.90 − RM45.50 = RM44.40. Seluar = RM44.40 + RM12.30 = RM56.70. Jumlah = RM44.40 + RM56.70 = RM101.10.'},
 {s:'4.8',t:'pilih',q:'Siti mahu membeli sebuah basikal dan sebuah topi keledar. Dia ada RM700. <b>Pilih DUA</b> pasangan yang boleh dibeli.',v:KLV.jadual([['Barang','Harga'],['Basikal P','RM459'],['Basikal Q','RM620'],['Topi keledar X','RM85'],['Topi keledar Y','RM149']]),o:['P dan X','P dan Y','Q dan X','Q dan Y'],a:[0,1],ex:'P + X = RM544 dan P + Y = RM608 (kurang daripada RM700). Q + X = RM705 dan Q + Y = RM769 melebihi RM700.'},
-{s:'4.8',t:'garis',q:'Gariskan jawapan yang betul.',text:'Puan Lim ada RM2 000. Dia membeli 4 buah kipas berharga RM135.50 sebuah. Baki wangnya ialah {RM1 864.50|*RM1 458|RM542}.',ex:'4 × RM135.50 = RM542. RM2 000 − RM542 = RM1 458.'},
+{s:'4.8',pg:1,t:'garis',q:'Gariskan jawapan yang betul.',text:'Puan Lim ada RM2 000. Dia membeli 4 buah kipas berharga RM135.50 sebuah. Baki wangnya ialah {RM1 864.50|*RM1 458|RM542}.',ex:'4 × RM135.50 = RM542. RM2 000 − RM542 = RM1 458.'},
 {s:'4.8',t:'pilih',q:'Encik Ravi membayar RM3 150 untuk 6 buah kerusi yang sama harga. Berapakah harga sebuah kerusi?',o:['RM525','RM520','RM552','RM3 144'],a:0,ex:'RM3 150 ÷ 6 = RM525. Semak: 6 × RM525 = RM3 150.'}
 ]};
 
@@ -1425,7 +1433,7 @@ Q:[
 {s:'5.1',t:'isi',q:'Jadual lawatan murid ke Zoo Negara. Lengkapkan.',v:ZOO,text:'Murid menaiki tram pada pukul {0} pagi.',a:['10:45|10.45'],ex:'Cari baris "Menaiki tram" dalam jadual: 10:45 pagi.'},
 {s:'5.1',t:'garis',q:'Berdasarkan jadual, gariskan jawapan yang betul.',v:ZOO,text:'Aktiviti selepas menaiki tram ialah {pertunjukan anjing laut|*makan tengah hari|bertolak pulang}. Murid berada di zoo selama {*5 jam 45 minit|6 jam 15 minit|5 jam 15 minit}.',ex:'Selepas tram (10:45 pagi) ialah makan tengah hari (12:30). 8:30 pagi hingga 2:15 petang: 8:30 → 1:30 = 5 jam; 1:30 → 2:15 = 45 minit. Jumlah 5 jam 45 minit.'},
 /* 5.2 Perkaitan masa */
-{s:'5.2',t:'padan',q:'Padankan masa yang sama nilainya.',p:[['2 minggu','14 hari'],['3 tahun','36 bulan'],['5 minit','300 saat'],['2 jam','120 minit']],x:['24 bulan'],ex:'2 × 7 = 14 hari; 3 × 12 = 36 bulan; 5 × 60 = 300 saat; 2 × 60 = 120 minit.'},
+{s:'5.2',pg:1,t:'padan',q:'Padankan masa yang sama nilainya.',p:[['2 minggu','14 hari'],['3 tahun','36 bulan'],['5 minit','300 saat'],['2 jam','120 minit']],x:['24 bulan'],ex:'2 × 7 = 14 hari; 3 × 12 = 36 bulan; 5 × 60 = 300 saat; 2 × 60 = 120 minit.'},
 {s:'5.2',t:'garis',q:'Gariskan <b>semua</b> yang sama dengan <b>2 jam 10 minit</b>.',w:['130 minit','210 minit','120 minit + 10 minit','2 minit 10 saat','60 minit + 70 minit'],a:[0,2,4],ex:'2 jam 10 minit = 2 × 60 + 10 = 130 minit. 120 + 10 = 130 dan 60 + 70 = 130. 210 minit dan 2 minit 10 saat tidak sama.'},
 /* 5.3 Kalendar */
 {s:'5.3',t:'isi',q:'Lihat kalendar di bawah. Lengkapkan.',v:KLV.kalendar(5,2026),text:'Bilangan hari Ahad dalam bulan Jun 2026 ialah {0} hari. Hari Ahad yang terakhir ialah pada {1} Jun.',a:['4','28'],ex:'Hari Ahad: 7, 14, 21 dan 28 Jun. Ada 4 hari Ahad; yang terakhir 28 Jun.'},
@@ -1434,9 +1442,11 @@ Q:[
 /* 5.4 Tambah masa */
 {s:'5.4',t:'isi',q:'Tambahkan dan kumpul semula.',text:'4 jam 38 minit + 2 jam 47 minit = {0} jam {1} minit',a:['7','25'],ex:'38 + 47 = 85 minit = 1 jam 25 minit. 4 + 2 + 1 = 7 jam. Jawapan: 7 jam 25 minit.'},
 {s:'5.4',t:'padan',q:'Padankan setiap ayat matematik dengan jawapannya.',p:[['35 minit + 40 minit','1 jam 15 minit'],['2 jam + 9 jam','11 jam'],['26 saat + 47 saat','1 minit 13 saat'],['1 jam 50 minit + 25 minit','2 jam 15 minit']],x:['1 jam 13 minit'],ex:'75 minit = 1 jam 15 minit; 2 + 9 = 11 jam; 73 saat = 1 minit 13 saat; 50 + 25 = 75 minit → 1 jam + 1 jam 15 minit = 2 jam 15 minit.'},
+{s:'5.4',k:'5.4.1',t:'isi',q:'Tambah tiga nilai masa.',text:'1 jam 35 minit + 2 jam 10 minit + 45 minit = {0} jam {1} minit',a:['4','30'],ex:'35 + 10 + 45 = 90 minit = 1 jam 30 minit. 1 + 2 + 1 = 4 jam. Jawapan: 4 jam 30 minit.'},
 /* 5.5 Tolak masa */
 {s:'5.5',t:'isi',q:'Tolakkan. (Pinjam 1 jam jika perlu.)',text:'8 jam 5 minit − 3 jam 40 minit = {0} jam {1} minit',a:['4','25'],ex:'5 minit tidak cukup. Pinjam 1 jam: 7 jam 65 minit. 65 − 40 = 25 minit; 7 − 3 = 4 jam. Jawapan: 4 jam 25 minit.'},
 {s:'5.5',t:'garis',q:'Gariskan jawapan yang betul.',text:'52 minit 14 saat − 27 minit 38 saat = {*24|25|35} minit {24|*36|76} saat',ex:'14 saat tidak cukup. Pinjam 1 minit: 51 minit 74 saat. 74 − 38 = 36 saat; 51 − 27 = 24 minit.'},
+{s:'5.5',k:'5.5.1',t:'isi',q:'Tolak dua nilai masa daripada satu nilai masa.',text:'6 jam − 2 jam 40 minit − 1 jam 15 minit = {0} jam {1} minit',a:['2','5'],ex:'Pinjam 1 jam: 5 jam 60 minit − 2 jam 40 minit = 3 jam 20 minit. 3 jam 20 minit − 1 jam 15 minit = 2 jam 5 minit.'},
 /* 5.6 Tambah & tolak */
 {s:'5.6',t:'isi',q:'Hitung dari kiri ke kanan.',text:'54 saat − 26 saat + 49 saat = {0} saat = {1} minit {2} saat',a:['77','1','17'],ex:'54 − 26 = 28; 28 + 49 = 77 saat. 77 = 60 + 17, jadi 1 minit 17 saat.'},
 {s:'5.6',t:'pilih',q:'7 jam − 2 jam 25 minit + 1 jam 50 minit = ?',o:['6 jam 25 minit','5 jam 25 minit','6 jam 35 minit','4 jam 35 minit'],a:0,ex:'7 jam − 2 jam 25 minit = 4 jam 35 minit. 4 jam 35 minit + 1 jam 50 minit = 5 jam 85 minit = 6 jam 25 minit.'},
@@ -1477,16 +1487,19 @@ Q:[
 {s:'6.2',t:'garis',q:'Gariskan jawapan yang betul.',text:'7 kg 40 g − 3 kg 275 g = {*3|4|2} kg {235|*765|775} g',ex:'40 g tidak cukup. Pinjam 1 kg: 6 kg 1 040 g. 1 040 − 275 = 765 g; 6 − 3 = 3 kg. Jawapan: 3 kg 765 g.'},
 {s:'6.2',t:'padan',q:'Padankan setiap ayat matematik dengan jawapannya.',p:[['3 × 2 kg 450 g','7 kg 350 g'],['5 × 600 g','3 kg'],['4 kg 800 g ÷ 6','800 g'],['2 kg 100 g ÷ 3','700 g']],x:['6 kg 350 g'],ex:'3 × 2 450 = 7 350 g = 7 kg 350 g; 5 × 600 = 3 000 g = 3 kg; 4 800 ÷ 6 = 800 g; 2 100 ÷ 3 = 700 g.'},
 {s:'6.2',t:'pilih',q:'6 kg 300 g ÷ 4 = ?',o:['1 kg 575 g','1 kg 75 g','1 kg 525 g','2 kg 75 g'],a:0,ex:'6 kg ÷ 4 = 1 kg baki 2 kg. 2 kg = 2 000 g; 2 000 + 300 = 2 300 g; 2 300 ÷ 4 = 575 g. Jawapan: 1 kg 575 g.'},
+{s:'6.2',k:'6.2.2',t:'isi',q:'Tambah tiga ukuran jisim.',text:'1 kg 350 g + 2 kg 900 g + 480 g = {0} kg {1} g',a:['4','730'],ex:'350 + 900 + 480 = 1 730 g = 1 kg 730 g. 1 + 2 + 1 = 4 kg. Jawapan: 4 kg 730 g.'},
+{s:'6.2',k:'6.2.3',t:'pilih',q:'Sebuah kotak berisi <b>5 kg</b> buah. Mak Cik Ros mengambil <b>1 kg 250 g</b> buah, kemudian <b>2 kg 600 g</b> lagi. Berapakah jisim buah yang tinggal?',o:['1 kg 150 g','1 kg 850 g','2 kg 150 g','3 kg 850 g'],a:0,ex:'5 kg − 1 kg 250 g = 3 kg 750 g. 3 kg 750 g − 2 kg 600 g = 1 kg 150 g.'},
 /* 6.3 Isi padu cecair */
 {s:'6.3',t:'isi',q:'Silinder penyukat di bawah berisi air. Lengkapkan. (1 ℓ = 1 000 mℓ)',v:KLV.silinder(650,1000,{unit:'mℓ',langkah:50}),text:'Isi padu air = {0} mℓ.<br>Air yang perlu ditambah supaya menjadi 1 ℓ = {1} mℓ.',a:['650','350'],ex:'Setiap senggatan = 50 mℓ. Paras air di antara 600 dan 700, iaitu 650 mℓ. 1 000 − 650 = 350 mℓ.'},
 {s:'6.3',t:'garis',q:'Gariskan jawapan yang betul.',text:'3 ℓ 75 mℓ = {375|3 750|*3 075} mℓ.<br>6 040 mℓ = {*6 ℓ 40 mℓ|6 ℓ 400 mℓ|60 ℓ 40 mℓ}.',ex:'3 ℓ 75 mℓ = 3 000 + 75 = 3 075 mℓ. 6 040 mℓ = 6 000 mℓ + 40 mℓ = 6 ℓ 40 mℓ.'},
 {s:'6.3',t:'pilih',q:'9 ℓ − 3 ℓ 640 mℓ = ?',o:['5 ℓ 360 mℓ','6 ℓ 360 mℓ','6 ℓ 640 mℓ','5 ℓ 460 mℓ'],a:0,ex:'Pinjam 1 ℓ: 8 ℓ 1 000 mℓ. 1 000 − 640 = 360 mℓ; 8 − 3 = 5 ℓ. Jawapan: 5 ℓ 360 mℓ.'},
 {s:'6.3',t:'isi',q:'Tambahkan dan kumpul semula.',text:'2 ℓ 480 mℓ + 1 ℓ 750 mℓ + 905 mℓ = {0} ℓ {1} mℓ',a:['5','135'],ex:'480 + 750 + 905 = 2 135 mℓ = 2 ℓ 135 mℓ. 2 + 1 + 2 = 5 ℓ. Jawapan: 5 ℓ 135 mℓ.'},
 {s:'6.3',t:'padan',q:'Padankan setiap ayat matematik dengan jawapannya.',p:[['3 × 450 mℓ','1 ℓ 350 mℓ'],['2 × 2 ℓ 600 mℓ','5 ℓ 200 mℓ'],['840 mℓ ÷ 4','210 mℓ'],['7 ℓ 200 mℓ ÷ 6','1 ℓ 200 mℓ']],x:['1 ℓ 35 mℓ'],ex:'3 × 450 = 1 350 mℓ; 2 × 2 600 = 5 200 mℓ; 840 ÷ 4 = 210 mℓ; 7 200 ÷ 6 = 1 200 mℓ.'},
+{s:'6.3',k:'6.3.3',t:'isi',q:'Tolak dua nilai isi padu daripada satu nilai isi padu.',text:'7 ℓ 100 mℓ − 2 ℓ 650 mℓ − 1 ℓ 300 mℓ = {0} ℓ {1} mℓ',a:['3','150'],ex:'Pinjam 1 ℓ: 6 ℓ 1 100 mℓ − 2 ℓ 650 mℓ = 4 ℓ 450 mℓ. 4 ℓ 450 mℓ − 1 ℓ 300 mℓ = 3 ℓ 150 mℓ.'},
 /* 6.4 Penyelesaian masalah */
 {s:'6.4',t:'pilih',q:'Setiap tin cat berisi <b>1 ℓ 200 mℓ</b>. Encik Kumar menggunakan <b>5</b> tin cat untuk mengecat bilik. Ayat matematik manakah yang sesuai untuk mencari jumlah cat yang digunakan?',o:['5 × 1 ℓ 200 mℓ','1 ℓ 200 mℓ + 5 ℓ','1 ℓ 200 mℓ ÷ 5','5 ℓ − 1 ℓ 200 mℓ'],a:0,ex:'5 tin yang sama isi padunya → darab: 5 × 1 ℓ 200 mℓ = 6 ℓ.'},
-{s:'6.4',t:'isi',q:'Sebuah kotak kosong berjisim <b>350 g</b>. Siti memasukkan <b>6</b> tin susu ke dalam kotak itu. Setiap tin berjisim <b>400 g</b>. Berapakah jisim kotak berisi tin susu itu?',text:'{0} kg {1} g',a:['2','750'],ex:'6 × 400 = 2 400 g. 2 400 + 350 = 2 750 g = 2 kg 750 g.'},
-{s:'6.4',t:'pilih',q:'Sebuah akuarium perlu diisi dengan <b>20 ℓ</b> air. Kumar sudah menuang <b>3</b> baldi air, setiap baldi <b>4 ℓ 500 mℓ</b>. Berapa banyak air lagi yang perlu dituang?',o:['6 ℓ 500 mℓ','13 ℓ 500 mℓ','7 ℓ 500 mℓ','15 ℓ 500 mℓ'],a:0,ex:'3 × 4 ℓ 500 mℓ = 12 ℓ 1 500 mℓ = 13 ℓ 500 mℓ. 20 ℓ − 13 ℓ 500 mℓ = 6 ℓ 500 mℓ.'},
+{s:'6.4',pg:1,t:'isi',q:'Sebuah kotak kosong berjisim <b>350 g</b>. Siti memasukkan <b>6</b> tin susu ke dalam kotak itu. Setiap tin berjisim <b>400 g</b>. Berapakah jisim kotak berisi tin susu itu?',text:'{0} kg {1} g',a:['2','750'],ex:'6 × 400 = 2 400 g. 2 400 + 350 = 2 750 g = 2 kg 750 g.'},
+{s:'6.4',pg:1,t:'pilih',q:'Sebuah akuarium perlu diisi dengan <b>20 ℓ</b> air. Kumar sudah menuang <b>3</b> baldi air, setiap baldi <b>4 ℓ 500 mℓ</b>. Berapa banyak air lagi yang perlu dituang?',o:['6 ℓ 500 mℓ','13 ℓ 500 mℓ','7 ℓ 500 mℓ','15 ℓ 500 mℓ'],a:0,ex:'3 × 4 ℓ 500 mℓ = 12 ℓ 1 500 mℓ = 13 ℓ 500 mℓ. 20 ℓ − 13 ℓ 500 mℓ = 6 ℓ 500 mℓ.'},
 {s:'6.4',t:'garis',q:'Rajah menunjukkan air di dalam dua silinder penyukat, P dan Q. Gariskan jawapan yang betul.',v:PQ(850,350),text:'Silinder P mempunyai {*lebih|kurang} air daripada silinder Q. Beza isi padu air ialah {*500|550|1 200} mℓ.',ex:'P = 850 mℓ, Q = 350 mℓ. P lebih banyak. Beza: 850 − 350 = 500 mℓ.'}
 ]};})();
 
@@ -1505,6 +1518,10 @@ const semiMengufuk=sv(`<path d="M10,85 A50,50 0 0 1 110,85 Z" fill="#CFE3FF" ${S
 /* poligon tak sekata */
 const takSekata=sv(`<polygon points="18,92 28,30 84,18 110,72 58,106" fill="#CFE3FF" ${ST}/>`,70);
 const H=(h,t)=>h+'<span hidden>'+t+'</span>'; /* teks tersembunyi: pengenal unik bagi pilihan bergambar */
+/* kuboid berlabel P (bucu), Q (tepi), R (tapak) */
+const LB=(x,y,t)=>`<circle cx="${x}" cy="${y}" r="9" fill="#E8563A"/><text x="${x}" y="${y+4}" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">${t}</text>`;
+const kuboidLabel=`<svg class="klv bentuk" viewBox="0 0 160 130" style="max-width:170px" role="img" xmlns="http://www.w3.org/2000/svg"><polygon points="20,55 100,55 135,25 55,25" fill="#E4EFFF" ${ST}/><polygon points="100,55 135,25 135,80 100,110" fill="#A9C9F5" ${ST}/><polygon points="20,55 100,55 100,110 20,110" fill="#CFE3FF" ${ST}/><line x1="20" y1="110" x2="55" y2="80" stroke="#14233A" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="55" y1="80" x2="135" y2="80" stroke="#14233A" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="55" y1="25" x2="55" y2="80" stroke="#14233A" stroke-width="1.5" stroke-dasharray="4 3"/><polygon points="20,110 100,110 135,80 55,80" fill="#FFD9A8" fill-opacity=".55"/>${LB(100,55,'P')}<line x1="135" y1="52" x2="150" y2="52" stroke="#E8563A" stroke-width="2"/>${LB(150,52,'Q')}${LB(78,96,'R')}<text x="80" y="126" font-size="10" text-anchor="middle" fill="#14233A">R: permukaan bawah</text></svg>`;
+const corakPH=['5','6','6','5','6','6','5'].map(n=>KLV.poligon(+n,{saiz:44})).join('')+'<b style="font-size:28px;align-self:center">?</b>';
 const heks3='<div style="display:flex;gap:4px;justify-content:center">'+KLV.poligon(6,{saiz:80}).repeat(3)+'</div>';
 
 window.__KL=window.__KL||{};window.__KL[7]={
@@ -1515,16 +1532,18 @@ Q:[
 {s:'7.1',t:'padan',q:'Padankan bentuk dengan nama prisma yang betul.',p:[[H(KLV.pepejal('kuboid',{saiz:80}),'kuboid'),'Prisma segi empat tepat'],[H(KLV.pepejal('kubus',{saiz:80}),'kubus'),'Prisma segi empat sama'],[H(KLV.pepejal('prisma segi tiga',{saiz:80}),'prisma segi tiga'),'Prisma segi tiga']],x:['Piramid'],ex:'Kuboid = prisma segi empat tepat, kubus = prisma segi empat sama. Prisma segi tiga mempunyai tapak segi tiga.'},
 {s:'7.1',t:'isi',q:'Berapakah bilangan permukaan rata berbentuk <b>segi empat tepat</b> pada prisma segi tiga ini?',v:KLV.pepejal('prisma segi tiga'),a:'3',ex:'Prisma segi tiga ada 5 permukaan rata: 2 segi tiga dan 3 segi empat tepat.'},
 {s:'7.1',t:'garis',q:'Gariskan jawapan yang betul tentang <b>kubus</b>.',text:'Kubus mempunyai {6|*8|12} bucu dan {6|8|*12} tepi. Semua permukaannya berbentuk {segi empat tepat|*segi empat sama|segi tiga}.',ex:'Kubus (prisma segi empat sama) ada 6 permukaan segi empat sama, 8 bucu dan 12 tepi.'},
+{s:'7.1',k:'7.1.2',t:'padan',q:'Lihat label pada kuboid. Padankan huruf dengan namanya.',v:kuboidLabel,p:[['P','Bucu'],['Q','Tepi'],['R','Tapak']],x:['Paksi simetri'],ex:'P ialah bucu (titik tempat tepi bertemu), Q ialah tepi (garis) dan R ialah tapak (permukaan bawah, berwarna oren).'},
 /* ---------- 7.2 PRISMA DAN BUKAN PRISMA ---------- */
 {s:'7.2',t:'garis',q:'Gariskan <b>semua</b> objek yang berbentuk <b>prisma</b>.',w:['Kotak pensel','Tin susu','Sandwic segi tiga','Bola tampar','Kotak jus','Topi hari jadi'],a:[0,2,4],ex:'Kotak pensel dan kotak jus ialah kuboid; sandwic segi tiga ialah prisma segi tiga. Tin (silinder), bola (sfera) dan topi (kon) ada permukaan melengkung.'},
 {s:'7.2',t:'pilih',q:'Bentuk manakah <b>bukan</b> prisma?',o:[H(KLV.pepejal('kubus',{saiz:90}),'kubus'),H(KLV.pepejal('kuboid',{saiz:90}),'kuboid'),H(KLV.pepejal('prisma segi tiga',{saiz:90}),'prisma segi tiga'),H(KLV.pepejal('piramid',{saiz:90}),'piramid')],a:3,ex:'Piramid tiada 2 permukaan bertentangan yang sama bentuk, jadi ia bukan prisma.'},
-{s:'7.2',t:'pilih',q:'"Saya ada 5 permukaan rata dan 5 bucu. Saya tiada 2 permukaan bertentangan yang sama bentuk." Siapakah saya?',o:['Piramid','Prisma segi tiga','Kuboid','Kon'],a:0,ex:'Piramid ada 5 permukaan rata, 5 bucu dan 8 tepi. Prisma segi tiga pula ada 6 bucu.'},
+{s:'7.2',t:'pilih',q:'"Tapak saya segi empat sama. Saya ada 5 permukaan rata dan 5 bucu. Saya tiada 2 permukaan bertentangan yang sama bentuk." Siapakah saya?',o:['Piramid tapak segi empat sama','Prisma segi tiga','Kuboid','Kon'],a:0,ex:'Piramid tapak segi empat sama ada 5 permukaan rata, 5 bucu dan 8 tepi. Prisma segi tiga pula ada 6 bucu.'},
 {s:'7.2',t:'padan',q:'Padankan bentuk dengan bilangan <b>permukaan rata</b>.',p:[['Sfera','0 permukaan rata'],['Kon','1 permukaan rata'],['Silinder','2 permukaan rata'],['Prisma segi tiga','5 permukaan rata']],x:['3 permukaan rata'],ex:'Sfera 0, kon 1, silinder 2 dan prisma segi tiga 5 permukaan rata.'},
 /* ---------- 7.3 POLIGON SEKATA ---------- */
 {s:'7.3',t:'padan',q:'Padankan poligon sekata dengan namanya.',p:[[H(KLV.poligon(5,{saiz:70}),'pentagon sekata'),'Pentagon'],[H(KLV.poligon(6,{saiz:70}),'heksagon sekata'),'Heksagon'],[H(KLV.poligon(7,{saiz:70}),'heptagon sekata'),'Heptagon'],[H(KLV.poligon(8,{saiz:70}),'oktagon sekata'),'Oktagon']],ex:'Kira sisi: pentagon 5, heksagon 6, heptagon 7, oktagon 8.'},
-{s:'7.3',t:'isi',q:'Lihat poligon sekata ini.',v:KLV.poligon(8),text:'Bilangan sudut: {0}<br>Bilangan sisi yang sama panjang: {1}',a:['8','8'],ex:'Ini oktagon sekata: 8 sudut dan 8 sisi yang sama panjang.'},
+{s:'7.3',t:'isi',q:'Lihat poligon sekata ini.',v:KLV.poligon(8),text:'Bilangan bucu: {0}<br>Bilangan sisi yang sama panjang: {1}',a:['8','8'],ex:'Ini oktagon sekata: 8 bucu dan 8 sisi yang sama panjang.'},
 {s:'7.3',t:'garis',q:'Gariskan <b>semua</b> poligon sekata.',w:[KLV.poligon(5,{saiz:70}),KLV.bentuk2d('segi empat tepat',{saiz:70}),KLV.poligon(3,{saiz:70}),KLV.bentuk2d('semibulatan',{saiz:70}),KLV.poligon(8,{saiz:70}),takSekata],a:[0,2,4],ex:'Poligon sekata ada 3 atau lebih sisi lurus yang sama panjang. Segi empat tepat dan poligon herot tidak sama sisi; semibulatan ada sisi melengkung.'},
 {s:'7.3',t:'isi',q:'Suresh membuat corak dengan 3 heksagon sekata. Berapakah jumlah sisi semua heksagon itu?',v:heks3,a:'18',suf:'sisi',ex:'Heksagon ada 6 sisi. 3 × 6 = 18 sisi.'},
+{s:'7.3',k:'7.3.2',t:'pilih',q:'Corak jubin ini berulang. Poligon sekata manakah seterusnya?',v:'<div style="display:flex;gap:3px;justify-content:center;flex-wrap:wrap">'+corakPH+'</div>',o:[H(KLV.poligon(6,{saiz:70}),'heksagon sekata'),H(KLV.poligon(5,{saiz:70}),'pentagon sekata'),H(KLV.poligon(8,{saiz:70}),'oktagon sekata'),H(KLV.poligon(4,{saiz:70}),'segi empat sama')],a:0,ex:'Bahagian berulang ialah pentagon, heksagon, heksagon. Selepas pentagon datang heksagon.'},
 /* ---------- 7.4 PAKSI SIMETRI ---------- */
 {s:'7.4',t:'pilih',q:'Berapakah bilangan paksi simetri bagi pentagon sekata ini?',v:KLV.poligon(5),o:['5','1','4','10'],a:0,ex:'Poligon sekata 5 sisi mempunyai 5 paksi simetri.'},
 {s:'7.4',t:'padan',q:'Padankan bentuk dengan bilangan paksi simetrinya.',p:[[H(KLV.bentuk2d('segi empat tepat',{saiz:70}),'segi empat tepat'),'2'],[H(KLV.bentuk2d('semibulatan',{saiz:70}),'semibulatan'),'1'],[H(KLV.poligon(6,{saiz:70}),'heksagon sekata'),'6'],[H(KLV.bentuk2d('segi empat sama',{saiz:70}),'segi empat sama'),'4']],x:['3'],ex:'Segi empat tepat 2, semibulatan 1, heksagon sekata 6, segi empat sama 4 paksi simetri.'},
@@ -1795,7 +1814,7 @@ function render(){
   const act=!locked?`<button class="btn primary kl-check" id="klCheck" ${complete(q,ans)?'':'disabled'}>${PACE==='guru'?'Hantar jawapan':'Semak jawapan'}</button>`
     :PACE==='guru'?(mark?'<p class="kl-waitnext">Tunggu guru memaparkan soalan seterusnya…</p>':''):nextBtn(qi);
   main().innerHTML=nb(`<article class="kl-card kl-q" data-t="${q.t}">
-    <div class="kl-qhead"><span class="kl-num">Soalan ${pos(qi)+1} <small>/ ${N}</small></span>${TJUM&&endAt()!=null?`<span class="kl-tmr jum" id="klTmr" title="Baki masa kuiz"><i></i><b></b></span>`:deadline(qi)!=null&&!locked?`<span class="kl-tmr" id="klTmr"><i></i><b></b></span>`:''}<span class="kl-tag t-${q.t}">${tag}</span></div>
+    <div class="kl-qhead"><span class="kl-num">Soalan ${pos(qi)+1} <small>/ ${N}</small></span>${TJUM&&endAt()!=null?`<span class="kl-tmr jum" id="klTmr" title="Baki masa kuiz"><i></i><b></b></span>`:deadline(qi)!=null&&!locked?`<span class="kl-tmr" id="klTmr"><i></i><b></b></span>`:''}${q.pg?'<span class="kl-tag pg" title="Melebihi DSKP Tahun 3">Pengayaan</span>':''}<span class="kl-tag t-${q.t}">${tag}</span></div>
     <div class="kl-text">${q.q}</div>
     ${q.v?`<div class="kl-vis">${q.v}</div>`:''}
     <div class="kl-body">${body(q,qi,ans,locked,mark)}</div>

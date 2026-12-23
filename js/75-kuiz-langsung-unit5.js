@@ -11,7 +11,7 @@ Q:[
 {s:'5.1',t:'isi',q:'Jadual lawatan murid ke Zoo Negara. Lengkapkan.',v:ZOO,text:'Murid menaiki tram pada pukul {0} pagi.',a:['10:45|10.45'],ex:'Cari baris "Menaiki tram" dalam jadual: 10:45 pagi.'},
 {s:'5.1',t:'garis',q:'Berdasarkan jadual, gariskan jawapan yang betul.',v:ZOO,text:'Aktiviti selepas menaiki tram ialah {pertunjukan anjing laut|*makan tengah hari|bertolak pulang}. Murid berada di zoo selama {*5 jam 45 minit|6 jam 15 minit|5 jam 15 minit}.',ex:'Selepas tram (10:45 pagi) ialah makan tengah hari (12:30). 8:30 pagi hingga 2:15 petang: 8:30 → 1:30 = 5 jam; 1:30 → 2:15 = 45 minit. Jumlah 5 jam 45 minit.'},
 /* 5.2 Perkaitan masa */
-{s:'5.2',t:'padan',q:'Padankan masa yang sama nilainya.',p:[['2 minggu','14 hari'],['3 tahun','36 bulan'],['5 minit','300 saat'],['2 jam','120 minit']],x:['24 bulan'],ex:'2 × 7 = 14 hari; 3 × 12 = 36 bulan; 5 × 60 = 300 saat; 2 × 60 = 120 minit.'},
+{s:'5.2',pg:1,t:'padan',q:'Padankan masa yang sama nilainya.',p:[['2 minggu','14 hari'],['3 tahun','36 bulan'],['5 minit','300 saat'],['2 jam','120 minit']],x:['24 bulan'],ex:'2 × 7 = 14 hari; 3 × 12 = 36 bulan; 5 × 60 = 300 saat; 2 × 60 = 120 minit.'},
 {s:'5.2',t:'garis',q:'Gariskan <b>semua</b> yang sama dengan <b>2 jam 10 minit</b>.',w:['130 minit','210 minit','120 minit + 10 minit','2 minit 10 saat','60 minit + 70 minit'],a:[0,2,4],ex:'2 jam 10 minit = 2 × 60 + 10 = 130 minit. 120 + 10 = 130 dan 60 + 70 = 130. 210 minit dan 2 minit 10 saat tidak sama.'},
 /* 5.3 Kalendar */
 {s:'5.3',t:'isi',q:'Lihat kalendar di bawah. Lengkapkan.',v:KLV.kalendar(5,2026),text:'Bilangan hari Ahad dalam bulan Jun 2026 ialah {0} hari. Hari Ahad yang terakhir ialah pada {1} Jun.',a:['4','28'],ex:'Hari Ahad: 7, 14, 21 dan 28 Jun. Ada 4 hari Ahad; yang terakhir 28 Jun.'},
@@ -20,9 +20,11 @@ Q:[
 /* 5.4 Tambah masa */
 {s:'5.4',t:'isi',q:'Tambahkan dan kumpul semula.',text:'4 jam 38 minit + 2 jam 47 minit = {0} jam {1} minit',a:['7','25'],ex:'38 + 47 = 85 minit = 1 jam 25 minit. 4 + 2 + 1 = 7 jam. Jawapan: 7 jam 25 minit.'},
 {s:'5.4',t:'padan',q:'Padankan setiap ayat matematik dengan jawapannya.',p:[['35 minit + 40 minit','1 jam 15 minit'],['2 jam + 9 jam','11 jam'],['26 saat + 47 saat','1 minit 13 saat'],['1 jam 50 minit + 25 minit','2 jam 15 minit']],x:['1 jam 13 minit'],ex:'75 minit = 1 jam 15 minit; 2 + 9 = 11 jam; 73 saat = 1 minit 13 saat; 50 + 25 = 75 minit → 1 jam + 1 jam 15 minit = 2 jam 15 minit.'},
+{s:'5.4',k:'5.4.1',t:'isi',q:'Tambah tiga nilai masa.',text:'1 jam 35 minit + 2 jam 10 minit + 45 minit = {0} jam {1} minit',a:['4','30'],ex:'35 + 10 + 45 = 90 minit = 1 jam 30 minit. 1 + 2 + 1 = 4 jam. Jawapan: 4 jam 30 minit.'},
 /* 5.5 Tolak masa */
 {s:'5.5',t:'isi',q:'Tolakkan. (Pinjam 1 jam jika perlu.)',text:'8 jam 5 minit − 3 jam 40 minit = {0} jam {1} minit',a:['4','25'],ex:'5 minit tidak cukup. Pinjam 1 jam: 7 jam 65 minit. 65 − 40 = 25 minit; 7 − 3 = 4 jam. Jawapan: 4 jam 25 minit.'},
 {s:'5.5',t:'garis',q:'Gariskan jawapan yang betul.',text:'52 minit 14 saat − 27 minit 38 saat = {*24|25|35} minit {24|*36|76} saat',ex:'14 saat tidak cukup. Pinjam 1 minit: 51 minit 74 saat. 74 − 38 = 36 saat; 51 − 27 = 24 minit.'},
+{s:'5.5',k:'5.5.1',t:'isi',q:'Tolak dua nilai masa daripada satu nilai masa.',text:'6 jam − 2 jam 40 minit − 1 jam 15 minit = {0} jam {1} minit',a:['2','5'],ex:'Pinjam 1 jam: 5 jam 60 minit − 2 jam 40 minit = 3 jam 20 minit. 3 jam 20 minit − 1 jam 15 minit = 2 jam 5 minit.'},
 /* 5.6 Tambah & tolak */
 {s:'5.6',t:'isi',q:'Hitung dari kiri ke kanan.',text:'54 saat − 26 saat + 49 saat = {0} saat = {1} minit {2} saat',a:['77','1','17'],ex:'54 − 26 = 28; 28 + 49 = 77 saat. 77 = 60 + 17, jadi 1 minit 17 saat.'},
 {s:'5.6',t:'pilih',q:'7 jam − 2 jam 25 minit + 1 jam 50 minit = ?',o:['6 jam 25 minit','5 jam 25 minit','6 jam 35 minit','4 jam 35 minit'],a:0,ex:'7 jam − 2 jam 25 minit = 4 jam 35 minit. 4 jam 35 minit + 1 jam 50 minit = 5 jam 85 minit = 6 jam 25 minit.'},
