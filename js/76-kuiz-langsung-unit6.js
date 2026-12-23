@@ -1,9 +1,28 @@
 /* ================= KUIZLAH · UNIT 6: PANJANG, JISIM DAN ISI PADU CECAIR =================
    Soalan BAHARU (bukan salinan latihan drag & drop) berdasarkan gaya Modul Masteri PBD Unit 6 (PDF 64–71; jawapan J6–J7).
+   5 MODUL × 24 SOALAN = 120 (setiap modul: 6.1 = 6, 6.2 = 8, 6.3 = 6, 6.4 = 4).
+   Modul 1 (tanpa m): pilih 7, isi 9, padan 4, garis 4; rajah 4. M2: pilih 7, isi 9, padan 4, garis 4; rajah 8.
+   M3: pilih 8, isi 8, padan 3, garis 5; rajah 7. M4: pilih 7, isi 9, padan 3, garis 5; rajah 9. M5: pilih 8, isi 9, padan 3, garis 4; rajah 7.
+   Modul 2–5: setiap soalan berkod SP (k); setiap modul meliputi semua 17 SP 6.1.1–6.4.2.
    Format: lihat js/65-enjin-kuiz-langsung.js dan _alat/BRIEF-KUIZ-LANGSUNG.md */
 window.__KL=window.__KL||{};window.__KL[6]=(function(){
 const PQ=(a,b)=>`<div style="display:flex;gap:18px;justify-content:center;align-items:flex-end;text-align:center"><div>${KLV.silinder(a,1000,{unit:'mℓ',langkah:50,saiz:120})}<b>P</b></div><div>${KLV.silinder(b,1000,{unit:'mℓ',langkah:50,saiz:120})}<b>Q</b></div></div>`;
-return {
+/* pembantu rajah tempatan (Modul 2–5) */
+const SV=(w,h,b)=>`<svg class="klv" viewBox="0 0 ${w} ${h}" style="max-width:${w}px" role="img" xmlns="http://www.w3.org/2000/svg">${b}</svg>`;
+/* REBEN([[warna,label,cm],…]): jalur panjang berlabel (lebar berkadar) */
+const REBEN=r=>{const mx=Math.max(...r.map(x=>x[2]));let s='';r.forEach(([w,l,c],i)=>{const y=8+i*34,wd=Math.round(140*c/mx);
+  s+=`<rect x="8" y="${y}" width="${wd}" height="20" rx="4" fill="${w}" stroke="#14233A" stroke-width="1.5"/><text x="${wd+16}" y="${y+15}" font-size="14" font-weight="700" fill="#14233A">${l}</text>`;});
+  return SV(290,r.length*34+8,s);};
+/* BTL(labels, isi): botol berlabel; isi = pecahan 0–1 (satu nombor atau tatasusunan) */
+const BTL=(L,isi)=>{let s='';L.forEach((l,i)=>{const c=i*80+40,f=Array.isArray(isi)?isi[i]:(isi==null?1:isi),h=Math.round(74*f);
+  const p=`M${c-8},6 h16 v16 Q${c+22},28 ${c+22},42 V114 q0,4 -4,4 h-36 q-4,0 -4,-4 V42 Q${c-22},28 ${c-8},22 Z`;
+  s+=`<path d="${p}" fill="#fff"/><rect x="${c-21}" y="${116-h}" width="42" height="${h}" fill="#7EC3F2" opacity=".85"/><path d="${p}" fill="none" stroke="#14233A" stroke-width="2"/><text x="${c}" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#14233A">${l}</text>`;});
+  return SV(L.length*80,146,s);};
+/* LBL([[emoji,label],…]): gambar berlabel */
+const LBL=a=>`<div style="display:flex;gap:16px;justify-content:center;text-align:center">${a.map(([e,l])=>`<div><div style="font-size:40px;line-height:1.15">${e}</div><b style="font-size:14px">${l}</b></div>`).join('')}</div>`;
+/* DUA(a,b): dua penimbang kg, A dan B */
+const DUA=(a,b)=>`<div style="display:flex;gap:14px;justify-content:center;text-align:center"><div>${KLV.dail(a,5,{unit:'kg',langkah:1,saiz:150})}<b>A</b></div><div>${KLV.dail(b,5,{unit:'kg',langkah:1,saiz:150})}<b>B</b></div></div>`;
+const K={
 SUBS:[['6.1','6.1 Panjang'],['6.2','6.2 Jisim'],['6.3','6.3 Isi padu cecair'],['6.4','6.4 Penyelesaian masalah']],
 Q:[
 /* 6.1 Panjang */
@@ -34,4 +53,129 @@ Q:[
 {s:'6.4',pg:1,t:'isi',q:'Sebuah kotak kosong berjisim <b>350 g</b>. Siti memasukkan <b>6</b> tin susu ke dalam kotak itu. Setiap tin berjisim <b>400 g</b>. Berapakah jisim kotak berisi tin susu itu?',text:'{0} kg {1} g',a:['2','750'],ex:'6 × 400 = 2 400 g. 2 400 + 350 = 2 750 g = 2 kg 750 g.'},
 {s:'6.4',pg:1,t:'pilih',q:'Sebuah akuarium perlu diisi dengan <b>20 ℓ</b> air. Kumar sudah menuang <b>3</b> baldi air, setiap baldi <b>4 ℓ 500 mℓ</b>. Berapa banyak air lagi yang perlu dituang?',o:['6 ℓ 500 mℓ','13 ℓ 500 mℓ','7 ℓ 500 mℓ','15 ℓ 500 mℓ'],a:0,ex:'3 × 4 ℓ 500 mℓ = 12 ℓ 1 500 mℓ = 13 ℓ 500 mℓ. 20 ℓ − 13 ℓ 500 mℓ = 6 ℓ 500 mℓ.'},
 {s:'6.4',t:'garis',q:'Rajah menunjukkan air di dalam dua silinder penyukat, P dan Q. Gariskan jawapan yang betul.',v:PQ(850,350),text:'Silinder P mempunyai {*lebih|kurang} air daripada silinder Q. Beza isi padu air ialah {*500|550|1 200} mℓ.',ex:'P = 850 mℓ, Q = 350 mℓ. P lebih banyak. Beza: 850 − 350 = 500 mℓ.'}
-]};})();
+]};
+/* KUIZLAH · UNIT 6: Modul 2–5 (soalan baharu; tidak menyalin Modul 1 atau js/06-data-soalan-unit6.js).
+   Setiap modul 24 soalan: 6.1 = 6, 6.2 = 8, 6.3 = 6, 6.4 = 4. Unit m/cm, kg/g, ℓ/mℓ sahaja; × dan ÷ dengan nombor 1 digit;
+   tambah hingga tiga nilai; tolak hingga dua nilai daripada satu nilai; tiada operasi bergabung. */
+K.Q.push(
+/* ===================== MODUL 2 ===================== */
+/* ---------- 6.1 ---------- */
+{m:2,s:'6.1',k:'6.1.1',t:'padan',q:'Padankan panjang yang sama. (1 m = 100 cm)',p:[['1 m 8 cm','108 cm'],['1 m 80 cm','180 cm'],['8 m','800 cm'],['8 m 1 cm','801 cm']],x:['18 cm'],ex:'1 m 8 cm = 100 + 8 = 108 cm; 1 m 80 cm = 100 + 80 = 180 cm; 8 m = 8 × 100 = 800 cm; 8 m 1 cm = 800 + 1 = 801 cm.'},
+{m:2,s:'6.1',k:'6.1.1',t:'isi',q:'Tukar unit panjang.',text:'3 060 cm = {0} m {1} cm<br>9 m 90 cm = {2} cm',a:['30','60','990'],ex:'3 060 ÷ 100 = 30 baki 60, jadi 30 m 60 cm. 9 m 90 cm = 900 + 90 = 990 cm.'},
+{m:2,s:'6.1',k:'6.1.2',t:'isi',q:'Rajah menunjukkan panjang tiga helai reben. Berapakah jumlah panjang ketiga-tiga reben itu?',v:REBEN([['#E8563A','1 m 45 cm',145],['#F2B705','2 m 70 cm',270],['#3BA55C','86 cm',86]]),text:'{0} m {1} cm',a:['5','1'],ex:'45 + 70 + 86 = 201 cm = 2 m 1 cm. 1 + 2 + 2 = 5 m. Jumlah: 5 m 1 cm.'},
+{m:2,s:'6.1',k:'6.1.3',t:'garis',q:'Gariskan jawapan yang betul.',text:'9 m 20 cm − 4 m 65 cm = {*4|5} m {45|*55|65} cm',ex:'20 cm tidak cukup. Pinjam 1 m: 8 m 120 cm. 120 − 65 = 55 cm; 8 − 4 = 4 m. Jawapan: 4 m 55 cm.'},
+{m:2,s:'6.1',k:'6.1.4',t:'pilih',q:'Pembaris menunjukkan panjang sebatang krayon. Berapakah jumlah panjang <b>7</b> batang krayon yang sama jika disusun dari hujung ke hujung?',v:KLV.pembaris(9,{maks:11,objek:'🖍️'}),o:['63 cm','56 cm','72 cm','16 cm'],a:0,ex:'Krayon 9 cm. 7 × 9 = 63 cm.'},
+{m:2,s:'6.1',k:'6.1.5',t:'isi',q:'Bahagikan.',text:'8 m 40 cm ÷ 7 = {0} m {1} cm',a:['1','20'],ex:'8 m 40 cm = 840 cm. 840 ÷ 7 = 120 cm = 1 m 20 cm.'},
+/* ---------- 6.2 ---------- */
+{m:2,s:'6.2',k:'6.2.1',t:'padan',q:'Padankan jisim yang sama. (1 kg = 1 000 g)',p:[['4 080 g','4 kg 80 g'],['4 800 g','4 kg 800 g'],['8 040 g','8 kg 40 g'],['8 000 g','8 kg']],x:['4 kg 8 g'],ex:'4 080 = 4 000 + 80 → 4 kg 80 g; 4 800 = 4 000 + 800 → 4 kg 800 g; 8 040 = 8 000 + 40 → 8 kg 40 g; 8 000 g = 8 kg.'},
+{m:2,s:'6.2',k:'6.2.1',t:'pilih',q:'Penimbang menunjukkan jisim sebiji kelapa. Berapakah jisimnya?',v:KLV.dail(640,1000,{unit:'g',langkah:100}),o:['640 g','620 g','740 g','6 400 g'],a:0,ex:'Setiap senggatan kecil = 20 g. Jarum melepasi 600 g sebanyak 2 senggatan kecil: 600 + 40 = 640 g.'},
+{m:2,s:'6.2',k:'6.2.2',t:'pilih',q:'2 kg 685 g + 3 kg 548 g = ?',o:['6 kg 233 g','5 kg 233 g','6 kg 133 g','7 kg 233 g'],a:0,ex:'685 + 548 = 1 233 g = 1 kg 233 g. 2 + 3 + 1 = 6 kg. Jawapan: 6 kg 233 g.'},
+{m:2,s:'6.2',k:'6.2.2',t:'isi',q:'Tambah tiga ukuran jisim.',text:'875 g + 1 kg 460 g + 2 kg 95 g = {0} kg {1} g',a:['4','430'],ex:'875 + 460 + 95 = 1 430 g = 1 kg 430 g. 1 + 2 + 1 = 4 kg. Jawapan: 4 kg 430 g.'},
+{m:2,s:'6.2',k:'6.2.3',t:'garis',q:'Gariskan jawapan yang betul.',text:'8 kg 150 g − 5 kg 390 g = {*2|3} kg {240|*760|860} g',ex:'150 g tidak cukup. Pinjam 1 kg: 7 kg 1 150 g. 1 150 − 390 = 760 g; 7 − 5 = 2 kg. Jawapan: 2 kg 760 g.'},
+{m:2,s:'6.2',k:'6.2.3',t:'isi',q:'Tolak dua nilai jisim daripada satu nilai jisim.',text:'6 kg − 1 kg 750 g − 2 kg 400 g = {0} kg {1} g',a:['1','850'],ex:'6 kg − 1 kg 750 g = 4 kg 250 g. Pinjam 1 kg: 3 kg 1 250 g − 2 kg 400 g = 1 kg 850 g.'},
+{m:2,s:'6.2',k:'6.2.4,6.2.5',t:'padan',q:'Padankan setiap ayat matematik dengan jawapannya.',p:[['4 × 750 g','3 kg'],['3 × 1 kg 250 g','3 kg 750 g'],['3 kg 600 g ÷ 4','900 g'],['5 kg 400 g ÷ 9','600 g']],x:['3 kg 250 g'],ex:'4 × 750 = 3 000 g = 3 kg; 3 × 1 250 = 3 750 g = 3 kg 750 g; 3 600 ÷ 4 = 900 g; 5 400 ÷ 9 = 600 g.'},
+{m:2,s:'6.2',k:'6.2.5',t:'pilih',q:'7 kg 200 g ÷ 8 = ?',o:['900 g','9 kg','1 kg 900 g','90 g'],a:0,ex:'7 kg 200 g = 7 200 g. 7 200 ÷ 8 = 900 g.'},
+/* ---------- 6.3 ---------- */
+{m:2,s:'6.3',k:'6.3.4',t:'pilih',q:'Silinder penyukat menunjukkan isi padu jus di dalam sebiji gelas. Berapakah jumlah isi padu jus di dalam <b>6</b> gelas yang sama?',v:KLV.silinder(450,1000,{unit:'mℓ',langkah:50}),o:['2 ℓ 700 mℓ','2 ℓ 400 mℓ','3 ℓ 700 mℓ','27 ℓ'],a:0,ex:'Jus = 450 mℓ (di antara 400 dan 500). 6 × 450 = 2 700 mℓ = 2 ℓ 700 mℓ.'},
+{m:2,s:'6.3',k:'6.3.1',t:'isi',q:'Tukar unit isi padu cecair. (1 ℓ = 1 000 mℓ)',text:'5 ℓ 6 mℓ = {0} mℓ<br>8 250 mℓ = {1} ℓ {2} mℓ',a:['5 006','8','250'],ex:'5 ℓ 6 mℓ = 5 000 + 6 = 5 006 mℓ. 8 250 = 8 000 + 250, jadi 8 ℓ 250 mℓ.'},
+{m:2,s:'6.3',k:'6.3.2',t:'garis',q:'Gariskan jawapan yang betul.',text:'1 ℓ 640 mℓ + 2 ℓ 580 mℓ = {3 ℓ 220 mℓ|*4 ℓ 220 mℓ|4 ℓ 120 mℓ}',ex:'640 + 580 = 1 220 mℓ = 1 ℓ 220 mℓ. 1 + 2 + 1 = 4 ℓ. Jawapan: 4 ℓ 220 mℓ.'},
+{m:2,s:'6.3',k:'6.3.3',t:'isi',q:'Sebotol air berisi <b>2 ℓ</b>. Siti menuang <b>650 mℓ</b> ke dalam gelas dan <b>800 mℓ</b> ke dalam jag. Berapakah baki air di dalam botol?',v:BTL(['2 ℓ'],1),a:'550',suf:'mℓ',ex:'2 ℓ = 2 000 mℓ. 2 000 − 650 = 1 350 mℓ. 1 350 − 800 = 550 mℓ.'},
+{m:2,s:'6.3',k:'6.3.4,6.3.5',t:'padan',q:'Padankan setiap ayat matematik dengan jawapannya.',p:[['5 × 300 mℓ','1 ℓ 500 mℓ'],['4 × 1 ℓ 150 mℓ','4 ℓ 600 mℓ'],['900 mℓ ÷ 3','300 mℓ'],['6 ℓ 400 mℓ ÷ 8','800 mℓ']],x:['4 ℓ 150 mℓ'],ex:'5 × 300 = 1 500 mℓ = 1 ℓ 500 mℓ; 4 × 1 150 = 4 600 mℓ = 4 ℓ 600 mℓ; 900 ÷ 3 = 300 mℓ; 6 400 ÷ 8 = 800 mℓ.'},
+{m:2,s:'6.3',k:'6.3.5',t:'isi',q:'<b>2 ℓ 700 mℓ</b> jus oren dituang sama banyak ke dalam <b>3</b> botol. Berapakah isi padu jus di dalam setiap botol?',v:BTL(['?','?','?'],0.6),a:'900',suf:'mℓ',ex:'2 ℓ 700 mℓ = 2 700 mℓ. 2 700 ÷ 3 = 900 mℓ.'},
+/* ---------- 6.4 ---------- */
+{m:2,s:'6.4',k:'6.4.1',t:'pilih',q:'Cerita manakah sesuai dengan ayat matematik <b>4 × 2 m 15 cm</b>?',o:['4 helai kain, setiap satu 2 m 15 cm','Kain 2 m 15 cm dipotong kepada 4 bahagian','Kain 2 m 15 cm ditambah 4 m lagi','Kain 4 m, digunakan 2 m 15 cm'],a:0,ex:'4 × 2 m 15 cm bermaksud 4 kumpulan yang sama, setiap satu 2 m 15 cm. (Dipotong kepada 4 bahagian ialah ÷ 4.)'},
+{m:2,s:'6.4',k:'6.4.2',t:'isi',q:'Jadual menunjukkan jisim beg sekolah dua orang murid. Berapakah beza jisim kedua-dua beg itu?',v:KLV.jadual([['Murid','Jisim beg'],['Aiman','3 kg 250 g'],['Mei Ling','2 kg 900 g']]),a:'350',suf:'g',ex:'3 kg 250 g − 2 kg 900 g. Pinjam 1 kg: 2 kg 1 250 g − 2 kg 900 g = 350 g.'},
+{m:2,s:'6.4',k:'6.4.2',t:'garis',q:'Air di dalam silinder P dan Q dituang ke dalam sebuah jag kosong. Gariskan jawapan yang betul.',v:PQ(600,750),text:'Jumlah air di dalam jag ialah {1 ℓ 150 mℓ|*1 ℓ 350 mℓ|13 ℓ 50 mℓ}.',ex:'P = 600 mℓ, Q = 750 mℓ. 600 + 750 = 1 350 mℓ = 1 ℓ 350 mℓ.'},
+{m:2,s:'6.4',k:'6.4.2',t:'pilih',q:'Seutas tali sepanjang <b>9 m 60 cm</b> dipotong kepada <b>6</b> bahagian yang sama panjang. Berapakah panjang setiap bahagian?',o:['1 m 60 cm','1 m 10 cm','1 m 6 cm','16 m'],a:0,ex:'9 m 60 cm = 960 cm. 960 ÷ 6 = 160 cm = 1 m 60 cm.'},
+
+/* ===================== MODUL 3 ===================== */
+/* ---------- 6.1 ---------- */
+{m:3,s:'6.1',k:'6.1.1',t:'garis',q:'Gariskan <b>semua</b> panjang yang <b>lebih daripada 5 m</b>.',w:['5 m 2 cm','498 cm','510 cm','5 m','4 m 99 cm','6 m 1 cm'],a:[0,2,5],ex:'5 m = 500 cm. 5 m 2 cm = 502 cm, 510 cm dan 6 m 1 cm = 601 cm lebih daripada 500 cm. 498 cm dan 4 m 99 cm = 499 cm kurang; 5 m sama.'},
+{m:3,s:'6.1',k:'6.1.1',t:'isi',q:'Tinggi pintu kelas ialah <b>2 m 15 cm</b>. Berapakah tinggi pintu itu dalam cm?',a:'215',suf:'cm',ex:'2 m = 200 cm. 200 + 15 = 215 cm.'},
+{m:3,s:'6.1',k:'6.1.2',t:'pilih',q:'5 m 64 cm + 3 m 58 cm = ?',o:['9 m 22 cm','8 m 22 cm','9 m 12 cm','10 m 22 cm'],a:0,ex:'64 + 58 = 122 cm = 1 m 22 cm. 5 + 3 + 1 = 9 m. Jawapan: 9 m 22 cm.'},
+{m:3,s:'6.1',k:'6.1.3',t:'isi',q:'Seutas tali panjangnya <b>12 m</b>. Pak Abu memotong <b>3 m 40 cm</b>, kemudian <b>4 m 75 cm</b> lagi. Berapakah panjang tali yang tinggal?',text:'{0} m {1} cm',a:['3','85'],ex:'12 m − 3 m 40 cm = 8 m 60 cm. Pinjam 1 m: 7 m 160 cm − 4 m 75 cm = 3 m 85 cm.'},
+{m:3,s:'6.1',k:'6.1.4,6.1.5',t:'padan',q:'Padankan setiap ayat matematik dengan jawapannya.',p:[['6 × 45 cm','2 m 70 cm'],['2 × 3 m 80 cm','7 m 60 cm'],['3 m 50 cm ÷ 5','70 cm'],['7 m 20 cm ÷ 9','80 cm']],x:['6 m 60 cm'],ex:'6 × 45 = 270 cm = 2 m 70 cm; 2 × 380 = 760 cm = 7 m 60 cm; 350 ÷ 5 = 70 cm; 720 ÷ 9 = 80 cm.'},
+{m:3,s:'6.1',k:'6.1.5',t:'pilih',q:'Pembaris menunjukkan panjang seutas reben. Reben itu dipotong kepada <b>3</b> bahagian yang sama panjang. Berapakah panjang setiap bahagian?',v:KLV.pembaris(12,{maks:14,objek:'🎀'}),o:['4 cm','3 cm','9 cm','36 cm'],a:0,ex:'Reben 12 cm. 12 ÷ 3 = 4 cm.'},
+/* ---------- 6.2 ---------- */
+{m:3,s:'6.2',k:'6.2.1',t:'pilih',q:'Penimbang menunjukkan jisim sekarung kentang. Berapakah jisimnya dalam g?',v:KLV.dail(3.8,5,{unit:'kg',langkah:1}),o:['3 800 g','3 080 g','3 400 g','380 g'],a:0,ex:'Setiap senggatan kecil = 200 g. Jarum melepasi 3 kg sebanyak 4 senggatan: 3 kg 800 g = 3 000 + 800 = 3 800 g.'},
+{m:3,s:'6.2',k:'6.2.1',t:'padan',q:'Padankan jisim yang sama.',p:[['5 kg 9 g','5 009 g'],['5 kg 90 g','5 090 g'],['7 300 g','7 kg 300 g'],['7 030 g','7 kg 30 g']],x:['59 g'],ex:'5 kg = 5 000 g: 5 000 + 9 = 5 009 g; 5 000 + 90 = 5 090 g. 7 300 = 7 000 + 300 → 7 kg 300 g; 7 030 = 7 000 + 30 → 7 kg 30 g.'},
+{m:3,s:'6.2',k:'6.2.2',t:'isi',q:'Tambahkan dan kumpul semula.',text:'3 kg 470 g + 4 kg 860 g = {0} kg {1} g',a:['8','330'],ex:'470 + 860 = 1 330 g = 1 kg 330 g. 3 + 4 + 1 = 8 kg. Jawapan: 8 kg 330 g.'},
+{m:3,s:'6.2',k:'6.2.2',t:'pilih',q:'Ibu membeli bahan-bahan di dalam jadual untuk membuat kek. Berapakah jumlah jisim bahan itu?',v:KLV.jadual([['Bahan','Jisim'],['Gula','1 kg 500 g'],['Tepung','2 kg 750 g'],['Mentega','250 g']]),o:['4 kg 500 g','3 kg 500 g','4 kg 50 g','5 kg 500 g'],a:0,ex:'500 + 750 + 250 = 1 500 g = 1 kg 500 g. 1 + 2 + 1 = 4 kg. Jumlah: 4 kg 500 g.'},
+{m:3,s:'6.2',k:'6.2.3',t:'isi',q:'Tolak. (Pinjam 1 kg = 1 000 g jika perlu.)',text:'9 kg 50 g − 4 kg 680 g = {0} kg {1} g',a:['4','370'],ex:'50 g tidak cukup. Pinjam 1 kg: 8 kg 1 050 g. 1 050 − 680 = 370 g; 8 − 4 = 4 kg. Jawapan: 4 kg 370 g.'},
+{m:3,s:'6.2',k:'6.2.3',t:'garis',q:'Gariskan jawapan yang betul.',text:'9 kg 400 g − 2 kg 150 g − 3 kg 600 g = {*3 kg 650 g|4 kg 650 g|3 kg 350 g}',ex:'9 kg 400 g − 2 kg 150 g = 7 kg 250 g. Pinjam 1 kg: 6 kg 1 250 g − 3 kg 600 g = 3 kg 650 g.'},
+{m:3,s:'6.2',k:'6.2.4',t:'pilih',q:'8 × 375 g = ?',o:['3 kg','2 kg 400 g','3 kg 750 g','30 kg'],a:0,ex:'8 × 375 = 3 000 g = 3 kg.'},
+{m:3,s:'6.2',k:'6.2.5',t:'isi',q:'Penimbang menunjukkan jisim beras. Beras itu dibahagikan sama banyak ke dalam <b>4</b> bungkus. Berapakah jisim setiap bungkus?',v:KLV.dail(4.4,5,{unit:'kg',langkah:1}),text:'{0} kg {1} g',a:['1','100'],ex:'Beras = 4 kg 400 g = 4 400 g. 4 400 ÷ 4 = 1 100 g = 1 kg 100 g.'},
+/* ---------- 6.3 ---------- */
+{m:3,s:'6.3',k:'6.3.1',t:'padan',q:'Padankan isi padu yang sama. (1 ℓ = 1 000 mℓ)',p:[['1 ℓ','1 000 mℓ'],['2 ℓ 5 mℓ','2 005 mℓ'],['2 ℓ 50 mℓ','2 050 mℓ'],['2 ℓ 500 mℓ','2 500 mℓ']],x:['250 mℓ'],ex:'1 ℓ = 1 000 mℓ. 2 ℓ = 2 000 mℓ: 2 000 + 5 = 2 005; 2 000 + 50 = 2 050; 2 000 + 500 = 2 500 mℓ.'},
+{m:3,s:'6.3',k:'6.3.2',t:'isi',q:'Tambah tiga isi padu cecair.',text:'1 ℓ 250 mℓ + 600 mℓ + 2 ℓ 375 mℓ = {0} ℓ {1} mℓ',a:['4','225'],ex:'250 + 600 + 375 = 1 225 mℓ = 1 ℓ 225 mℓ. 1 + 2 + 1 = 4 ℓ. Jawapan: 4 ℓ 225 mℓ.'},
+{m:3,s:'6.3',k:'6.3.3',t:'pilih',q:'Silinder penyukat berisi air. Ali menuang keluar <b>380 mℓ</b> air. Berapakah isi padu air yang tinggal?',v:KLV.silinder(950,1000,{unit:'mℓ',langkah:50}),o:['570 mℓ','630 mℓ','670 mℓ','1 ℓ 330 mℓ'],a:0,ex:'Air = 950 mℓ (di antara 900 dan 1 000). 950 − 380 = 570 mℓ.'},
+{m:3,s:'6.3',k:'6.3.4',t:'garis',q:'Gariskan jawapan yang betul.',text:'7 × 1 ℓ 300 mℓ = {7 ℓ 300 mℓ|8 ℓ 100 mℓ|*9 ℓ 100 mℓ}',ex:'7 × 1 300 = 9 100 mℓ = 9 ℓ 100 mℓ. (7 × 1 ℓ = 7 ℓ; 7 × 300 mℓ = 2 100 mℓ = 2 ℓ 100 mℓ.)'},
+{m:3,s:'6.3',k:'6.3.5',t:'isi',q:'Bahagikan.',text:'4 ℓ 800 mℓ ÷ 6 = {0} mℓ',a:['800'],ex:'4 ℓ 800 mℓ = 4 800 mℓ. 4 800 ÷ 6 = 800 mℓ.'},
+{m:3,s:'6.3',k:'6.3.4',t:'pilih',q:'Setiap botol berisi <b>750 mℓ</b> air. Berapakah jumlah isi padu air di dalam <b>4</b> botol?',v:BTL(['750 mℓ','750 mℓ','750 mℓ','750 mℓ'],0.75),o:['3 ℓ','2 ℓ 800 mℓ','3 ℓ 750 mℓ','30 ℓ'],a:0,ex:'4 × 750 = 3 000 mℓ = 3 ℓ.'},
+/* ---------- 6.4 ---------- */
+{m:3,s:'6.4',k:'6.4.1',t:'garis',q:'Ayat matematik: <b>2 kg 500 g − 750 g = 1 kg 750 g</b>.<br>Gariskan perkataan yang betul untuk melengkapkan cerita.',text:'Ibu ada 2 kg 500 g tepung. Ibu {*menggunakan|membeli lagi} 750 g tepung untuk membuat kek. {*Baki|Jumlah} tepung ialah 1 kg 750 g.',ex:'Tolak bermaksud tepung berkurang (digunakan). Hasil tolak ialah baki: 2 kg 500 g − 750 g = 1 kg 750 g.'},
+{m:3,s:'6.4',k:'6.4.2',t:'pilih',q:'Setiap tingkap memerlukan <b>2 m 35 cm</b> kain langsir. Berapakah panjang kain yang diperlukan untuk <b>4</b> tingkap?',o:['9 m 40 cm','8 m 40 cm','9 m 20 cm','6 m 35 cm'],a:0,ex:'4 × 2 m 35 cm = 4 × 235 cm = 940 cm = 9 m 40 cm.'},
+{m:3,s:'6.4',k:'6.4.2',t:'isi',q:'Rajah menunjukkan air di dalam silinder P dan Q. Berapakah isi padu air yang perlu ditambah ke dalam Q supaya sama banyak dengan P?',v:PQ(700,450),a:'250',suf:'mℓ',ex:'P = 700 mℓ, Q = 450 mℓ. 700 − 450 = 250 mℓ.'},
+{m:3,s:'6.4',k:'6.4.2',t:'garis',q:'Encik Lim ada <b>5 kg 200 g</b> ikan. Dia membahagikan ikan itu sama banyak kepada <b>4</b> orang jiran. Gariskan jawapan yang betul.',text:'Setiap jiran mendapat {1 kg 50 g|*1 kg 300 g|1 kg 200 g} ikan.',ex:'5 kg 200 g = 5 200 g. 5 200 ÷ 4 = 1 300 g = 1 kg 300 g.'},
+
+/* ===================== MODUL 4 ===================== */
+/* ---------- 6.1 ---------- */
+{m:4,s:'6.1',k:'6.1.1',t:'pilih',q:'6 m 6 cm = ?',o:['606 cm','660 cm','66 cm','6 006 cm'],a:0,ex:'6 m = 600 cm. 600 + 6 = 606 cm.'},
+{m:4,s:'6.1',k:'6.1.1',t:'padan',q:'Padankan panjang yang sama.',p:[['1 205 cm','12 m 5 cm'],['1 250 cm','12 m 50 cm'],['1 025 cm','10 m 25 cm'],['125 cm','1 m 25 cm']],x:['120 m 5 cm'],ex:'Setiap 100 cm = 1 m: 1 205 → 12 m 5 cm; 1 250 → 12 m 50 cm; 1 025 → 10 m 25 cm; 125 → 1 m 25 cm.'},
+{m:4,s:'6.1',k:'6.1.2',t:'isi',q:'Rajah menunjukkan panjang tiga batang kayu. Berapakah jumlah panjangnya?',v:REBEN([['#C98A4B','A: 2 m 35 cm',235],['#C98A4B','B: 90 cm',90],['#C98A4B','C: 4 m 68 cm',468]]),text:'{0} m {1} cm',a:['7','93'],ex:'35 + 90 + 68 = 193 cm = 1 m 93 cm. 2 + 4 + 1 = 7 m. Jumlah: 7 m 93 cm.'},
+{m:4,s:'6.1',k:'6.1.3',t:'pilih',q:'15 m − 6 m 28 cm = ?',o:['8 m 72 cm','9 m 72 cm','9 m 28 cm','8 m 28 cm'],a:0,ex:'Pinjam 1 m: 14 m 100 cm − 6 m 28 cm. 100 − 28 = 72 cm; 14 − 6 = 8 m. Jawapan: 8 m 72 cm.'},
+{m:4,s:'6.1',k:'6.1.4',t:'isi',q:'Pembaris menunjukkan panjang sebatang penyedut minuman. Ravi menyusun <b>6</b> batang yang sama dari hujung ke hujung. Berapakah jumlah panjangnya?',v:KLV.pembaris(14,{maks:15,warna:'#7EC3F2'}),a:'84',suf:'cm',ex:'Penyedut minuman 14 cm. 6 × 14 = 84 cm.'},
+{m:4,s:'6.1',k:'6.1.5',t:'garis',q:'Gariskan jawapan yang betul.',text:'5 m 60 cm ÷ 8 = {*70 cm|7 cm|1 m 70 cm}',ex:'5 m 60 cm = 560 cm. 560 ÷ 8 = 70 cm.'},
+/* ---------- 6.2 ---------- */
+{m:4,s:'6.2',k:'6.2.1',t:'garis',q:'Gariskan <b>semua</b> jisim yang <b>kurang daripada 2 kg</b>.',w:['1 kg 999 g','2 010 g','1 950 g','2 kg 1 g','980 g','2 000 g'],a:[0,2,4],ex:'2 kg = 2 000 g. 1 kg 999 g = 1 999 g, 1 950 g dan 980 g kurang daripada 2 000 g. 2 010 g dan 2 kg 1 g lebih; 2 000 g sama.'},
+{m:4,s:'6.2',k:'6.2.1',t:'isi',q:'Penimbang menunjukkan jisim sebiji nanas. Berapakah jisimnya dalam g?',v:KLV.dail(1.2,5,{unit:'kg',langkah:1}),a:'1 200',suf:'g',ex:'Setiap senggatan kecil = 200 g. 1 kg + 200 g = 1 kg 200 g = 1 200 g.'},
+{m:4,s:'6.2',k:'6.2.2',t:'pilih',q:'4 kg 805 g + 2 kg 395 g = ?',o:['7 kg 200 g','6 kg 200 g','7 kg 100 g','8 kg 200 g'],a:0,ex:'805 + 395 = 1 200 g = 1 kg 200 g. 4 + 2 + 1 = 7 kg. Jawapan: 7 kg 200 g.'},
+{m:4,s:'6.2',k:'6.2.2',t:'garis',q:'Jadual menunjukkan jisim tiga buah beg. Gariskan jawapan yang betul.',v:KLV.jadual([['Beg','Jisim'],['Merah','2 kg 300 g'],['Biru','1 kg 850 g'],['Hijau','3 kg 400 g']]),text:'Jumlah jisim ketiga-tiga beg ialah {6 kg 550 g|*7 kg 550 g|7 kg 450 g}.',ex:'300 + 850 + 400 = 1 550 g = 1 kg 550 g. 2 + 1 + 3 + 1 = 7 kg. Jumlah: 7 kg 550 g.'},
+{m:4,s:'6.2',k:'6.2.3',t:'isi',q:'Tolak. (Pinjam 1 kg = 1 000 g jika perlu.)',text:'7 kg 25 g − 2 kg 640 g = {0} kg {1} g',a:['4','385'],ex:'25 g tidak cukup. Pinjam 1 kg: 6 kg 1 025 g. 1 025 − 640 = 385 g; 6 − 2 = 4 kg. Jawapan: 4 kg 385 g.'},
+{m:4,s:'6.2',k:'6.2.3',t:'pilih',q:'Sebuah bakul berisi <b>8 kg</b> rambutan. Pak Cik Tan menjual <b>2 kg 450 g</b> pada waktu pagi dan <b>3 kg 900 g</b> pada waktu petang. Berapakah jisim rambutan yang tinggal?',o:['1 kg 650 g','2 kg 650 g','1 kg 350 g','6 kg 350 g'],a:0,ex:'8 kg − 2 kg 450 g = 5 kg 550 g. Pinjam 1 kg: 4 kg 1 550 g − 3 kg 900 g = 1 kg 650 g.'},
+{m:4,s:'6.2',k:'6.2.4,6.2.5',t:'padan',q:'Padankan setiap ayat matematik dengan jawapannya.',p:[['9 × 200 g','1 kg 800 g'],['2 × 3 kg 650 g','7 kg 300 g'],['1 kg 500 g ÷ 3','500 g'],['6 kg ÷ 5','1 kg 200 g']],x:['6 kg 300 g'],ex:'9 × 200 = 1 800 g = 1 kg 800 g; 2 × 3 650 = 7 300 g = 7 kg 300 g; 1 500 ÷ 3 = 500 g; 6 000 ÷ 5 = 1 200 g = 1 kg 200 g.'},
+{m:4,s:'6.2',k:'6.2.4',t:'isi',q:'Sebungkus kacang berjisim <b>450 g</b>. Berapakah jisim <b>7</b> bungkus kacang?',v:KLV.gambar('🛍️',7),text:'{0} kg {1} g',a:['3','150'],ex:'7 × 450 = 3 150 g = 3 kg 150 g.'},
+/* ---------- 6.3 ---------- */
+{m:4,s:'6.3',k:'6.3.1,6.3.2',t:'isi',q:'Air di dalam silinder penyukat ini dituang ke dalam sebuah jag yang sudah berisi <b>1 ℓ</b> air. Berapakah isi padu air di dalam jag sekarang?',v:KLV.silinder(325,500,{unit:'mℓ',langkah:25}),text:'{0} ℓ {1} mℓ = {2} mℓ',a:['1','325','1 325'],ex:'Silinder: 325 mℓ (di antara 300 dan 350). 1 ℓ + 325 mℓ = 1 ℓ 325 mℓ = 1 000 + 325 = 1 325 mℓ.'},
+{m:4,s:'6.3',k:'6.3.1',t:'garis',q:'Gariskan jawapan yang betul.',text:'9 ℓ 9 mℓ = {*9 009 mℓ|9 090 mℓ|99 mℓ}.<br>3 400 mℓ = {3 ℓ 40 mℓ|*3 ℓ 400 mℓ|34 ℓ}.',ex:'9 ℓ 9 mℓ = 9 000 + 9 = 9 009 mℓ. 3 400 mℓ = 3 000 mℓ + 400 mℓ = 3 ℓ 400 mℓ.'},
+{m:4,s:'6.3',k:'6.3.2',t:'pilih',q:'650 mℓ + 1 ℓ 900 mℓ + 2 ℓ 545 mℓ = ?',o:['5 ℓ 95 mℓ','4 ℓ 95 mℓ','5 ℓ 950 mℓ','6 ℓ 95 mℓ'],a:0,ex:'650 + 900 + 545 = 2 095 mℓ = 2 ℓ 95 mℓ. 1 + 2 + 2 = 5 ℓ. Jawapan: 5 ℓ 95 mℓ.'},
+{m:4,s:'6.3',k:'6.3.3',t:'isi',q:'Tolak. (Pinjam 1 ℓ = 1 000 mℓ jika perlu.)',text:'5 ℓ 30 mℓ − 1 ℓ 485 mℓ = {0} ℓ {1} mℓ',a:['3','545'],ex:'30 mℓ tidak cukup. Pinjam 1 ℓ: 4 ℓ 1 030 mℓ. 1 030 − 485 = 545 mℓ; 4 − 1 = 3 ℓ. Jawapan: 3 ℓ 545 mℓ.'},
+{m:4,s:'6.3',k:'6.3.4,6.3.5',t:'padan',q:'Padankan setiap ayat matematik dengan jawapannya.',p:[['8 × 125 mℓ','1 ℓ'],['3 × 2 ℓ 400 mℓ','7 ℓ 200 mℓ'],['3 ℓ 500 mℓ ÷ 7','500 mℓ'],['720 mℓ ÷ 9','80 mℓ']],x:['6 ℓ 200 mℓ'],ex:'8 × 125 = 1 000 mℓ = 1 ℓ; 3 × 2 400 = 7 200 mℓ = 7 ℓ 200 mℓ; 3 500 ÷ 7 = 500 mℓ; 720 ÷ 9 = 80 mℓ.'},
+{m:4,s:'6.3',k:'6.3.5',t:'pilih',q:'<b>1 ℓ 600 mℓ</b> susu dituang sama banyak ke dalam <b>4</b> botol. Berapakah isi padu susu di dalam setiap botol?',v:BTL(['?','?','?','?'],0.5),o:['400 mℓ','150 mℓ','1 ℓ 400 mℓ','4 ℓ'],a:0,ex:'1 ℓ 600 mℓ = 1 600 mℓ. 1 600 ÷ 4 = 400 mℓ.'},
+/* ---------- 6.4 ---------- */
+{m:4,s:'6.4',k:'6.4.1',t:'pilih',q:'Kak Ani ada <b>5 m</b> reben. Dia menggunakan <b>1 m 20 cm</b> untuk membalut hadiah dan <b>2 m 45 cm</b> untuk menghias kelas. Ayat matematik manakah sesuai untuk mencari baki reben?',o:['5 m − 1 m 20 cm − 2 m 45 cm','5 m + 1 m 20 cm + 2 m 45 cm','2 m 45 cm − 1 m 20 cm','5 m − 2 m 45 cm'],a:0,ex:'Reben digunakan dua kali, jadi tolak kedua-duanya daripada 5 m: 5 m − 1 m 20 cm − 2 m 45 cm (= 1 m 35 cm).'},
+{m:4,s:'6.4',k:'6.4.2',t:'isi',q:'Sebungkus tepung berjisim <b>4 kg 250 g</b>. Sebungkus gula berjisim <b>2 kg 780 g</b>. Berapakah beza jisim kedua-dua bungkusan itu?',text:'{0} kg {1} g',a:['1','470'],ex:'Pinjam 1 kg: 3 kg 1 250 g − 2 kg 780 g. 1 250 − 780 = 470 g; 3 − 2 = 1 kg. Beza: 1 kg 470 g.'},
+{m:4,s:'6.4',k:'6.4.2',t:'garis',q:'Penimbang menunjukkan jisim sebiji labu. Gariskan jawapan yang betul.',v:KLV.dail(2.4,5,{unit:'kg',langkah:1}),text:'Jisim 3 biji labu yang sama ialah {6 kg 200 g|*7 kg 200 g|7 kg 400 g}.',ex:'Labu = 2 kg 400 g. 3 × 2 kg 400 g = 6 kg 1 200 g = 7 kg 200 g.'},
+{m:4,s:'6.4',k:'6.4.2',t:'isi',q:'Sebuah baldi berisi <b>9 ℓ</b> air. Adik menuang semua air itu sama banyak ke dalam <b>6</b> botol. Berapakah isi padu air di dalam setiap botol?',v:BTL(['?','?','?','?','?','?'],0.8),text:'{0} ℓ {1} mℓ',a:['1','500'],ex:'9 ℓ = 9 000 mℓ. 9 000 ÷ 6 = 1 500 mℓ = 1 ℓ 500 mℓ.'},
+
+/* ===================== MODUL 5 ===================== */
+/* ---------- 6.1 ---------- */
+{m:5,s:'6.1',k:'6.1.1',t:'padan',q:'Padankan panjang yang sama.',p:[['3 m 3 cm','303 cm'],['3 m 30 cm','330 cm'],['30 m 3 cm','3 003 cm'],['30 m 30 cm','3 030 cm']],x:['33 cm'],ex:'3 m = 300 cm: 300 + 3 = 303; 300 + 30 = 330. 30 m = 3 000 cm: 3 000 + 3 = 3 003; 3 000 + 30 = 3 030.'},
+{m:5,s:'6.1',k:'6.1.1',t:'isi',q:'Tinggi Mei Ling ialah <b>128 cm</b>. Tulis tinggi itu dalam m dan cm.',text:'128 cm = {0} m {1} cm',a:['1','28'],ex:'128 = 100 + 28. 100 cm = 1 m, jadi 128 cm = 1 m 28 cm.'},
+{m:5,s:'6.1',k:'6.1.2',t:'garis',q:'Gariskan jawapan yang betul.',text:'6 m 75 cm + 2 m 46 cm = {*9 m 21 cm|8 m 21 cm|9 m 11 cm}',ex:'75 + 46 = 121 cm = 1 m 21 cm. 6 + 2 + 1 = 9 m. Jawapan: 9 m 21 cm.'},
+{m:5,s:'6.1',k:'6.1.3',t:'pilih',q:'Segulung reben panjangnya <b>10 m</b>. Cikgu Lee memotong <b>2 m 60 cm</b> dan <b>3 m 85 cm</b> daripadanya. Berapakah panjang reben yang tinggal?',o:['3 m 55 cm','4 m 45 cm','6 m 45 cm','3 m 45 cm'],a:0,ex:'10 m − 2 m 60 cm = 7 m 40 cm. Pinjam 1 m: 6 m 140 cm − 3 m 85 cm = 3 m 55 cm.'},
+{m:5,s:'6.1',k:'6.1.4',t:'isi',q:'Pembaris menunjukkan lebar sebuah buku. <b>9</b> buah buku yang sama disusun bersebelahan. Berapakah jumlah lebarnya?',v:KLV.pembaris(12,{maks:14,objek:'📗'}),text:'9 × 12 cm = {0} cm = {1} m {2} cm',a:['108','1','8'],ex:'9 × 12 = 108 cm = 100 cm + 8 cm = 1 m 8 cm.'},
+{m:5,s:'6.1',k:'6.1.5',t:'pilih',q:'4 m 80 cm ÷ 6 = ?',o:['80 cm','8 cm','70 cm','1 m 30 cm'],a:0,ex:'4 m 80 cm = 480 cm. 480 ÷ 6 = 80 cm.'},
+/* ---------- 6.2 ---------- */
+{m:5,s:'6.2',k:'6.2.1',t:'pilih',q:'Penimbang menunjukkan jisim seekor ayam. Berapakah jisimnya dalam g?',v:KLV.dail(2.2,5,{unit:'kg',langkah:1}),o:['2 200 g','2 020 g','2 100 g','220 g'],a:0,ex:'Setiap senggatan kecil = 200 g. Jarum melepasi 2 kg sebanyak 1 senggatan: 2 kg 200 g = 2 000 + 200 = 2 200 g.'},
+{m:5,s:'6.2',k:'6.2.1',t:'isi',q:'Tukar unit jisim. (1 kg = 1 000 g)',text:'6 kg 5 g = {0} g<br>4 090 g = {1} kg {2} g',a:['6 005','4','90'],ex:'6 kg 5 g = 6 000 + 5 = 6 005 g. 4 090 = 4 000 + 90, jadi 4 kg 90 g.'},
+{m:5,s:'6.2',k:'6.2.2',t:'isi',q:'Tambahkan dan kumpul semula.',text:'3 kg 590 g + 5 kg 640 g = {0} kg {1} g',a:['9','230'],ex:'590 + 640 = 1 230 g = 1 kg 230 g. 3 + 5 + 1 = 9 kg. Jawapan: 9 kg 230 g.'},
+{m:5,s:'6.2',k:'6.2.2',t:'pilih',q:'Rajah menunjukkan jisim tiga biji buah. Berapakah jumlah jisimnya?',v:LBL([['🍉','2 kg 400 g'],['🍍','1 kg 350 g'],['🥥','950 g']]),o:['4 kg 700 g','3 kg 700 g','4 kg 600 g','5 kg 700 g'],a:0,ex:'400 + 350 + 950 = 1 700 g = 1 kg 700 g. 2 + 1 + 1 = 4 kg. Jumlah: 4 kg 700 g.'},
+{m:5,s:'6.2',k:'6.2.3',t:'garis',q:'Gariskan jawapan yang betul.',text:'6 kg 200 g − 3 kg 475 g = {*2|3} kg {275|*725|825} g',ex:'200 g tidak cukup. Pinjam 1 kg: 5 kg 1 200 g. 1 200 − 475 = 725 g; 5 − 3 = 2 kg. Jawapan: 2 kg 725 g.'},
+{m:5,s:'6.2',k:'6.2.3',t:'isi',q:'Tolak dua nilai jisim daripada satu nilai jisim.',text:'5 kg 500 g − 1 kg 800 g − 950 g = {0} kg {1} g',a:['2','750'],ex:'5 kg 500 g − 1 kg 800 g = 3 kg 700 g. Pinjam 1 kg: 2 kg 1 700 g − 950 g = 2 kg 750 g.'},
+{m:5,s:'6.2',k:'6.2.4',t:'pilih',q:'9 × 1 kg 100 g = ?',o:['9 kg 900 g','9 kg 100 g','10 kg 900 g','9 kg 90 g'],a:0,ex:'9 × 1 100 = 9 900 g = 9 kg 900 g. (9 × 1 kg = 9 kg; 9 × 100 g = 900 g.)'},
+{m:5,s:'6.2',k:'6.2.5',t:'padan',q:'Padankan setiap ayat matematik dengan jawapannya.',p:[['960 g ÷ 3','320 g'],['2 kg 800 g ÷ 7','400 g'],['4 kg 500 g ÷ 9','500 g'],['8 kg 400 g ÷ 6','1 kg 400 g']],x:['1 kg 40 g'],ex:'960 ÷ 3 = 320 g; 2 800 ÷ 7 = 400 g; 4 500 ÷ 9 = 500 g; 8 400 ÷ 6 = 1 400 g = 1 kg 400 g.'},
+/* ---------- 6.3 ---------- */
+{m:5,s:'6.3',k:'6.3.1',t:'garis',q:'Gariskan <b>semua</b> isi padu yang sama dengan <b>2 ℓ 20 mℓ</b>.',w:['2 020 mℓ','2 200 mℓ','220 mℓ','2 000 mℓ + 20 mℓ','2 002 mℓ'],a:[0,3],ex:'2 ℓ 20 mℓ = 2 000 mℓ + 20 mℓ = 2 020 mℓ. 2 200 mℓ = 2 ℓ 200 mℓ (bukan 2 ℓ 20 mℓ).'},
+{m:5,s:'6.3',k:'6.3.2',t:'isi',q:'Rajah menunjukkan isi padu air di dalam tiga botol. Berapakah jumlah isi padu air itu?',v:BTL(['1 ℓ 500 mℓ','750 mℓ','1 ℓ 250 mℓ'],[0.9,0.5,0.8]),text:'{0} ℓ {1} mℓ',a:['3','500'],ex:'500 + 750 + 250 = 1 500 mℓ = 1 ℓ 500 mℓ. 1 + 1 + 1 = 3 ℓ. Jumlah: 3 ℓ 500 mℓ.'},
+{m:5,s:'6.3',k:'6.3.3',t:'pilih',q:'8 ℓ 150 mℓ − 2 ℓ 870 mℓ = ?',o:['5 ℓ 280 mℓ','6 ℓ 280 mℓ','6 ℓ 720 mℓ','5 ℓ 720 mℓ'],a:0,ex:'150 mℓ tidak cukup. Pinjam 1 ℓ: 7 ℓ 1 150 mℓ. 1 150 − 870 = 280 mℓ; 7 − 2 = 5 ℓ. Jawapan: 5 ℓ 280 mℓ.'},
+{m:5,s:'6.3',k:'6.3.4',t:'isi',q:'Silinder penyukat berisi minyak masak. Berapakah isi padu minyak di dalam <b>8</b> silinder yang sama?',v:KLV.silinder(250,500,{unit:'mℓ',langkah:50}),text:'8 × 250 mℓ = {0} mℓ = {1} ℓ',a:['2 000','2'],ex:'Minyak = 250 mℓ (di antara 200 dan 300). 8 × 250 = 2 000 mℓ = 2 ℓ.'},
+{m:5,s:'6.3',k:'6.3.5',t:'padan',q:'Padankan setiap ayat matematik dengan jawapannya.',p:[['600 mℓ ÷ 3','200 mℓ'],['1 ℓ 200 mℓ ÷ 3','400 mℓ'],['3 ℓ ÷ 5','600 mℓ'],['4 ℓ 900 mℓ ÷ 7','700 mℓ']],x:['1 ℓ 400 mℓ'],ex:'600 ÷ 3 = 200 mℓ; 1 200 ÷ 3 = 400 mℓ; 3 000 ÷ 5 = 600 mℓ; 4 900 ÷ 7 = 700 mℓ.'},
+{m:5,s:'6.3',k:'6.3.3',t:'pilih',q:'Sebotol besar sirap berisi <b>3 ℓ</b>. Mak Cik Lela menggunakan <b>1 ℓ 250 mℓ</b> untuk majlis pagi dan <b>900 mℓ</b> untuk majlis petang. Berapakah baki sirap?',o:['850 mℓ','1 ℓ 850 mℓ','2 ℓ 150 mℓ','750 mℓ'],a:0,ex:'3 ℓ − 1 ℓ 250 mℓ = 1 ℓ 750 mℓ. 1 ℓ 750 mℓ − 900 mℓ = 1 750 − 900 = 850 mℓ.'},
+/* ---------- 6.4 ---------- */
+{m:5,s:'6.4',k:'6.4.1',t:'garis',q:'Ayat matematik: <b>6 × 250 g = 1 kg 500 g</b>.<br>Gariskan jawapan yang betul untuk melengkapkan cerita.',text:'Sebuku sabun berjisim 250 g. Ibu membeli {5|*6|7} buku sabun yang sama. {*Jumlah|Beza} jisim sabun itu ialah 1 kg 500 g.',ex:'6 × 250 g: 6 buku sabun, setiap satu 250 g. Hasil darab ialah jumlah jisim: 6 × 250 = 1 500 g = 1 kg 500 g.'},
+{m:5,s:'6.4',k:'6.4.2',t:'pilih',q:'Penimbang A menunjukkan jisim sekarung bawang. Penimbang B menunjukkan jisim sebungkus kentang. Berapakah beza jisimnya?',v:DUA(3.6,1.8),o:['1 kg 800 g','2 kg 200 g','5 kg 400 g','1 kg 200 g'],a:0,ex:'A = 3 kg 600 g, B = 1 kg 800 g. Pinjam 1 kg: 2 kg 1 600 g − 1 kg 800 g = 1 kg 800 g.'},
+{m:5,s:'6.4',k:'6.4.2',t:'isi',q:'Cikgu Rina memotong pita sepanjang <b>7 m 50 cm</b> kepada <b>5</b> bahagian yang sama panjang. Berapakah panjang setiap bahagian?',text:'{0} m {1} cm',a:['1','50'],ex:'7 m 50 cm = 750 cm. 750 ÷ 5 = 150 cm = 1 m 50 cm.'},
+{m:5,s:'6.4',k:'6.4.2',t:'isi',q:'Jadual menunjukkan isi padu air yang diminum oleh Ravi dalam tiga hari. Berapakah jumlah isi padu air yang diminumnya?',v:KLV.jadual([['Hari','Isi padu air'],['Isnin','1 ℓ 200 mℓ'],['Selasa','1 ℓ 450 mℓ'],['Rabu','950 mℓ']]),text:'{0} ℓ {1} mℓ',a:['3','600'],ex:'200 + 450 + 950 = 1 600 mℓ = 1 ℓ 600 mℓ. 1 + 1 + 1 = 3 ℓ. Jumlah: 3 ℓ 600 mℓ.'}
+);
+return K;})();

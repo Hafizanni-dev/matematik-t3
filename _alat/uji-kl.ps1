@@ -4,14 +4,15 @@ param(
   [string]$Soalan = '',    # cth. '1,4,7' (nombor soalan, mula 1) untuk tangkap skrin soalan tertentu sahaja
   [switch]$Jawab,          # tangkap juga skrin selepas menjawab dengan betul (maklum balas)
   [int]$Port = 9700,       # port DevTools (unik bagi setiap pengguna serentak)
-  [int]$Width = 412        # lebar skrin telefon
+  [int]$Width = 412,       # lebar skrin telefon
+  [int]$Modul = 1          # modul Kuizlah (1–5)
 )
 # Ujian Kuizlah tanpa kepala: sahkan data, jawab setiap soalan dengan kunci (mesti BETUL) dan dengan jawapan salah
 # (mesti SALAH), laporkan ralat konsol, dan (jika -Out) tangkap skrin setiap soalan pada lebar telefon.
 # Contoh: powershell -ExecutionPolicy Bypass -File _alat\uji-kl.ps1 -Unit 3 -Out C:\tmp\u3 -Port 9703
 . "$PSScriptRoot\cdp.ps1"
 $root = Split-Path $PSScriptRoot -Parent
-$url = (ConvertTo-FileUrl (Join-Path $root 'langsung.html')) + "?pratonton=$Unit"
+$url = (ConvertTo-FileUrl (Join-Path $root 'langsung.html')) + "?pratonton=$Unit&modul=$Modul"
 Start-Cdp $Port $Width 900
 try {
   [void](Send-Cdp 'Runtime.enable'); [void](Send-Cdp 'Log.enable')

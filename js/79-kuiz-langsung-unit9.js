@@ -1,5 +1,8 @@
 /* ================= KUIZLAH · UNIT 9: DATA =================
    Soalan BAHARU (bukan salinan latihan drag & drop) berdasarkan gaya Modul Masteri PBD Unit 9 (PDF 83–89, jawapan J7–J8).
+   5 MODUL × 21 SOALAN = 105. Setiap modul: 9.1 = 5, 9.2 = 5, 9.3 = 5, 9.4 = 6; pilih 7, isi 5, padan 4, garis 5.
+   Modul 1 (tanpa m). Modul 2–5 (m:2…5, setiap soalan berkod SP k). Carta pai sentiasa memaparkan nilai (tiada
+   bacaan sudut/pecahan); paling banyak satu nilai "?" yang dicari daripada jumlah yang diberi. Tiada min/mod/median.
    Gundal: 卌 = 5, | = 1.
    Format: lihat js/65-enjin-kuiz-langsung.js dan _alat/BRIEF-KUIZ-LANGSUNG.md */
 (function(){
@@ -10,6 +13,44 @@ const PARKIR=KLV.pai([['Kereta 15',15],['Van 5',5],['Lori 3',3],['Motosikal 7',7
 const TIN_D=[['Melur',6],['Kenanga',4],['Mawar',8],['Dahlia',3]];
 const TIN=KLV.piktograf(TIN_D,{simbol:'🥫',wakil:1,benda:'tin',tajuk:'Tin kitar semula mengikut kelas'});
 const BUKU=KLV.piktograf([['Siti',4],['Kumar',6],['Mei Ling',5],['Jason',3]],{simbol:'📘',wakil:2,benda:'buah buku',tajuk:'Buku yang dibaca dalam Program NILAM'});
+
+/* ---------- pembantu Modul 2–5 ---------- */
+const gd=n=>(Array(Math.floor(n/5)).fill(G).join(' ')+' '+'|'.repeat(n%5)).trim();   /* gundal bagi n */
+const tk=n=>'✓'.repeat(n);                                                         /* cara tanda bagi n */
+const pai=(d,tajuk,sorok)=>KLV.pai(d.map(([l,v,c])=>[l+' '+(l===sorok?'?':v),v,c]),{tajuk,labelDalam:false}); /* nilai sentiasa dipapar */
+const emo=s=>'<div class="klv-emoji">'+s+'</div>';
+/* Modul 2 */
+const SUKAN2=KLV.jadual([['Sukan kegemaran','Gundal'],['Badminton',gd(12)],['Bola sepak',gd(9)],['Sepak takraw',gd(6)],['Bola jaring',gd(4)]]);
+const AKTIV2=pai([['Berbasikal',12],['Berenang',8],['Membaca',6],['Melukis',4]],'Aktiviti hujung minggu 30 orang murid');
+const TINM2=pai([['Oren',10,'#F28C28'],['Anggur',7,'#8C5BE8'],['Soya',5],['Laici',3]],'Tin minuman yang dijual di kantin');
+const DERMA2_D=[['Bestari',5],['Cerdik',7],['Dinamik',4],['Gemilang',6]];
+const DERMA2=KLV.piktograf(DERMA2_D,{simbol:'📗',wakil:1,benda:'buah buku',tajuk:'Buku cerita yang didermakan mengikut kelas'});
+const BINTANG2=KLV.palang([['Isnin',8],['Selasa',4],['Rabu',10],['Khamis',6]],{langkah:2,paksi:'Pelekat bintang'});
+const BOTOL2=KLV.piktograf([['Farid',3],['Lim',5],['Devi',4],['Amira',6]],{simbol:'🧴',wakil:5,benda:'biji botol',tajuk:'Botol plastik yang dikumpul untuk kitar semula'});
+const NORA2=KLV.palang([['Jan',15],['Feb',10],['Mac',20],['Apr',5]],{langkah:5,paksi:'Simpanan (RM)',tajuk:'Simpanan Nora'});
+/* Modul 3 */
+const KERETA3=KLV.jadual([['Warna kereta','Gundal'],['Putih',gd(13)],['Hitam',gd(10)],['Merah',gd(7)],['Biru',gd(5)]]);
+const BUAH3=pai([['Durian',14],['Rambutan',20],['Mangga',10],['Nanas',6]],'Buah-buahan di gerai Pak Ali');
+const PERPUS3_D=[['Isnin',8],['Selasa',6],['Rabu',3],['Khamis',7]];
+const PERPUS3=KLV.palang(PERPUS3_D,{langkah:1,paksi:'Bilangan murid',tajuk:'Murid yang ke perpustakaan'});
+const KELAB3=pai([['Catur',8],['Robotik',12],['Seni',5],['Muzik',10]],'Ahli kelab Tahun 3');
+const GULI3=KLV.piktograf([['Hana',2],['Bala',4],['Chong',3]],{simbol:'🔵',wakil:5,benda:'biji guli',tajuk:'Guli kepunyaan tiga orang murid'});
+const NASI3=KLV.palang([['Isnin',30],['Selasa',20],['Rabu',40],['Khamis',50]],{langkah:10,paksi:'Bungkus',tajuk:'Nasi lemak yang dijual Mak Som'});
+const MANGGA3=KLV.piktograf([['Jumaat',3],['Sabtu',6],['Ahad',5]],{simbol:'🥭',wakil:10,benda:'biji mangga',tajuk:'Mangga yang dijual Pak Mat'});
+/* Modul 4 */
+const AIS4=KLV.jadual([['Perisa aiskrim','Gundal'],['Coklat',gd(11)],['Vanila',gd(8)],['Strawberi',gd(14)],['Mangga',gd(6)]]);
+const SEKOLAH4=pai([['Bas',11],['Kereta',9],['Berjalan kaki',7],['Basikal',5]],'Cara 32 orang murid ke sekolah');
+const POKOK4=pai([['Angsana',16],['Mangga',12],['Ketapang',8],['Kelapa',4]],'Pokok di taman permainan');
+const BELON4=KLV.piktograf([['Isnin',3],['Selasa',5],['Rabu',2],['Khamis',4]],{simbol:'🎈',wakil:2,benda:'biji belon',tajuk:'Belon yang dijual di pasar malam'});
+const TELUR4=KLV.piktograf([['Pak Abu',4],['Pak Chan',7],['Pak Raju',5],['Pak Wan',2]],{simbol:'🥚',wakil:10,benda:'biji telur',tajuk:'Telur yang dikutip di ladang ayam'});
+const LATIHAN4=KLV.palang([['Isnin',12],['Selasa',8],['Rabu',16]],{langkah:4,paksi:'Buku latihan',tajuk:'Buku latihan dijual koperasi'});
+/* Modul 5 */
+const TRAD5=KLV.jadual([['Permainan','Cara tanda'],['Congkak',tk(8)],['Gasing',tk(11)],['Wau',tk(6)],['Batu seremban',tk(9)]]);
+const PINJAM5=pai([['Cerita',18],['Sains',7],['Komik',15],['Sejarah',10]],'Buku yang dipinjam dari perpustakaan');
+const LADANG5=pai([['Lembu',9],['Kambing',14],['Ayam',20],['Itik',7]],'Haiwan di ladang Pak Hassan');
+const BENDERA5=KLV.piktograf([['Amanah',7],['Bijak',4],['Cekal',8],['Jujur',5]],{simbol:'🚩',wakil:1,benda:'helai bendera',tajuk:'Bendera yang dipasang mengikut kelas'});
+const DERMA5=KLV.palang([['3A',40],['3B',20],['3C',30],['3D',50]],{langkah:10,paksi:'Kutipan (RM)',tajuk:'Kutipan derma mengikut kelas'});
+const POKOK5=KLV.piktograf([['Jalan Melur',4],['Jalan Mawar',6],['Jalan Orkid',3]],{simbol:'🌳',wakil:5,benda:'batang pokok',tajuk:'Pokok yang ditanam di taman perumahan'});
 
 window.__KL=window.__KL||{};window.__KL[9]={
 SUBS:[['9.1','9.1 Kumpul & susun data'],['9.2','9.2 Carta pai'],['9.3','9.3 Piktograf, palang & pai'],['9.4','9.4 Penyelesaian masalah']],
@@ -38,6 +79,114 @@ Q:[
 {s:'9.4',t:'pilih',q:'Lihat piktograf buku NILAM. Berapakah jumlah buku yang dibaca oleh empat murid itu?',v:BUKU,o:['36','18','32','40'],a:0,ex:'Jumlah simbol = 4 + 6 + 5 + 3 = 18. 18 × 2 = 36 buah buku.'},
 {s:'9.4',t:'isi',q:'Carta palang menunjukkan kuih yang dijual oleh Mak Cik Ros. Sasarannya ialah 40 biji dalam 4 hari. Berapakah biji lagi yang perlu dijual untuk mencapai sasaran?',v:KLV.palang([['Isnin',8],['Selasa',12],['Rabu',6],['Khamis',10]],{langkah:2,paksi:'Bilangan kuih'}),a:'4',suf:'biji',ex:'8 + 12 + 6 + 10 = 36 biji. 40 − 36 = 4 biji lagi.'},
 {s:'9.4',t:'garis',q:'Carta palang menunjukkan masa larian Ahmad, Ben dan Chong (P, Q, R). Masa Ben paling singkat. Masa Ahmad lebih lama daripada Chong.',v:KLV.palang([['P',7],['Q',4],['R',9]],{langkah:1,paksi:'Masa (minit)'}),text:'Palang P ialah {Ahmad|Ben|*Chong}. Pemenang larian ialah {Ahmad|*Ben|Chong}.',ex:'Ben paling singkat = Q (4 minit). Ahmad lebih lama daripada Chong, jadi Ahmad = R (9) dan Chong = P (7). Masa paling singkat menang: Ben.'},
-{s:'9.4',t:'isi',q:'Carta pai menunjukkan 20 biji kuih yang dijual oleh Aiman. Harga sebiji kuih ialah 50 sen. Berapakah wang yang diperoleh daripada jualan <b>donat</b>?',v:KLV.pai([['Karipap 8',8],['Donat 7',7],['Kuih lapis 5',5]],{labelDalam:false}),a:'3.50',pre:'RM',ex:'Donat 7 biji. 7 × 50 sen = 350 sen = RM3.50.'}
+{s:'9.4',t:'isi',q:'Carta pai menunjukkan 20 biji kuih yang dijual oleh Aiman. Harga sebiji kuih ialah 50 sen. Berapakah wang yang diperoleh daripada jualan <b>donat</b>?',v:KLV.pai([['Karipap 8',8],['Donat 7',7],['Kuih lapis 5',5]],{labelDalam:false}),a:'3.50',pre:'RM',ex:'Donat 7 biji. 7 × 50 sen = 350 sen = RM3.50.'},
+
+/* ======================= MODUL 2 ======================= */
+/* ---------- 9.1 ---------- */
+{m:2,s:'9.1',k:'9.1.1',t:'isi',q:'Jadual gundal menunjukkan sukan kegemaran murid Tahun 3 Dahlia. Ingat: '+G+' = 5.',v:SUKAN2,text:'Badminton: {0} orang<br>Sepak takraw: {1} orang',a:['12','6'],ex:'Badminton: 5 + 5 + 2 = 12. Sepak takraw: 5 + 1 = 6.'},
+{m:2,s:'9.1',k:'9.1.1',t:'padan',q:'Padankan gundal dengan bilangannya.',p:[[gd(8),'8'],[gd(14),'14'],[gd(3),'3'],[gd(11),'11']],x:['9'],ex:gd(8)+' = 5 + 3 = 8; '+gd(14)+' = 10 + 4 = 14; '+gd(3)+' = 3; '+gd(11)+' = 10 + 1 = 11.'},
+{m:2,s:'9.1',k:'9.1.1',t:'pilih',q:'Mei Ling mengelaskan buah di dalam bakul. Apakah gundal bagi <b>epal</b> 🍎?',v:emo('🍎🍌🍎🍊🍎🍌<br>🍊🍎🍎🍌🍎🍎'),o:[gd(7),gd(6),gd(8),gd(12)],a:0,ex:'Ada 7 biji epal (3 di baris atas, 4 di baris bawah). 7 = 5 + 2, jadi gundalnya '+gd(7)+'.'},
+{m:2,s:'9.1',k:'9.1.1',t:'garis',q:'Data sarapan kegemaran dicatat dengan cara tanda.<br>Nasi lemak: '+tk(7)+'<br>Roti canai: '+tk(9),text:'Bilangan murid yang suka roti canai ialah {8|*9|10} orang. Nasi lemak kurang {*2|3|7} orang daripada roti canai.',ex:'Roti canai ada 9 tanda. Nasi lemak ada 7 tanda. 9 − 7 = 2.'},
+{m:2,s:'9.1',k:'9.1.1',t:'garis',q:'Kelaskan data. Gariskan <b>semua</b> data yang termasuk dalam kumpulan <b>buah-buahan</b>.',w:['Durian','Kangkung','Rambutan','Bayam','Manggis','Lobak merah'],a:[0,2,4],ex:'Durian, rambutan dan manggis ialah buah-buahan. Kangkung, bayam dan lobak merah ialah sayur-sayuran.'},
+/* ---------- 9.2 ---------- */
+{m:2,s:'9.2',k:'9.2.1',t:'pilih',q:'Lihat carta pai. Aktiviti manakah yang <b>paling digemari</b>?',v:AKTIV2,o:['Berbasikal','Berenang','Membaca','Melukis'],a:0,ex:'Berbasikal 12 orang, bahagian paling besar. Jadi berbasikal paling digemari.'},
+{m:2,s:'9.2',k:'9.2.1',t:'isi',q:'Lihat carta pai aktiviti hujung minggu.',v:AKTIV2,text:'Berenang: {0} orang<br>Jumlah murid: {1} orang',a:['8','30'],ex:'Berenang 8 orang. Jumlah: 12 + 8 + 6 + 4 = 30 orang.'},
+{m:2,s:'9.2',k:'9.2.1',t:'padan',q:'Lihat carta pai. Padankan maklumat dengan jenis minuman.',v:TINM2,p:[['Paling banyak','Oren'],['Paling sedikit','Laici'],['Ada 7 tin','Anggur'],['Ada 5 tin','Soya']],ex:'Oren 10 (paling banyak), laici 3 (paling sedikit), anggur 7, soya 5.'},
+{m:2,s:'9.2',k:'9.2.1',t:'garis',q:'Lihat carta pai aktiviti hujung minggu. Gariskan <b>semua</b> pernyataan yang benar.',v:AKTIV2,w:['Membaca lebih ramai daripada melukis','Berbasikal 4 orang lebih daripada berenang','Berenang dan melukis berjumlah 10 orang','Melukis paling kurang digemari'],a:[0,1,3],ex:'Membaca 6 > melukis 4. 12 − 8 = 4. Berenang + melukis = 8 + 4 = 12, bukan 10. Melukis 4 paling sedikit.'},
+{m:2,s:'9.2',k:'9.2.1',t:'pilih',q:'Lihat carta pai tin minuman. Berapakah beza bilangan tin <b>oren</b> dan tin <b>laici</b>?',v:TINM2,o:['7','13','3','10'],a:0,ex:'Oren 10 tin, laici 3 tin. 10 − 3 = 7 tin.'},
+/* ---------- 9.3 ---------- */
+{m:2,s:'9.3',k:'9.3.1',t:'pilih',q:'Data piktograf ini akan dilukis sebagai carta pai. Kelas manakah mempunyai bahagian yang <b>paling kecil</b>?',v:DERMA2,o:['Dinamik','Bestari','Cerdik','Gemilang'],a:0,ex:'Dinamik hanya 4 buah buku, paling sedikit. Data paling sedikit ialah bahagian paling kecil dalam carta pai.'},
+{m:2,s:'9.3',k:'9.3.1',t:'isi',q:'Carta palang ini dilukis daripada piktograf buku derma, tetapi palang <b>Gemilang</b> belum dilukis. Palang Gemilang patut berhenti pada nombor berapa?',v:DERMA2+KLV.palang(DERMA2_D.map(([l,v])=>[l,l==='Gemilang'?0:v]),{maks:8,langkah:1,paksi:'Bilangan buku'}),a:'6',ex:'Gemilang ada 6 simbol 📗 dan setiap simbol mewakili 1 buah buku. Jadi palang Gemilang berhenti pada 6.'},
+{m:2,s:'9.3',k:'9.3.1',t:'padan',q:'Data carta palang ini akan dilukis sebagai piktograf. ⭐ mewakili <b>2</b> pelekat. Padankan hari dengan bilangan simbol ⭐.',v:BINTANG2,p:[['Isnin','4 simbol'],['Selasa','2 simbol'],['Rabu','5 simbol'],['Khamis','3 simbol']],x:['8 simbol'],ex:'Bahagi dengan 2: Isnin 8 ÷ 2 = 4, Selasa 4 ÷ 2 = 2, Rabu 10 ÷ 2 = 5, Khamis 6 ÷ 2 = 3.'},
+{m:2,s:'9.3',k:'9.3.1',t:'garis',q:'Data carta palang pelekat bintang dilukis sebagai carta pai dan piktograf (⭐ mewakili 2 pelekat). Gariskan jawapan yang betul.',v:BINTANG2,text:'Dalam carta pai, bahagian paling besar ialah {Isnin|*Rabu|Khamis}. Dalam piktograf, baris Selasa ada {*2|4|8} simbol.',ex:'Rabu 10 pelekat, paling banyak, jadi bahagiannya paling besar. Selasa 4 pelekat: 4 ÷ 2 = 2 simbol.'},
+{m:2,s:'9.3',k:'9.3.1',t:'pilih',q:'Data carta pai ini akan dilukis sebagai carta palang. Palang manakah yang <b>paling pendek</b>, dan pada nombor berapa ia berhenti?',v:pai([['Rusa',6],['Arnab',9],['Itik',3]],'Haiwan di zoo mini'),o:['Itik, 3','Rusa, 6','Itik, 6','Arnab, 9'],a:0,ex:'Itik 3 ekor, paling sedikit. Jadi palang itik paling pendek dan berhenti pada 3.'},
+/* ---------- 9.4 ---------- */
+{m:2,s:'9.4',k:'9.4.1',t:'padan',q:'Lihat piktograf. Padankan murid dengan bilangan botol yang dikumpulnya.',v:BOTOL2,p:[['Farid','15'],['Lim','25'],['Devi','20'],['Amira','30']],x:['35'],ex:'Setiap 🧴 mewakili 5 biji botol. Farid 3 × 5 = 15, Lim 5 × 5 = 25, Devi 4 × 5 = 20, Amira 6 × 5 = 30.'},
+{m:2,s:'9.4',k:'9.4.1',t:'pilih',q:'Lihat piktograf botol. Berapakah botol yang Amira kumpul <b>lebih</b> daripada Farid?',v:BOTOL2,o:['15','3','10','45'],a:0,ex:'Amira 6 × 5 = 30 biji, Farid 3 × 5 = 15 biji. 30 − 15 = 15 biji.'},
+{m:2,s:'9.4',k:'9.4.1',t:'isi',q:'Lihat piktograf botol. Berapakah jumlah botol yang dikumpul oleh empat murid itu?',v:BOTOL2,a:'90',suf:'biji',ex:'Jumlah simbol = 3 + 5 + 4 + 6 = 18. 18 × 5 = 90 biji botol.'},
+{m:2,s:'9.4',k:'9.4.1',t:'pilih',q:'Carta palang menunjukkan simpanan Nora dalam 4 bulan. Nora mahu membeli kasut berharga <b>RM60</b>. Berapakah wang lagi yang dia perlukan?',v:NORA2,o:['RM10','RM50','RM5','RM15'],a:0,ex:'Simpanan: RM15 + RM10 + RM20 + RM5 = RM50. RM60 − RM50 = RM10 lagi.'},
+{m:2,s:'9.4',k:'9.4.1',t:'isi',q:'Carta pai menunjukkan <b>40</b> orang peserta hari sukan mengikut rumah sukan. Bilangan peserta Rumah Kuning tidak ditulis. Berapakah peserta Rumah Kuning?',v:pai([['Merah',12,'#E8563A'],['Biru',10,'#2F7DE1'],['Hijau',8,'#21A179'],['Kuning',10,'#F2B705']],'Peserta hari sukan','Kuning'),a:'10',suf:'orang',ex:'12 + 10 + 8 = 30. 40 − 30 = 10 orang.'},
+{m:2,s:'9.4',k:'9.4.1',t:'garis',q:'Lihat carta palang simpanan Nora. Gariskan jawapan yang betul.',v:NORA2,text:'Nora paling banyak menyimpan pada bulan {Januari|*Mac|April}. Simpanan Januari dan Februari berjumlah {*RM25|RM20|RM5}.',ex:'Mac RM20, palang paling panjang. Januari + Februari = RM15 + RM10 = RM25.'},
+
+/* ======================= MODUL 3 ======================= */
+/* ---------- 9.1 ---------- */
+{m:3,s:'9.1',k:'9.1.1',t:'isi',q:'Jadual gundal menunjukkan warna kereta di tempat letak kereta sebuah pasar raya.',v:KERETA3,text:'Putih: {0} buah<br>Jumlah kereta: {1} buah',a:['13','35'],ex:'Putih: 5 + 5 + 3 = 13. Hitam 10, merah 7, biru 5. Jumlah: 13 + 10 + 7 + 5 = 35.'},
+{m:3,s:'9.1',k:'9.1.1',t:'padan',q:'Data yang sama boleh dicatat dengan cara tanda atau gundal. Padankan.',p:[[tk(6),gd(6)],[tk(9),gd(9)],[tk(3),gd(3)],[tk(12),gd(12)]],x:[gd(8)],ex:'6 = '+gd(6)+'; 9 = '+gd(9)+'; 3 = '+gd(3)+'; 12 = '+gd(12)+'.'},
+{m:3,s:'9.1',k:'9.1.1',t:'pilih',q:'Gundal manakah mewakili <b>18</b>?',o:[gd(18),gd(13),gd(17),gd(19)],a:0,ex:'18 = 5 + 5 + 5 + 3. Jadi tiga '+G+' dan 3 garis: '+gd(18)+'.'},
+{m:3,s:'9.1',k:'9.1.1',t:'garis',q:'Kumar mencatat haiwan yang dilihatnya di zoo. Gariskan <b>semua</b> pernyataan yang betul.',v:emo('🐒🐘🐒🦒🐒🐘<br>🦒🐒🐘🐒🐒🦒'),w:['Monyet ada 6 ekor','Gundal bagi monyet ialah '+gd(6),'Zirafah lebih banyak daripada gajah','Jumlah haiwan ialah 12 ekor'],a:[0,1,3],ex:'Monyet 6 ('+gd(6)+'), gajah 3, zirafah 3. Zirafah sama banyak dengan gajah. Jumlah: 6 + 3 + 3 = 12.'},
+{m:3,s:'9.1',k:'9.1.1',t:'garis',q:'Aiman mahu mengumpul data makanan kegemaran rakan sekelasnya. Gariskan jawapan yang betul.',text:'Langkah pertama ialah {*bertanya kepada setiap rakan|melukis carta pai|mengira jumlah}. Kemudian, dia mencatat data dengan cara {*gundal|tambah|bahagi} dalam jadual.',ex:'Kumpul data dahulu dengan bertanya. Kemudian catat dengan gundal (atau cara tanda) dalam jadual.'},
+/* ---------- 9.2 ---------- */
+{m:3,s:'9.2',k:'9.2.1',t:'pilih',q:'Lihat carta pai. Buah manakah yang <b>paling sedikit</b>?',v:BUAH3,o:['Nanas','Mangga','Durian','Rambutan'],a:0,ex:'Nanas 6 biji, bahagian paling kecil.'},
+{m:3,s:'9.2',k:'9.2.1',t:'pilih',q:'Lihat carta pai buah-buahan. Rambutan lebih berapa biji daripada durian?',v:BUAH3,o:['6','34','4','10'],a:0,ex:'Rambutan 20, durian 14. 20 − 14 = 6 biji.'},
+{m:3,s:'9.2',k:'9.2.1',t:'isi',q:'Lihat carta pai buah-buahan di gerai Pak Ali.',v:BUAH3,text:'Durian dan nanas: {0} biji<br>Jumlah semua buah: {1} biji',a:['20','50'],ex:'Durian + nanas = 14 + 6 = 20. Jumlah: 14 + 20 + 10 + 6 = 50 biji.'},
+{m:3,s:'9.2',k:'9.2.1',t:'padan',q:'Lihat carta pai buah-buahan. Padankan soalan dengan jawapannya.',v:BUAH3,p:[['Durian + mangga','24'],['Beza rambutan dan nanas','14'],['Bilangan mangga','10'],['Jumlah semua buah','50']],x:['26'],ex:'14 + 10 = 24. 20 − 6 = 14. Mangga 10. 14 + 20 + 10 + 6 = 50.'},
+{m:3,s:'9.2',k:'9.2.1',t:'garis',q:'Lihat carta pai buah-buahan. Gariskan <b>semua</b> pernyataan yang benar.',v:BUAH3,w:['Durian lebih banyak daripada rambutan','Rambutan paling banyak','Mangga dan nanas berjumlah 16 biji','Nanas ada 10 biji'],a:[1,2],ex:'Durian 14 < rambutan 20. Rambutan paling banyak. 10 + 6 = 16. Nanas 6 biji, bukan 10.'},
+/* ---------- 9.3 ---------- */
+{m:3,s:'9.3',k:'9.3.1',t:'pilih',q:'Data carta palang ini akan dilukis sebagai carta pai. Hari manakah mempunyai bahagian yang <b>paling besar</b>?',v:PERPUS3,o:['Isnin','Khamis','Selasa','Rabu'],a:0,ex:'Palang Isnin paling panjang (8 orang). Data paling banyak ialah bahagian paling besar dalam carta pai.'},
+{m:3,s:'9.3',k:'9.3.1',t:'isi',q:'Piktograf ini dilukis daripada carta palang perpustakaan, tetapi baris <b>Khamis</b> belum dilukis. Berapakah simbol 📖 yang perlu dilukis?',v:PERPUS3+KLV.piktograf(PERPUS3_D.map(([l,v])=>[l,l==='Khamis'?0:v]),{simbol:'📖',wakil:1,benda:'orang murid'}),a:'7',ex:'Palang Khamis berhenti pada 7. Setiap 📖 mewakili 1 murid, jadi perlu 7 simbol.'},
+{m:3,s:'9.3',k:'9.3.1',t:'padan',q:'Data carta pai ini dilukis sebagai carta palang dan piktograf (1 simbol = 1 orang). Padankan.',v:KELAB3,p:[['Palang paling panjang','Robotik'],['Simbol paling sedikit','Seni'],['Palang berhenti pada 8','Catur'],['Baris dengan 10 simbol','Muzik']],ex:'Robotik 12 (paling banyak), seni 5 (paling sedikit), catur 8, muzik 10.'},
+{m:3,s:'9.3',k:'9.3.1',t:'garis',q:'Lihat carta pai ahli kelab. Gariskan jawapan yang betul.',v:KELAB3,text:'Jika ⭐ mewakili 2 orang, piktograf Robotik ada {*6|12|24} simbol. Dalam carta palang, palang Muzik {*lebih panjang|lebih pendek} daripada palang Catur.',ex:'Robotik 12 orang: 12 ÷ 2 = 6 simbol. Muzik 10 lebih daripada catur 8, jadi palang muzik lebih panjang.'},
+{m:3,s:'9.3',k:'9.3.1',t:'pilih',q:'Data piktograf ini akan dilukis sebagai carta palang. Palang <b>Bala</b> patut berhenti pada nombor berapa?',v:GULI3,o:['20','4','10','15'],a:0,ex:'Bala ada 4 simbol. Setiap 🔵 mewakili 5 biji: 4 × 5 = 20. Palang Bala berhenti pada 20.'},
+/* ---------- 9.4 ---------- */
+{m:3,s:'9.4',k:'9.4.1',t:'padan',q:'Harga sebungkus nasi lemak ialah <b>RM2</b>. Padankan hari dengan wang jualan Mak Som.',v:NASI3,p:[['Isnin','RM60'],['Selasa','RM40'],['Rabu','RM80'],['Khamis','RM100']],x:['RM50'],ex:'Isnin 30 × RM2 = RM60, Selasa 20 × RM2 = RM40, Rabu 40 × RM2 = RM80, Khamis 50 × RM2 = RM100.'},
+{m:3,s:'9.4',k:'9.4.1',t:'pilih',q:'Lihat carta palang nasi lemak. Berapakah jumlah bungkus yang dijual dalam 4 hari itu?',v:NASI3,o:['140','120','150','14'],a:0,ex:'30 + 20 + 40 + 50 = 140 bungkus.'},
+{m:3,s:'9.4',k:'9.4.1',t:'isi',q:'Pak Mat mahu menjual <b>150</b> biji mangga dalam 3 hari. Lihat piktograf. Berapakah biji lagi yang perlu dijual untuk mencapai sasarannya?',v:MANGGA3,a:'10',suf:'biji',ex:'Jumlah simbol 3 + 6 + 5 = 14. 14 × 10 = 140 biji. 150 − 140 = 10 biji lagi.'},
+{m:3,s:'9.4',k:'9.4.1',t:'pilih',q:'Carta pai menunjukkan warna kegemaran <b>36</b> orang murid. Bilangan murid yang memilih biru tidak ditulis. Berapakah murid yang memilih biru?',v:pai([['Merah',10,'#E8563A'],['Kuning',9,'#F2B705'],['Hijau',5,'#21A179'],['Biru',12,'#2F7DE1']],'Warna kegemaran murid','Biru'),o:['12','10','24','14'],a:0,ex:'10 + 9 + 5 = 24. 36 − 24 = 12 orang.'},
+{m:3,s:'9.4',k:'9.4.1',t:'isi',q:'Carta palang menunjukkan setem Ravi, Sofia dan Tan (P, Q, R). Sofia ada setem paling banyak. Ravi ada setem kurang daripada Tan.',v:KLV.palang([['P',12],['Q',8],['R',16]],{langkah:4,paksi:'Bilangan setem'}),text:'Setem Ravi: {0} keping<br>Setem Tan: {1} keping',a:['8','12'],ex:'Sofia paling banyak = R (16). Ravi kurang daripada Tan, jadi Ravi = Q (8) dan Tan = P (12).'},
+{m:3,s:'9.4',k:'9.4.1',t:'garis',q:'Lihat carta palang nasi lemak Mak Som. Gariskan jawapan yang betul.',v:NASI3,text:'Jualan paling sedikit pada hari {Isnin|*Selasa|Khamis}. Jualan hari Khamis {*lebih 30|lebih 20|kurang 30} bungkus daripada hari Selasa.',ex:'Selasa 20 bungkus, palang paling pendek. Khamis 50 − Selasa 20 = 30, jadi lebih 30 bungkus.'},
+
+/* ======================= MODUL 4 ======================= */
+/* ---------- 9.1 ---------- */
+{m:4,s:'9.1',k:'9.1.1',t:'isi',q:'Cikgu Lim mengira bola di dalam stor sukan. Kelaskan dan kira bola mengikut jenis.',v:emo('⚽🏀⚽🏐⚽🏀⚽<br>🏐⚽🏀⚽⚽🏐⚽'),text:'Bola sepak ⚽: {0} biji<br>Bola keranjang 🏀: {1} biji',a:['8','3'],ex:'Bola sepak: 4 di baris atas + 4 di baris bawah = 8. Bola keranjang: 2 + 1 = 3.'},
+{m:4,s:'9.1',k:'9.1.1',t:'padan',q:'Kelaskan data. Padankan setiap benda dengan kumpulannya.',p:[['Kucing','Haiwan'],['Bas','Kenderaan'],['Betik','Buah'],['Bayam','Sayur']],x:['Bunga'],ex:'Kucing ialah haiwan, bas ialah kenderaan, betik ialah buah dan bayam ialah sayur.'},
+{m:4,s:'9.1',k:'9.1.1',t:'pilih',q:'Jadual gundal menunjukkan perisa aiskrim kegemaran murid. Perisa manakah yang <b>paling digemari</b>?',v:AIS4,o:['Strawberi','Coklat','Vanila','Mangga'],a:0,ex:'Coklat 11, vanila 8, strawberi 14, mangga 6. Strawberi paling banyak.'},
+{m:4,s:'9.1',k:'9.1.1',t:'garis',q:'Lihat jadual gundal perisa aiskrim. Gariskan jawapan yang betul.',v:AIS4,text:'Vanila digemari oleh {*8|7|13} orang. Coklat lebih {2|*3|5} orang daripada vanila.',ex:'Vanila: 5 + 3 = 8. Coklat: 5 + 5 + 1 = 11. 11 − 8 = 3.'},
+{m:4,s:'9.1',k:'9.1.1',t:'garis',q:'Gariskan <b>semua</b> gundal yang mewakili nombor <b>lebih daripada 10</b>.',w:[gd(12),gd(9),gd(15),gd(7),gd(11)],a:[0,2,4],ex:gd(12)+' = 12, '+gd(15)+' = 15 dan '+gd(11)+' = 11 lebih daripada 10. '+gd(9)+' = 9 dan '+gd(7)+' = 7.'},
+/* ---------- 9.2 ---------- */
+{m:4,s:'9.2',k:'9.2.1',t:'pilih',q:'Lihat carta pai. Berapakah murid yang <b>berjalan kaki</b> ke sekolah?',v:SEKOLAH4,o:['7','5','9','11'],a:0,ex:'Bahagian berjalan kaki menunjukkan 7 orang murid.'},
+{m:4,s:'9.2',k:'9.2.1',t:'pilih',q:'Lihat carta pai cara ke sekolah. Cara manakah yang <b>kedua paling banyak</b>?',v:SEKOLAH4,o:['Kereta','Bas','Berjalan kaki','Basikal'],a:0,ex:'Susun: bas 11, kereta 9, berjalan kaki 7, basikal 5. Kedua paling banyak ialah kereta.'},
+{m:4,s:'9.2',k:'9.2.1',t:'isi',q:'Lihat carta pai cara ke sekolah.',v:SEKOLAH4,text:'Beza bas dan basikal: {0} orang<br>Bas dan kereta: {1} orang',a:['6','20'],ex:'11 − 5 = 6 orang. 11 + 9 = 20 orang.'},
+{m:4,s:'9.2',k:'9.2.1',t:'padan',q:'Lihat carta pai. Padankan maklumat dengan jenis pokok.',v:POKOK4,p:[['Paling banyak','Angsana'],['Kurang 4 daripada angsana','Mangga'],['Ada 8 batang','Ketapang'],['Paling sedikit','Kelapa']],x:['Rambutan'],ex:'Angsana 16 paling banyak. 16 − 4 = 12, iaitu mangga. Ketapang 8. Kelapa 4 paling sedikit. Tiada rambutan dalam carta.'},
+{m:4,s:'9.2',k:'9.2.1',t:'garis',q:'Lihat carta pai pokok di taman. Gariskan jawapan yang betul.',v:POKOK4,text:'Jumlah pokok di taman ialah {38|*40|42} batang. Pokok mangga dan kelapa berjumlah {*16|8|12} batang.',ex:'16 + 12 + 8 + 4 = 40 batang. Mangga + kelapa = 12 + 4 = 16 batang.'},
+/* ---------- 9.3 ---------- */
+{m:4,s:'9.3',k:'9.3.1',t:'isi',q:'Data piktograf ini akan dilukis sebagai carta palang. Palang <b>Selasa</b> patut berhenti pada nombor berapa?',v:BELON4,a:'10',ex:'Selasa ada 5 simbol. Setiap 🎈 mewakili 2 biji: 5 × 2 = 10. Palang berhenti pada 10.'},
+{m:4,s:'9.3',k:'9.3.1',t:'pilih',q:'Data piktograf belon akan dilukis sebagai carta pai. Hari manakah mempunyai bahagian yang <b>paling kecil</b>?',v:BELON4,o:['Rabu','Isnin','Khamis','Selasa'],a:0,ex:'Rabu hanya 2 simbol (4 biji belon), paling sedikit. Jadi bahagian Rabu paling kecil.'},
+{m:4,s:'9.3',k:'9.3.1',t:'padan',q:'Data carta pai ini akan dilukis sebagai carta palang. Padankan murid dengan nombor tempat palangnya berhenti.',v:pai([['Ain',6],['Badrul',9],['Cindy',3],['Dinesh',12]],'Kad raya yang diterima'),p:[['Ain','6'],['Badrul','9'],['Cindy','3'],['Dinesh','12']],x:['15'],ex:'Nilai dalam carta pai sama dengan panjang palang: Ain 6, Badrul 9, Cindy 3, Dinesh 12.'},
+{m:4,s:'9.3',k:'9.3.1',t:'garis',q:'Data carta palang ini akan dilukis sebagai piktograf. 🐟 mewakili <b>2</b> ekor ikan. Gariskan jawapan yang betul.',v:KLV.palang([['Emas',4],['Laga',6],['Gapi',8]],{langkah:2,paksi:'Bilangan ikan',tajuk:'Ikan di dalam akuarium'}),text:'Baris gapi patut ada {*4|8|6} simbol. Baris laga patut ada {2|*3|6} simbol.',ex:'Gapi 8 ekor: 8 ÷ 2 = 4 simbol. Laga 6 ekor: 6 ÷ 2 = 3 simbol.'},
+{m:4,s:'9.3',k:'9.3.1',t:'pilih',q:'Carta palang dan carta pai ini menunjukkan data yang <b>sama</b>. Buah apakah bahagian <b>X</b>?',v:KLV.palang([['Epal',5],['Oren',8],['Pisang',3]],{langkah:1,paksi:'Bilangan murid',tajuk:'Buah kegemaran'})+KLV.pai([['Epal 5',5],['X 8',8],['Pisang 3',3]],{tajuk:'Buah kegemaran',labelDalam:false}),o:['Oren','Epal','Pisang','Betik'],a:0,ex:'Bahagian X ialah 8. Dalam carta palang, palang yang berhenti pada 8 ialah oren.'},
+/* ---------- 9.4 ---------- */
+{m:4,s:'9.4',k:'9.4.1',t:'padan',q:'Lihat piktograf. Padankan penternak dengan bilangan telur yang dikutipnya.',v:TELUR4,p:[['Pak Abu','40'],['Pak Chan','70'],['Pak Raju','50'],['Pak Wan','20']],x:['7'],ex:'Setiap 🥚 mewakili 10 biji. Pak Abu 4 × 10 = 40, Pak Chan 7 × 10 = 70, Pak Raju 5 × 10 = 50, Pak Wan 2 × 10 = 20.'},
+{m:4,s:'9.4',k:'9.4.1',t:'isi',q:'Lihat piktograf telur. Berapakah jumlah telur yang dikutip oleh empat penternak itu?',v:TELUR4,a:'180',suf:'biji',ex:'Jumlah simbol = 4 + 7 + 5 + 2 = 18. 18 × 10 = 180 biji telur.'},
+{m:4,s:'9.4',k:'9.4.1',t:'pilih',q:'Telur Pak Chan dimasukkan ke dalam kotak. Setiap kotak memuatkan <b>10</b> biji telur. Berapakah kotak yang diperlukan?',v:TELUR4,o:['7','70','10','17'],a:0,ex:'Pak Chan 7 × 10 = 70 biji. 70 ÷ 10 = 7 kotak.'},
+{m:4,s:'9.4',k:'9.4.1',t:'pilih',q:'Harga sebuah buku latihan ialah <b>RM3</b>. Berapakah wang yang diperoleh koperasi pada hari <b>Rabu</b>?',v:LATIHAN4,o:['RM48','RM16','RM19','RM36'],a:0,ex:'Rabu 16 buah buku. 16 × RM3 = RM48.'},
+{m:4,s:'9.4',k:'9.4.1',t:'isi',q:'Carta pai menunjukkan <b>45</b> biji kek cawan yang dijual. Bilangan kek cawan vanila tidak ditulis.',v:pai([['Coklat',18],['Vanila',15],['Pandan',12]],'Kek cawan yang dijual','Vanila'),text:'Vanila: {0} biji<br>Coklat lebih {1} biji daripada vanila',a:['15','3'],ex:'18 + 12 = 30. 45 − 30 = 15 biji vanila. 18 − 15 = 3 biji.'},
+{m:4,s:'9.4',k:'9.4.1',t:'garis',q:'Carta palang menunjukkan ikan yang ditangkap oleh Pak Ali, Pak Lah dan Pak Musa (P, Q, R). Pak Ali menangkap paling sedikit. Pak Lah menangkap 10 ekor lebih daripada Pak Ali.',v:KLV.palang([['P',30],['Q',20],['R',40]],{langkah:10,paksi:'Bilangan ikan'}),text:'Palang P ialah {Pak Ali|*Pak Lah|Pak Musa}. Pak Musa menangkap {*40|30|20} ekor ikan.',ex:'Pak Ali paling sedikit = Q (20). Pak Lah 20 + 10 = 30 = P. Jadi Pak Musa = R (40 ekor).'},
+
+/* ======================= MODUL 5 ======================= */
+/* ---------- 9.1 ---------- */
+{m:5,s:'9.1',k:'9.1.1',t:'isi',q:'Jadual menunjukkan permainan tradisional kegemaran murid. Data dicatat dengan cara tanda.',v:TRAD5,text:'Gasing: {0} orang<br>Jumlah murid: {1} orang',a:['11','34'],ex:'Gasing ada 11 tanda. Jumlah: 8 + 11 + 6 + 9 = 34 orang.'},
+{m:5,s:'9.1',k:'9.1.1',t:'padan',q:'Padankan bilangan dengan gundal yang betul.',p:[['6',gd(6)],['9',gd(9)],['12',gd(12)],['15',gd(15)]],x:[gd(14)],ex:'6 = 5 + 1, 9 = 5 + 4, 12 = 5 + 5 + 2, 15 = 5 + 5 + 5. '+gd(14)+' ialah 14.'},
+{m:5,s:'9.1',k:'9.1.1',t:'pilih',q:'Jason mengira alat tulis di atas meja. Apakah gundal bagi <b>pensel</b> ✏️?',v:emo('✏️📏✏️✏️📘✏️<br>✏️✏️📏✏️✏️✏️'),o:[gd(9),gd(8),gd(10),gd(4)],a:0,ex:'Ada 9 batang pensel (4 di baris atas, 5 di baris bawah). 9 = 5 + 4, jadi gundalnya '+gd(9)+'.'},
+{m:5,s:'9.1',k:'9.1.1',t:'garis',q:'Kumar mengira 14 buah kereta dan mencatatnya dengan gundal. Gariskan jawapan yang betul.',text:'Gundal itu ada {*2|3|4} kumpulan '+G+' dan {1|*4|5} garis tunggal.',ex:'14 = 5 + 5 + 4. Jadi ada 2 kumpulan '+G+' dan 4 garis tunggal: '+gd(14)+'.'},
+{m:5,s:'9.1',k:'9.1.1',t:'garis',q:'Data warna kegemaran 8 orang murid:<br><i>merah, biru, merah, hijau, biru, merah, kuning, merah</i><br>Gariskan <b>semua</b> pernyataan yang betul.',w:['Hijau 2 orang','Merah 4 orang','Jumlah murid 8 orang','Biru 2 orang'],a:[1,2,3],ex:'Kelaskan: merah 4, biru 2, hijau 1, kuning 1. Jumlah 8. Hijau hanya 1 orang.'},
+/* ---------- 9.2 ---------- */
+{m:5,s:'9.2',k:'9.2.1',t:'pilih',q:'Lihat carta pai. Jenis buku manakah yang <b>paling sedikit</b> dipinjam?',v:PINJAM5,o:['Sains','Sejarah','Komik','Cerita'],a:0,ex:'Sains 7 buah, bahagian paling kecil.'},
+{m:5,s:'9.2',k:'9.2.1',t:'pilih',q:'Lihat carta pai buku. Berapakah jumlah buku <b>komik</b> dan <b>sejarah</b> yang dipinjam?',v:PINJAM5,o:['25','5','28','22'],a:0,ex:'Komik 15 + sejarah 10 = 25 buah.'},
+{m:5,s:'9.2',k:'9.2.1',t:'isi',q:'Lihat carta pai buku yang dipinjam.',v:PINJAM5,text:'Buku cerita lebih {0} buah daripada komik.<br>Jumlah buku: {1} buah',a:['3','50'],ex:'18 − 15 = 3 buah. 18 + 7 + 15 + 10 = 50 buah.'},
+{m:5,s:'9.2',k:'9.2.1',t:'padan',q:'Lihat carta pai. Padankan maklumat dengan jenis haiwan.',v:LADANG5,p:[['Paling banyak','Ayam'],['Paling sedikit','Itik'],['Lebih 5 daripada lembu','Kambing'],['Ada 9 ekor','Lembu']],x:['Arnab'],ex:'Ayam 20 paling banyak, itik 7 paling sedikit. Lembu 9 + 5 = 14, iaitu kambing. Tiada arnab dalam carta.'},
+{m:5,s:'9.2',k:'9.2.1',t:'garis',q:'Lihat carta pai haiwan di ladang. Gariskan <b>semua</b> pernyataan yang benar.',v:LADANG5,w:['Itik dan lembu berjumlah 17 ekor','Kambing lebih banyak daripada lembu','Ayam 6 ekor lebih daripada kambing','Jumlah haiwan ialah 52 ekor'],a:[1,2],ex:'7 + 9 = 16, bukan 17. Kambing 14 > lembu 9. 20 − 14 = 6. Jumlah: 9 + 14 + 20 + 7 = 50, bukan 52.'},
+/* ---------- 9.3 ---------- */
+{m:5,s:'9.3',k:'9.3.1',t:'pilih',q:'Data piktograf ini akan dilukis sebagai carta palang. Palang kelas manakah yang <b>paling pendek</b>?',v:BENDERA5,o:['Bijak','Jujur','Amanah','Cekal'],a:0,ex:'Bijak hanya 4 simbol, paling sedikit. Jadi palang Bijak paling pendek.'},
+{m:5,s:'9.3',k:'9.3.1',t:'isi',q:'Piktograf ini dilukis daripada carta palang, tetapi baris <b>Ben</b> belum dilukis. ⭐ mewakili 2 pelekat. Berapakah simbol ⭐ yang perlu dilukis?',v:KLV.palang([['Ana',8],['Ben',6],['Chandra',10]],{langkah:2,paksi:'Pelekat'})+KLV.piktograf([['Ana',4],['Ben',0],['Chandra',5]],{simbol:'⭐',wakil:2,benda:'pelekat'}),a:'3',ex:'Palang Ben berhenti pada 6. Setiap ⭐ mewakili 2 pelekat: 6 ÷ 2 = 3 simbol.'},
+{m:5,s:'9.3',k:'9.3.1',t:'padan',q:'Data carta pai ini akan dilukis sebagai piktograf. 🎟️ mewakili <b>5</b> keping kupon. Padankan.',v:pai([['Melati',20],['Kenanga',35],['Cempaka',15],['Teratai',25]],'Kupon yang dijual mengikut kelas'),p:[['Melati','4 simbol'],['Kenanga','7 simbol'],['Cempaka','3 simbol'],['Teratai','5 simbol']],x:['6 simbol'],ex:'Bahagi dengan 5: Melati 20 ÷ 5 = 4, Kenanga 35 ÷ 5 = 7, Cempaka 15 ÷ 5 = 3, Teratai 25 ÷ 5 = 5.'},
+{m:5,s:'9.3',k:'9.3.1',t:'garis',q:'Data piktograf bendera dilukis sebagai carta pai dan carta palang. Gariskan jawapan yang betul.',v:BENDERA5,text:'Dalam carta pai, bahagian {Amanah|*Cekal|Jujur} paling besar. Palang Jujur berhenti pada {4|*5|7}.',ex:'Cekal 8 simbol, paling banyak, jadi bahagiannya paling besar. Jujur 5 simbol, jadi palang berhenti pada 5.'},
+{m:5,s:'9.3',k:'9.3.1',t:'pilih',q:'Data carta palang ini akan dilukis sebagai piktograf. 🔵 mewakili <b>3</b> biji guli. Berapakah <b>jumlah</b> simbol yang perlu dilukis?',v:KLV.palang([['Hana',6],['Ivan',9],['Jun',3]],{langkah:3,paksi:'Bilangan guli',tajuk:'Guli kepunyaan murid'}),o:['6','18','3','9'],a:0,ex:'Hana 6 ÷ 3 = 2, Ivan 9 ÷ 3 = 3, Jun 3 ÷ 3 = 1. Jumlah simbol: 2 + 3 + 1 = 6.'},
+/* ---------- 9.4 ---------- */
+{m:5,s:'9.4',k:'9.4.1',t:'padan',q:'Lihat carta palang kutipan derma. Padankan soalan dengan jawapannya.',v:DERMA5,p:[['Jumlah 3A dan 3B','RM60'],['Beza 3D dan 3B','RM30'],['Jumlah semua kelas','RM140'],['Kutipan paling banyak','RM50']],x:['RM70'],ex:'RM40 + RM20 = RM60. RM50 − RM20 = RM30. RM40 + RM20 + RM30 + RM50 = RM140. 3D paling banyak, RM50.'},
+{m:5,s:'9.4',k:'9.4.1',t:'pilih',q:'Sasaran kutipan derma empat kelas itu ialah <b>RM200</b>. Berapakah wang lagi yang diperlukan untuk mencapai sasaran?',v:DERMA5,o:['RM60','RM140','RM50','RM340'],a:0,ex:'Jumlah kutipan RM40 + RM20 + RM30 + RM50 = RM140. RM200 − RM140 = RM60.'},
+{m:5,s:'9.4',k:'9.4.1',t:'isi',q:'Lihat piktograf. Berapakah pokok yang ditanam di Jalan Mawar <b>lebih</b> daripada di Jalan Orkid?',v:POKOK5,a:'15',suf:'batang',ex:'Jalan Mawar 6 × 5 = 30 batang. Jalan Orkid 3 × 5 = 15 batang. 30 − 15 = 15 batang.'},
+{m:5,s:'9.4',k:'9.4.1',t:'pilih',q:'Lihat piktograf pokok. Berapakah <b>jumlah</b> pokok yang ditanam di taman perumahan itu?',v:POKOK5,o:['65','13','60','70'],a:0,ex:'Jumlah simbol = 4 + 6 + 3 = 13. 13 × 5 = 65 batang.'},
+{m:5,s:'9.4',k:'9.4.1',t:'isi',q:'Carta palang menunjukkan kek yang dibakar oleh Mak Long. Palang <b>Sabtu</b> belum dilukis. Jumlah kek dalam tiga hari ialah <b>30</b> biji.',v:KLV.palang([['Jumaat',8],['Sabtu',0],['Ahad',12]],{maks:12,langkah:2,paksi:'Bilangan kek'}),text:'Sabtu: {0} biji<br>Ahad lebih {1} biji daripada Jumaat',a:['10','4'],ex:'8 + 12 = 20. 30 − 20 = 10 biji pada hari Sabtu. 12 − 8 = 4 biji.'},
+{m:5,s:'9.4',k:'9.4.1',t:'garis',q:'Piktograf menunjukkan kad yang dikumpul oleh Aisyah, Bavani dan Chen (P, Q, R). Aisyah mengumpul paling banyak. Bavani mengumpul 4 keping kurang daripada Aisyah.',v:KLV.piktograf([['P',3],['Q',5],['R',4]],{simbol:'🃏',wakil:2,benda:'keping kad'}),text:'Baris P ialah {Aisyah|*Bavani|Chen}. Chen mengumpul {4|*8|10} keping kad.',ex:'P = 6, Q = 10, R = 8 keping. Aisyah paling banyak = Q (10). Bavani 10 − 4 = 6 = P. Jadi Chen = R, 4 × 2 = 8 keping.'}
 ]};
 })();
