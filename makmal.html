@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ms" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Makmal Matematik – Matematik Tahun 3</title>
+<!-- Makmal Matematik berdiri sendiri: satu atau beberapa aktiviti, untuk dipasang dalam slaid (iframe) atau dibuka terus.
+     Parameter: ?s=u1kunci,u1lain (aktiviti; yang pertama dibuka dahulu)
+                &o={"u1kunci":{...}} (pilihan so bagi setiap aktiviti, JSON)  &t=light|dark|auto (tema)
+     Dalam iframe: kekunci slaid (← → PageUp PageDown Home End F) dihantar kepada slaid induk dengan postMessage;
+     induk boleh menghantar {tema:'light'|'dark'|'auto'}. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/matematik.css">
+<link rel="stylesheet" href="css/moden.css">
+<style>
+html,body{height:100%;margin:0;overflow:hidden}
+body.mkl{display:flex;flex-direction:column;background:var(--paper)}
+body.mkl .sim{flex:1;min-height:0;display:flex;flex-direction:column;border:0;border-radius:0}
+body.mkl .stage{flex:1;min-height:0;position:relative}
+body.mkl .simctl{display:flex;flex-wrap:wrap;align-items:center;padding:.45rem .7rem}
+body.mkl .simctl .grp{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+body.mkl .simctl .sep{flex:1}
+.mkl-head{display:flex;align-items:center;gap:.5rem;padding:.4rem .7rem;background:var(--card);border-bottom:2px dashed var(--card-line);font-family:var(--display);font-weight:600;color:var(--paper-ink)}
+.mkl-head .t{font-size:.95rem}
+.mkl-head select{font:inherit;font-size:.9rem;padding:.25rem .5rem;border-radius:10px;border:2px solid var(--card-line);background:var(--paper);color:var(--paper-ink)}
+.mkl-head[hidden]{display:none}
+</style>
+</head>
+<body class="mkl">
+<div class="mkl-head" id="mklHead"><span class="t">🧮 Makmal Matematik</span><label for="sceneSel" class="sr">Pilih aktiviti</label><select id="sceneSel" aria-label="Pilih aktiviti makmal"></select></div>
+<section class="sim mk-sim" id="sim" aria-label="Makmal Matematik">
+  <div class="stage mk-stage" id="stage">
+    <div class="mk-root" id="mk"></div>
+    <div class="mk-ask" id="mkAsk" hidden></div>
+    <div class="mk-fx" id="mkFx" aria-hidden="true"></div>
+  </div>
+  <div class="mk-talk" id="mkTalk">
+    <svg class="mk-owl" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="38" rx="22" ry="22" fill="#8C5BE8"/><path d="M12 22 L18 8 L26 18Z M52 22 L46 8 L38 18Z" fill="#8C5BE8"/><ellipse cx="32" cy="44" rx="13" ry="12" fill="#E9DDFF"/><circle cx="23" cy="30" r="8" fill="#fff"/><circle cx="41" cy="30" r="8" fill="#fff"/><circle cx="24" cy="31" r="3.6" fill="#1F2937"/><circle cx="40" cy="31" r="3.6" fill="#1F2937"/><path d="M29 38 L32 43 L35 38Z" fill="#F5A524"/></svg>
+    <p class="mk-say" id="caption" aria-live="polite"></p>
+    <span class="mk-stars" id="mkStars" title="Bintang yang dikumpul dalam Cuba sendiri">★ 0</span>
+  </div>
+  <div class="simctl">
+    <div class="grp" id="sceneCtl"></div>
+    <div class="sep"></div>
+    <div class="grp mk-act">
+      <button class="pill act rnd" id="rndBtn" title="Jana contoh baharu dengan nombor rawak">🎲 Contoh baharu</button>
+      <button class="pill act stp" id="stepBtn" title="Tunjuk langkah seterusnya">👣 Langkah</button>
+      <button class="pill act rst" id="resetBtn" title="Mula semula aktiviti ini">↺ Ulang</button>
+      <button class="pill act try" id="tryBtn" title="Jawab soalan sendiri dan kumpul bintang">✏️ Cuba sendiri</button>
+      <button class="pill act" id="fsBtn" title="Skrin penuh" aria-pressed="false">⛶ Skrin penuh</button>
+    </div>
+  </div>
+</section>
+<script>
+/* sediakan senarai aktiviti sebelum teras makmal dimuat */
+(function(){
+  const P=new URLSearchParams(location.search);
+  const S=(P.get('s')||'u1kunci').split(',').filter(Boolean);
+  let O={};try{O=JSON.parse(P.get('o')||'{}');}catch(e){}
+  const N={};
+  /* nama aktiviti daripada fail data soalan (SCENE_NAMES) */
+  window.__MKL={S,O,N,t:P.get('t')||'light'};
+  window.ORDER=S;window.SCENE_NAMES=N;
+  const t=window.__MKL.t;if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t);
+})();
+</script>
+<script src="js/01-data-soalan-unit1.js"></script>
+<script src="js/02-data-soalan-unit2.js"></script>
+<script src="js/03-data-soalan-unit3.js"></script>
+<script src="js/04-data-soalan-unit4.js"></script>
+<script src="js/05-data-soalan-unit5.js"></script>
+<script src="js/06-data-soalan-unit6.js"></script>
+<script src="js/07-data-soalan-unit7.js"></script>
+<script src="js/08-data-soalan-unit8.js"></script>
+<script src="js/09-data-soalan-unit9.js"></script>
+<script>
+(function(){const M=window.__MKL,CH=window.__CH||{};
+  M.S.forEach(k=>{const u=+(k.match(/^u(\d)/)||[])[1];try{const n=CH[u]&&CH[u]().SCENE_NAMES;M.N[k]=(n&&n[k])||(k==='sempoa'?'Sempoa':k);}catch(e){M.N[k]=k;}});
+  if(M.S.length<2)document.getElementById('mklHead').querySelector('select').hidden=true;
+})();
+</script>
+<script src="js/21-teras-makmal.js"></script>
+<script src="js/22-makmal-unit1.js"></script>
+<script src="js/23-makmal-unit2.js"></script>
+<script src="js/24-makmal-unit3.js"></script>
+<script src="js/25-makmal-unit4.js"></script>
+<script src="js/26-makmal-unit5.js"></script>
+<script src="js/27-makmal-unit6.js"></script>
+<script src="js/28-makmal-unit7.js"></script>
+<script src="js/29-makmal-unit8.js"></script>
+<script src="js/30-makmal-unit9.js"></script>
+<script src="js/31-sempoa.js"></script>
+<script>
+(function(){const M=window.__MKL,sel=document.getElementById('sceneSel');
+  /* nama aktiviti pada tajuk jika hanya satu */
+  if(M.S.length<2)document.querySelector('#mklHead .t').textContent='🧮 Makmal Matematik: '+(M.N[M.S[0]]||M.S[0]);
+  /* tukar aktiviti: guna pilihan so bagi aktiviti itu */
+  sel.addEventListener('change',()=>{const k=sel.value;window.SIM&&SIM.show(k,M.O[k]||{});});
+  window.SIM&&SIM.show(M.S[0],M.O[M.S[0]]||{});
+  /* dalam slaid: hantar kekunci navigasi kepada induk, terima tema */
+  if(window.parent!==window){
+    addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,select,textarea,[contenteditable]'))return;
+      if(['ArrowRight','ArrowLeft','PageDown','PageUp','Home','End'].includes(e.key)||(e.key==='f'||e.key==='F')&&!e.target.closest('button')){e.preventDefault();parent.postMessage({slaidKey:e.key},'*');}});
+    addEventListener('message',e=>{const d=e.data||{};if(d.tema){if(d.tema==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',d.tema);}});
+  }
+})();
+</script>
+</body>
+</html>

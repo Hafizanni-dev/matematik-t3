@@ -111,6 +111,11 @@ for(U=1;U<=9;U++){const fd=p.join(__dirname,`d${U}.js`);if(!fs.existsSync(fd))co
     const ambil=t=>{if(!O.m[t])throw Error('TIADA '+U+' '+t);guna.add(t);return PADAT.has(U+t)?O.m[t].replace('class="slide"','class="slide kc2"'):O.m[t];},ol=d.s.map(ambil);
     const qs=(d.q||[]).map(i=>{if(!Q[i]||Q[i].s!==s)throw Error('soalan '+s+'#'+i);return Q[i];});
     const X=L=>(L||[]).map(([t,h,b])=>S(t,`${s} ${nb(d.t)}`,h,b));
+    /* Makmal langsung: aktiviti makmal subtopik ini (sc/so soalan drag & drop; d.mk = [[sc,so],…] untuk ganti) */
+    const mkL=(()=>{const L=d.mk||[];if(!L.length){const seen=new Set();[...qs,...Q.filter(q=>q.s===s)].forEach(q=>{if(q.sc&&!seen.has(q.sc)){seen.add(q.sc);L.push([q.sc,q.so||{}]);}});}
+      if(!L.length)return null;const o={};L.forEach(([k,v])=>o[k]=v);
+      const src='../makmal.html?s='+encodeURIComponent(L.map(x=>x[0]).join(','))+'&amp;o='+encodeURIComponent(JSON.stringify(o));
+      return S('Makmal langsung',`${s} ${nb(d.t)} · Makmal langsung`,'Jom cuba di Makmal Matematik',`<div class="mkl-wrap"><iframe class="mkl" data-src="${src}" title="Makmal Matematik ${s}" allow="fullscreen"></iframe></div><p class="note mkl-note">Tukar nombor, tekan 🎲 Contoh baharu atau ✏️ Cuba sendiri. ${L.length>1?'Pilih aktiviti lain di atas. ':''}Tekan → untuk slaid seterusnya.</p>`).replace('class="slide baru"','class="slide baru mkls"');})();
     const jom=`<section class="slide title" data-title="Jom berlatih">
   <div class="row">
     <div class="txt">
@@ -124,7 +129,7 @@ for(U=1;U<=9;U++){const fd=p.join(__dirname,`d${U}.js`);if(!fs.existsSync(fd))co
 </section>`;
     const A1=[tajuk('Tajuk',`Matematik Tahun 3 · Unit ${U}`,s,d.t,d.d,d.ic),
       S('Objektif','Hari ini kita belajar','Saya boleh…',`<div class="grid g3 ob3">${d.o.map(([h,t],i)=>`<div class="card ${C4[i]}"><h3>${T(h)}</h3><p>${T(t)}</p></div>`).join('')}</div>`),
-      ...X(d.x0),...ol,...X(d.x),...qs.map((q,i)=>modul(q,i+1,(d.kal||[]).includes(d.q[i]))),...(d.z||[]).map(ambil),jom];
+      ...X(d.x0),...ol,...X(d.x),...(mkL?[mkL]:[]),...qs.map((q,i)=>modul(q,i+1,(d.kal||[]).includes(d.q[i]))),...(d.z||[]).map(ambil),jom];
     const n1=dek(f,`Slaid ${s} ${d.t}`,U,O.style,O.js,A1);
     if(d.p.length!==5||d.i.length!==5||d.n.length!==4||d.w.length!==3||d.o.length!==3||d.c[2].length!==3)throw Error('bilangan '+s+[d.o.length,d.n.length,d.w.length,d.p.length,d.i.length]);
     const off=(U*3+si)%4*5;
@@ -152,6 +157,12 @@ for(U=1;U<=9;U++){const fd=p.join(__dirname,`d${U}.js`);if(!fs.existsSync(fd))co
 }
 fs.writeFileSync(p.join(R,'slaid/slaid-subtopik.css'),`/* Slaid setiap subtopik + Pek Ulang Kaji. Skop .baru supaya slaid asal tidak berubah. Saiz besar untuk dilihat dari belakang kelas. */
 .title .big .nm{white-space:normal}
+/* Makmal langsung (iframe makmal.html) */
+.mkls h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mkls .kick{margin-bottom:12px}
+.mkl-wrap{height:600px;border-radius:22px;overflow:hidden;border:3px solid var(--card-line,#d8d2c4);box-shadow:0 6px 18px rgba(0,0,0,.12);background:#fff}
+.mkl-wrap iframe{width:100%;height:100%;border:0;display:block}
+.slide p.note.mkl-note{margin:.35em 0 0;font-size:17px}
 /* label Pengayaan: isi melebihi DSKP Tahun 3 */
 .pg{display:inline-block;vertical-align:middle;font:700 .55em/1.2 Fredoka,sans-serif;letter-spacing:.03em;text-transform:none;padding:.15em .6em;border-radius:999px;background:#FDEBDD;color:#8A3A0C;border:2px solid #E8A372;margin:0 .3em}
 .kick .pg{font-size:.9em}

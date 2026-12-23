@@ -11,32 +11,33 @@
 <link rel="stylesheet" href="css/matematik.css">
 <link rel="stylesheet" href="css/susun-atur.css">
 <link rel="stylesheet" href="css/mudah-alih.css">
+<link rel="stylesheet" href="css/moden.css">
 </head>
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><h1>Drag <span class="amp">&amp;</span> Drop <span class="mt">Matematik</span></h1></div>
+    <div class="brand"><svg class="lambang" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="4" fill="#3DDC97"/><rect x="17" y="1" width="14" height="14" rx="4" fill="#FF6B9A"/><rect x="1" y="17" width="14" height="14" rx="4" fill="#4CC9F0"/><rect x="17" y="17" width="14" height="14" rx="4" fill="#FFD23F"/><path d="M8 4.5v7M4.5 8h7M20.5 8h7M5.5 20.5l5 5M10.5 20.5l-5 5M20.5 24h7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="20.6" r="1.3" fill="#fff"/><circle cx="24" cy="27.4" r="1.3" fill="#fff"/></svg><h1>Drag <span class="amp">&amp;</span> Drop <span class="mt">Matematik</span></h1></div>
     <div class="unitpick"><label for="chSel" class="sr">Pilih unit</label><select id="chSel" class="chsel" aria-label="Pilih unit"></select></div>
     <div class="unitpick scenepick"><label for="sceneSel" class="sr">Pilih aktiviti makmal</label><select id="sceneSel" class="chsel" aria-label="Pilih aktiviti makmal" title="Pilih aktiviti Makmal Matematik"></select></div>
     <div class="score" aria-live="polite"><span class="num" id="scoreNum">0 betul</span><div class="bar" id="scoreBar" aria-hidden="true"></div></div>
     <div class="tools">
-      <button class="tbtn modul" id="pdfBtn" title="Buka halaman Modul Masteri PBD bagi unit ini (dengan jawapan)" aria-haspopup="dialog">📖 <span class="tl">Modul</span></button>
-      <a class="tbtn slaid" id="slaidBtn" href="slaid/index.html" target="_blank" rel="noopener" title="Buka slaid pengajaran unit ini">🖥️ <span class="tl">Slaid</span></a>
-      <div class="laysel wide-only" id="laySel" role="group" aria-label="Susun atur paparan"><button class="tbtn" data-lay="soalan" aria-pressed="false" title="Tunjuk soalan sahaja">📝 <span class="tl">Soalan</span></button><button class="tbtn" data-lay="both" aria-pressed="true" title="Tunjuk soalan dan makmal bersebelahan">◧ <span class="tl">Kedua-dua</span></button><button class="tbtn" data-lay="makmal" aria-pressed="false" title="Tunjuk makmal sahaja (skrin penuh dalam aplikasi)">🧮 <span class="tl">Makmal</span></button></div>
+      <button class="tbtn modul" id="pdfBtn" title="Buka halaman Modul Masteri PBD bagi unit ini (dengan jawapan)" aria-haspopup="dialog"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5A1.5 1.5 0 0 1 5 4h4.5A2.5 2.5 0 0 1 12 6.5V20a2 2 0 0 0-2-2H3.5z"/><path d="M20.5 5.5A1.5 1.5 0 0 0 19 4h-4.5A2.5 2.5 0 0 0 12 6.5V20a2 2 0 0 1 2-2h6.5z"/></svg><span class="tl">Modul</span></button>
+      <a class="tbtn slaid" id="slaidBtn" href="slaid/index.html" target="_blank" rel="noopener" title="Buka slaid pengajaran unit ini"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/><path d="M10 8.5l4 1.5-4 1.5z"/></svg><span class="tl">Slaid</span></a>
+      <div class="laysel wide-only" id="laySel" role="group" aria-label="Susun atur paparan"><button class="tbtn" data-lay="soalan" aria-pressed="false" title="Tunjuk soalan sahaja"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4 6.5h.01M4 12h.01M4 17.5h.01"/></svg><span class="tl">Soalan</span></button><button class="tbtn" data-lay="both" aria-pressed="true" title="Tunjuk soalan dan makmal bersebelahan"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M12 4.5v15"/></svg><span class="tl">Kedua-dua</span></button><button class="tbtn" data-lay="makmal" aria-pressed="false" title="Tunjuk makmal sahaja (skrin penuh dalam aplikasi)"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="7.5" r="3.5"/><rect x="13.5" y="4" width="7" height="7" rx="1.5"/><path d="M7.5 13.5l4 6.5h-8z"/><path d="M14 17h6M17 14v6"/></svg><span class="tl">Makmal</span></button></div>
       <details class="more" id="moreMenu">
-        <summary class="tbtn" title="Tetapan" aria-label="Tetapan">⚙<span class="tl"> Tetapan</span></summary>
+        <summary class="tbtn" title="Tetapan" aria-label="Tetapan"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg><span class="tl">Tetapan</span></summary>
         <div class="more-pop" role="group" aria-label="Tetapan">
           <div class="more-row"><span>Saiz teks</span><span class="more-grp"><button class="tbtn" id="fsDown" title="Kecilkan teks" aria-label="Kecilkan teks">A−</button><button class="tbtn" id="fsUp" title="Besarkan teks" aria-label="Besarkan teks">A+</button></span></div>
           <div class="more-row"><span>Tema</span><button class="tbtn" id="themeBtn" title="Tukar tema">Auto</button></div>
-          <div class="more-row"><span>Kuiz untuk murid (QR)</span><a class="tbtn" id="liveBtn" href="guru.html" target="_blank" rel="noopener" title="Buka halaman guru Kuizlah: murid imbas kod QR dan jawab kuiz, guru memantau">📡 Kuizlah</a></div>
+          <div class="more-row"><span>Kuiz untuk murid (QR)</span><a class="tbtn" id="liveBtn" href="guru.html" target="_blank" rel="noopener" title="Buka halaman guru Kuizlah: murid imbas kod QR dan jawab kuiz, guru memantau"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.6"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>Kuizlah</a></div>
           <div class="more-row"><span>Kemajuan unit</span><button class="tbtn danger" id="restartAll" title="Padam semua jawapan unit ini dan mula semula">Mula semula</button></div>
         </div>
       </details>
     </div>
   </header>
   <nav class="viewtabs" id="viewTabs" role="tablist" aria-label="Pilih paparan">
-    <button role="tab" data-view="kuiz" aria-selected="true" aria-controls="quiz">✏️ Kuiz <span class="vt-badge" id="vtScore"></span></button>
-    <button role="tab" data-view="makmal" aria-selected="false" aria-controls="sim">🧮 Makmal</button>
+    <button role="tab" data-view="kuiz" aria-selected="true" aria-controls="quiz"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.2L15.8 5a2.1 2.1 0 0 1 3 0l.2.2a2.1 2.1 0 0 1 0 3L8.2 19z"/><path d="M13.5 7.3l3.2 3.2"/></svg>Kuiz <span class="vt-badge" id="vtScore"></span></button>
+    <button role="tab" data-view="makmal" aria-selected="false" aria-controls="sim"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="7.5" r="3.5"/><rect x="13.5" y="4" width="7" height="7" rx="1.5"/><path d="M7.5 13.5l4 6.5h-8z"/><path d="M14 17h6M17 14v6"/></svg>Makmal</button>
   </nav>
   <main class="work" id="work" data-view="kuiz">
     <section class="sim mk-sim" id="sim" aria-label="Makmal Matematik">
@@ -67,14 +68,14 @@
       <div class="qhead">
         <div class="qbar">
           <button type="button" class="qpos" id="navToggle" aria-expanded="false" aria-controls="navgrid" title="Tunjuk semua soalan">
-            <span class="qpos-n" id="qPos">Soalan 1</span><span class="qpos-c" aria-hidden="true">▾</span>
+            <span class="qpos-n" id="qPos">Soalan 1</span><span class="qpos-c" aria-hidden="true"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span>
           </button>
           <div class="fsels">
             <label class="fsel"><span class="sr">Subtopik</span><select id="fSub" aria-label="Tapis subtopik"></select></label>
             <label class="fsel"><span class="sr">Tahap</span><select id="fLv" aria-label="Tapis tahap"><option value="all">Semua tahap</option><option value="S">Sederhana</option><option value="K">KBAT</option></select></label>
             <label class="fsel"><span class="sr">Tahap Penguasaan</span><select id="fTp" aria-label="Tapis Tahap Penguasaan"><option value="all">Semua TP</option><option value="TP1">TP1</option><option value="TP2">TP2</option><option value="TP3">TP3</option><option value="TP4">TP4</option><option value="TP5">TP5</option><option value="TP6">TP6</option></select></label>
           </div>
-          <button type="button" class="tbtn info-btn" id="infoBtn" aria-expanded="false" aria-controls="pbd" title="Info Modul &amp; DSKP">ℹ<span class="tl"> Info</span></button>
+          <button type="button" class="tbtn info-btn" id="infoBtn" aria-expanded="false" aria-controls="pbd" title="Info Modul &amp; DSKP"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6h.01"/></svg><span class="tl">Info</span></button>
         </div>
         <div class="navgrid" id="navgrid"></div>
         <div class="pbd" id="pbd" hidden><div id="pbdBody"></div></div>
